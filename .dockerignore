@@ -1,7 +1,7 @@
 # Liste blanche : seuls le site construit et le serveur entrent dans le contexte.
 *
 !dist/
-!docker/busybox-httpd
+!docker/musee-httpd
 # L'image de partage n'est lue que par les réseaux sociaux, sur GitHub Pages (URL absolue) :
 # inutile dans le conteneur.
 dist/og-image.png

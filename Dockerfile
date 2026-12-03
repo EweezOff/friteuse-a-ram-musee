@@ -4,12 +4,14 @@
 
 # Aucune image de base à télécharger : tout vient du dépôt.
 FROM scratch
-# busybox statique réduite au seul applet httpd (88 Ko, aucun shell).
-# Produite par scripts/build-busybox-httpd.sh, intégrité : docker/busybox-httpd.sha256.
-COPY docker/busybox-httpd /httpd
+# Serveur statique écrit pour le musée (serveur/musee-httpd.c) : ~9 Ko, sans libc ni shell.
+# Produit par scripts/build-musee-httpd.sh, intégrité : docker/musee-httpd.sha256.
+COPY docker/musee-httpd /httpd
 COPY dist/ /www/
 
 # Utilisateur non privilégié (nobody) : pas de root, port > 1024.
 USER 65534:65534
 EXPOSE 8080
-ENTRYPOINT ["/httpd", "-f", "-p", "8080", "-h", "/www"]
+# Aucun état à sauvegarder : arrêt immédiat (le processus 1 n'a pas de gestionnaire de SIGTERM).
+STOPSIGNAL SIGKILL
+ENTRYPOINT ["/httpd"]
