@@ -26,7 +26,8 @@ jobs:
           cache: npm
 
       # Le site est construit HORS de l'image : le Dockerfile ne fait que copier dist/.
-      - run: npm ci
+      # Aucun script d'installation (S6505) : esbuild fonctionne sans, testé localement.
+      - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build
 

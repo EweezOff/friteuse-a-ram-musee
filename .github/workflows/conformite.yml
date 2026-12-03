@@ -19,7 +19,8 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      # Aucun script d'installation (S6505) : esbuild fonctionne sans, testé localement.
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npx playwright install --with-deps chromium
 
