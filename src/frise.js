@@ -23,3 +23,19 @@ export function trierParAnnee(reussites) {
 export function construireFrise(reussites) {
   return trierParAnnee(reussites.filter((r) => estDansPeriode(r.annee)));
 }
+
+// Minuscules sans accents ni espaces superflus : « Énergie » et « energie » deviennent égaux.
+function normaliser(texte) {
+  return String(texte ?? '')
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .trim();
+}
+
+// Filtre vide (ou absent) = tout le catalogue ; toujours une nouvelle liste.
+export function filtrerParDomaine(reussites, domaine) {
+  const cible = normaliser(domaine);
+  if (cible === '') return [...reussites];
+  return reussites.filter((r) => normaliser(r.domaine) === cible);
+}

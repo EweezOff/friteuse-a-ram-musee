@@ -6,6 +6,7 @@ import {
   statutTemporel,
   trierParAnnee,
   construireFrise,
+  filtrerParDomaine,
 } from './frise.js';
 import { REUSSITES } from './reussites.js';
 
@@ -61,5 +62,36 @@ describe('construireFrise', () => {
 
   it('garde toutes les réussites du catalogue (données valides)', () => {
     expect(construireFrise(REUSSITES)).toHaveLength(REUSSITES.length);
+  });
+});
+
+describe('filtrerParDomaine', () => {
+  const catalogue = [
+    { annee: 2022, titre: 'Fusion', domaine: 'Énergie' },
+    { annee: 2034, titre: 'Réseau', domaine: 'Énergie' },
+    { annee: 2012, titre: 'Higgs', domaine: 'Physique' },
+  ];
+
+  it('ignore la casse, les accents et les espaces autour', () => {
+    for (const saisie of ['energie', 'ÉNERGIE', '  Energie ', 'énergie']) {
+      expect(filtrerParDomaine(catalogue, saisie).map((r) => r.titre)).toEqual(['Fusion', 'Réseau']);
+    }
+  });
+
+  it('renvoie tout le catalogue pour un filtre vide ou absent, dans une nouvelle liste', () => {
+    for (const vide of ['', '   ', undefined, null]) {
+      const resultat = filtrerParDomaine(catalogue, vide);
+      expect(resultat).toEqual(catalogue);
+      expect(resultat).not.toBe(catalogue);
+    }
+  });
+
+  it('compare le domaine entier, pas un morceau', () => {
+    expect(filtrerParDomaine(catalogue, 'phys')).toEqual([]);
+    expect(filtrerParDomaine(catalogue, 'Biologie')).toEqual([]);
+  });
+
+  it('fonctionne sur le vrai catalogue', () => {
+    expect(filtrerParDomaine(REUSSITES, 'astronomie')).toHaveLength(2);
   });
 });
