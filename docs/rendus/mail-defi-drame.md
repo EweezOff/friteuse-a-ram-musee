@@ -1,7 +1,8 @@
 # Brouillon · mail du défi « Le dRAMe de la pénurie »
 
 > Brouillon à relire avant envoi : rien n'a été envoyé. Mesures relevées le 3 décembre 2026
-> (Docker 29.9.3, stockage containerd), après l'ajout de la page 404 dans le conteneur.
+> (Docker 29.9.3, stockage containerd). Avant d'envoyer, vérifier que le dernier run du
+> workflow « Image dRAMe » de la branche est vert et que le tag `:drame` existe sur GHCR.
 
 **À :** ndi@axithem.fr
 **Objet :** [Nuit de l'Info 2026] Défi dRAMe de la pénurie · équipe Friteuse à RAM
@@ -12,49 +13,53 @@ Bonjour,
 
 Voici la participation de l'équipe « Friteuse à RAM » au défi « Le dRAMe de la pénurie ».
 
-**Image :** `ghcr.io/eweezoff/friteuse-a-ram-musee:latest`
+**Image :** `ghcr.io/eweezoff/friteuse-a-ram-musee:drame`
 (https://github.com/EweezOff/friteuse-a-ram-musee/pkgs/container/friteuse-a-ram-musee)
-**Dépôt :** https://github.com/EweezOff/friteuse-a-ram-musee (Dockerfile à la racine)
+**Dockerfile :** https://github.com/EweezOff/friteuse-a-ram-musee/blob/claude/dreamy-thompson-g06ov7/Dockerfile
+**Serveur :** https://github.com/EweezOff/friteuse-a-ram-musee/blob/claude/dreamy-thompson-g06ov7/serveur/musee-httpd.c
 **Site servi :** le Musée des réussites du numérique et de l'IA, aussi en ligne sur
 https://eweezoff.github.io/friteuse-a-ram-musee/
 
 ### Ce que contient l'image
 
-L'image part de `scratch` : aucune image de base, donc rien à télécharger. Elle contient,
-en trois couches :
+L'image part de `scratch` : aucune image de base, donc rien à télécharger. Deux couches :
 
-- `/httpd` : busybox statique compilé avec le seul applet `httpd`, sans shell (88 128 octets).
-  Il est produit par `scripts/build-busybox-httpd.sh` et son empreinte SHA-256 est versionnée
-  et vérifiée par la CI.
-- `/www` : le site construit par Vite (44 623 octets, 9 fichiers).
-- `/httpd.conf` (une ligne : la page 404 du musée pour toute adresse inconnue) et le lien
-  `/www/friteuse-a-ram-musee`, pour que les chemins absolus de cette 404 marchent aussi.
+- `/httpd` : **musee-httpd**, un serveur statique que nous avons écrit en C pour le musée
+  (9 376 octets). Il n'utilise pas de libc : il fait ses appels système Linux directement,
+  et il n'y a pas de shell. Il ne sert que GET et HEAD, en lecture seule, et refuse tout
+  chemin hors d'une liste blanche de caractères, donc `..`, les encodages et les fichiers
+  cachés. Il ouvre les fichiers par `openat` sous `/www` avec `O_NOFOLLOW`. Il envoie des
+  Content-Type explicites, `nosniff` et une CSP, et sert la page 404 du musée.
+- `/www` : le site construit par Vite (40 296 octets, 9 fichiers). Le JS et le CSS sont
+  minifiés par Vite, et le HTML est minifié sans perte (indentation et commentaires retirés).
 
-Le serveur tourne en utilisateur `nobody` (65534) sur le port 8080 et accepte un système de
-fichiers en lecture seule.
+Le conteneur tourne en utilisateur `nobody` (65534) sur le port 8080, avec un système de
+fichiers en lecture seule et sans aucune capacité.
 
-### Taille mesurée
+### Taille mesurée, avant et après
 
-| Mesure | Résultat |
-| --- | --- |
-| `docker history` (serveur + site + configuration) | 94,2 kB + 81,9 kB + 12,3 kB = **188,4 kB** |
-| Couches compressées, c'est-à-dire ce qu'on télécharge | 48 810 + 14 802 + 272 = **63 884 octets** (62 Kio) |
-| Contenu réel des fichiers | 88 128 + 44 623 + 113 = 132 864 octets |
-| Mémoire au repos (`docker stats`) | 752 Kio |
+| Mesure | Avant : busybox httpd (`:latest`) | Après : musee-httpd (`:drame`) |
+| --- | --- | --- |
+| `docker history`, toutes couches | 176,1 kB | **86,0 kB** |
+| Couche serveur | 94,2 kB | 16,4 kB |
+| Couches compressées (ce qu'on télécharge) | 63 373 octets | **16 738 octets** (−74 %) |
+| Taille réelle du binaire serveur | 88 128 octets | 9 376 octets |
+| Mémoire au repos (`docker stats`, RSS) | 752 Kio | 12 Kio |
 
 Méthode :
 
 ```bash
 docker build --network=none -t friteuse-musee .
 docker history friteuse-musee
+mkdir image && docker save friteuse-musee | tar -x -C image   # couches compressées : image/blobs
 ```
 
 Avec le stockage containerd, `docker history` compte l'espace disque de chaque couche,
-arrondi aux blocs du système de fichiers. C'est pourquoi le total dépasse le poids réel des
-fichiers. La taille compressée se lit dans le manifeste publié :
+arrondi aux blocs du système de fichiers. C'est pourquoi la couche du site (69,6 kB) dépasse
+son poids réel. Avant la minification du HTML, elle pesait 81,9 kB. La taille compressée se lit aussi dans le manifeste publié :
 
 ```bash
-docker buildx imagetools inspect --raw ghcr.io/eweezoff/friteuse-a-ram-musee:latest
+docker buildx imagetools inspect --raw ghcr.io/eweezoff/friteuse-a-ram-musee:drame
 ```
 
 ### Vérification hors ligne
@@ -63,7 +68,7 @@ Le build Docker ne fait aucun accès réseau : `FROM scratch`, puis deux `COPY`.
 d'abord être construit une fois (`npm ci` est la seule étape qui a besoin d'Internet) :
 
 ```bash
-git clone https://github.com/EweezOff/friteuse-a-ram-musee.git
+git clone -b claude/dreamy-thompson-g06ov7 https://github.com/EweezOff/friteuse-a-ram-musee.git
 cd friteuse-a-ram-musee
 npm ci --ignore-scripts
 npm run build
@@ -72,15 +77,24 @@ npm run build
 Ensuite, réseau coupé :
 
 ```bash
-(cd docker && sha256sum -c busybox-httpd.sha256)
+(cd docker && sha256sum -c musee-httpd.sha256)
 docker build --network=none --no-cache -t friteuse-musee .
 docker run --rm --read-only --cap-drop ALL -p 8080:8080 friteuse-musee
 ```
 
-Le musée répond alors sur http://localhost:8080/. Les tests de sécurité du conteneur
-(traversée de chemin, 2 000 chemins aléatoires, utilisateur, lecture seule, 404) se lancent
-avec `npm run test:docker`. La mesure d'audience (Umami) ne compte
-que le domaine public : une copie locale ou un conteneur n'envoie aucune statistique.
+Le musée répond alors sur http://localhost:8080/.
+
+`npm run test:docker` lance 17 tests sur un vrai conteneur : utilisateur, lecture seule,
+33 attaques de traversée de chemin, 2 000 chemins aléatoires, méthodes, limites, client
+lent, et visite dans Chromium sous la CSP. Le binaire est reproductible :
+`scripts/build-musee-httpd.sh` le recompile dans une image Alpine épinglée, et la CI exige
+qu'il soit identique, octet pour octet, à celui du dépôt.
+
+### Variante
+
+L'image `ghcr.io/eweezoff/friteuse-a-ram-musee:latest`, construite depuis `main`, sert le
+même site avec un busybox statique réduit au seul applet `httpd` (88 Ko). Elle passe les
+mêmes tests de sécurité génériques.
 
 Bonne fin de Nuit, et merci pour le défi !
 

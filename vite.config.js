@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { URL_SITE } from './src/partage.js';
+import { minifierHtml } from './src/minifier-html.js';
 
 const page = (fichier) => fileURLToPath(new URL(fichier, import.meta.url));
 
@@ -25,6 +26,13 @@ export default defineConfig({
       },
     },
   },
+  // Pages HTML minifiées sans perte (indentation, commentaires) : chaque Ko compte (dRAMe).
+  plugins: [
+    {
+      name: 'minifier-html',
+      transformIndexHtml: { order: 'post', handler: minifierHtml },
+    },
+  ],
   experimental: {
     renderBuiltUrl: urlRessource,
   },
