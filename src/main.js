@@ -2,6 +2,9 @@ import './style.css';
 import { SALLES } from './catalogue.js';
 import { afficherMusee } from './rendu.js';
 import { afficherNavigation } from './navigation.js';
+import { construireParcours } from './visite.js';
+import { monterVisite } from './visite-ui.js';
 
 afficherNavigation(document, SALLES);
 afficherMusee(document, SALLES);
+monterVisite(document, document.getElementById('visite-contenu'), construireParcours(SALLES));

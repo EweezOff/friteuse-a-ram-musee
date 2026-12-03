@@ -51,7 +51,7 @@ export const SALLES = [
         phare: true,
         titre: 'AlphaGo bat Lee Sedol',
         texte:
-          'En mars 2016 à Séoul, le programme AlphaGo de DeepMind bat Lee Sedol, l’un des meilleurs joueurs de go au monde, 4 parties à 1. Son 37e coup de la deuxième partie, que les experts jugeaient improbable, est resté célèbre.',
+          'En mars 2016 à Séoul, le programme AlphaGo de DeepMind bat Lee Sedol, l’un des meilleurs joueurs de go au monde, 4 parties à 1. Son 37ᵉ coup de la deuxième partie, que les experts jugeaient improbable, est resté célèbre.',
       },
       {
         id: 'chatgpt',

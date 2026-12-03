@@ -7,6 +7,7 @@ beforeAll(async () => {
   document.body.innerHTML = `
     <nav id="nav-salles"></nav>
     <span id="annee-debut"></span><span id="annee-fin"></span>
+    <div id="visite-contenu"></div>
     <div id="salles"></div>`;
   await import('./main.js');
 });
@@ -23,6 +24,22 @@ describe('main.js', () => {
     const cibles = [...document.querySelectorAll('#nav-salles a')].map((a) => a.hash.slice(1));
     expect(cibles).toHaveLength(SALLES.length);
     for (const id of cibles) expect(document.getElementById(id)).not.toBeNull();
+  });
+
+  it('démarre la visite guidée sur l’œuvre phare de la salle 1', () => {
+    expect(document.querySelector('.visite__titre').textContent).toBe(
+      'iPhone, le smartphone moderne',
+    );
+    expect(document.querySelector('.visite__etape').textContent).toMatch(/^Étape 1 sur 5/);
+  });
+
+  it('chaque étape de la visite pointe vers une œuvre affichée', () => {
+    const suivant = document.querySelector('.visite__bouton--suivant');
+    for (let i = 0; i < 5; i++) {
+      const cible = document.querySelector('.visite__lien').hash.slice(1);
+      expect(document.getElementById(cible)).not.toBeNull();
+      suivant.click();
+    }
   });
 
   it('signale les fictions de l’aile 2046 par un badge', () => {
