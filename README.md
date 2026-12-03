@@ -36,9 +36,9 @@ sous-chemin de GitHub Pages et à la racine du conteneur.
 
 ## Docker
 
-L'image part de `scratch` et ne contient que le binaire statique de busybox (`httpd`) et le
-site. Aucun `npm` dans le Dockerfile : on copie `dist/` déjà construit, donc le build
-fonctionne sans réseau.
+L'image part de `scratch` et ne contient que deux choses : un binaire busybox statique réduit
+au seul applet `httpd`, et le site. Aucune image de base à télécharger, aucun `npm` dans le
+Dockerfile : on copie `dist/` déjà construit, donc le build fonctionne sans réseau.
 
 ```bash
 npm run build
@@ -52,11 +52,31 @@ docker build --network=none -t friteuse-musee .
 docker run --rm --read-only --cap-drop ALL -p 8080:8080 friteuse-musee
 ```
 
-Mesures (busybox 1.38.0, épinglé par digest) : couches de **~1,28 Mo** décompressées
-(1,25 Mo de busybox + 29 Ko de site), ~790 Ko compressées, **~400 Kio de RAM** au repos.
-Le serveur tourne en utilisateur `nobody` (65534) sur le port 8080.
-Avec le stockage containerd, `docker images` affiche ~2 Mo car il additionne les couches
-compressées et décompressées ; `docker history` donne la taille réelle des couches.
+Mesures (`docker history`) : **~123 Ko** de couches (94 Ko de serveur + 29 Ko de site),
+~55 Ko compressées, moins de 1 Mio de RAM au repos. Le serveur tourne en utilisateur
+`nobody` (65534) sur le port 8080, sans shell dans l'image. Avec le stockage containerd,
+`docker images` affiche ~179 Ko car il additionne couches compressées et décompressées.
+
+### Le serveur `docker/busybox-httpd`
+
+Ce binaire est **versionné** et produit par `scripts/build-busybox-httpd.sh` (Docker et
+réseau requis) :
+
+```bash
+sh scripts/build-busybox-httpd.sh
+```
+
+- busybox 1.38.0, archive vérifiée par SHA-256, compilée dans Alpine 3.24.4 (musl)
+  épinglée par digest, en statique (*static-pie* : l'ASLR est conservée) ;
+- configuration `allnoconfig` + `STATIC` + `HTTPD` uniquement (voir
+  `docker/busybox-httpd.config`) ; le shell `ash`, activé par défaut, est forcé à « aucun »
+  et un garde-fou fait échouer le build s'il revient ;
+- **reproductible** : date de build fixe, deux exécutions donnent le même SHA-256
+  (`docker/busybox-httpd.sha256`), vérifié par la CI avant chaque publication.
+
+Pour monter de version : changer `BUSYBOX_VERSION` et `BUSYBOX_SHA256` dans le script,
+relancer, committer les trois fichiers de `docker/`. Pas de `HEALTHCHECK` (il faudrait
+embarquer `wget`) : la sonde HTTP est à faire côté orchestrateur.
 
 ## Structure
 
@@ -77,8 +97,8 @@ src/style.css       styles, polices système uniquement
   Workflow `appeler-tps-challenge.yml` fourni par les organisateurs (ne jamais le modifier).
 - **Conforme by design** : aucun traceur, aucun cookie, pas de Google Fonts ni d'embed tiers.
   Le navigateur ne contacte que le domaine du site ; tout est auto-hébergé.
-- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd d'environ 1,3 Mo, construite
-  avec `--network=none` (en local comme en CI).
+- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 123 Ko,
+  construite avec `--network=none` (en local comme en CI).
 
 ## Note sur `npm audit`
 
