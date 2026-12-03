@@ -34,7 +34,7 @@ Dans le `<head>` de chaque page du site :
 - **Requêtes** : chargement du script depuis `cloud.umami.is`, puis un envoi par page vue
   (`POST https://gateway.umami.is/api/send`). Aucun autre domaine tiers n'est contacté.
 - **Données envoyées** : identifiant du site, taille d'écran (ex. `1920x1080`), langue du
-  navigateur, titre de la page, nom d'hôte, chemin de l'URL (sans paramètres ni ancre),
+  navigateur, titre de la page, nom d'hôte, adresse complète de la page (sans paramètres ni ancre),
   site référent. Aucun identifiant de visiteur : nous ne fixons pas `data-distinct-id`.
 - **Pas de cookie** : les envois partent avec `credentials: "omit"` (aucun cookie transmis)
   et le script ne lit ni n'écrit `document.cookie`.

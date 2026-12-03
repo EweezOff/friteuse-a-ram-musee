@@ -35,6 +35,7 @@ npm run dev
 | `npm run preview`  | sert le contenu de `dist/` en local                    |
 | `npm test`         | lance les tests une fois (`vitest run`)                |
 | `npm run coverage` | tests + couverture (texte et `coverage/lcov.info`)     |
+| `npm run test:navigateur` | après `npm run build` : test Chromium des requêtes réseau |
 
 ## En ligne
 
@@ -120,11 +121,14 @@ et que la fiction reste confinée à l'aile 2046.
 ## Défis suivis
 
 - **Toyota TPS** : tests Vitest avec couverture LCOV (`coverage/lcov.info`, le format lu par
-  SonarCloud), 100 % du code couvert (42 tests) sans aucune exclusion, commits petits et fréquents.
+  SonarCloud), 100 % du code couvert sans aucune exclusion, commits petits et fréquents.
   Workflow `appeler-tps-challenge.yml` fourni par les organisateurs (ne jamais le modifier).
 - **Conforme by design** : aucun cookie, polices système, pas d'embed tiers. Seule ressource
   externe : la mesure d'audience Umami Cloud (sans cookie, exemptée de consentement, avec
-  opposition en un clic) ; analyse détaillée dans `docs/mesure-audience.md`.
+  opposition en un clic) ; analyse détaillée dans `docs/mesure-audience.md`. Le workflow
+  `conformite.yml` ouvre le site dans Chromium à chaque push et échoue si un autre domaine
+  est contacté, si un envoi part malgré l'opposition, « Do Not Track » ou hors du domaine
+  public, ou si un cookie apparaît (`tests/navigateur/reseau.spec.js`).
 - **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 123 Ko,
   construite avec `--network=none` (en local comme en CI).
 

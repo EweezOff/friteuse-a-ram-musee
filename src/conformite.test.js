@@ -4,10 +4,11 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { CLE_OPPOSITION } from './audience.js';
 import { URL_SITE } from './partage.js';
+import { ID_SITE_UMAMI } from './reseau.js';
 
 const lire = (fichier) => readFileSync(new URL(`../${fichier}`, import.meta.url), 'utf8');
 const PAGES = ['index.html', 'mentions-legales.html', 'confidentialite.html'];
-const ID_SITE = '4fb233ce-367c-4636-938e-11e178a64a77';
+const ID_SITE = ID_SITE_UMAMI;
 const STATS = 'https://cloud.umami.is/share/gMPPSMbhRuIJoFBV';
 const politique = lire('confidentialite.html');
 const mentions = lire('mentions-legales.html');
@@ -95,5 +96,12 @@ describe('origine des catégories affichées dans les statistiques', () => {
   it('explique que le pays vient de l’adresse IP, dans la politique comme dans l’analyse', () => {
     expect(politique).toMatch(/Umami en déduit le pays/);
     expect(analyse).toMatch(/dont il déduit le pays/);
+  });
+});
+
+describe('description de l’envoi (constatée par tests/navigateur/reseau.spec.js)', () => {
+  it('parle de l’adresse complète de la page, pas du seul chemin', () => {
+    expect(politique).toContain('adresse complète de la page (sans paramètres ni ancre)');
+    expect(analyse).toContain('adresse complète de la page (sans paramètres ni ancre)');
   });
 });
