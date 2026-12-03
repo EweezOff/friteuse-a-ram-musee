@@ -7,7 +7,8 @@ publiques restent alignées sur la configuration réelle).
 **Responsable de traitement** : l'équipe « Friteuse à RAM » (Nuit de l'Info 2026), éditrice
 du site à titre non professionnel. L'identité de ses membres n'est pas publiée (faculté
 d'anonymat, article 1-1, II de la loi n° 2004-575 du 21 juin 2004, voir les mentions
-légales). Contact : https://github.com/EweezOff/friteuse-a-ram-musee/issues. Pas de délégué
+légales). Contact (éditeur, données personnelles, exercice des droits) : ewenn.besnier@viacesi.fr.
+Pas de délégué
 à la protection des données (non obligatoire : ni organisme public, ni suivi à grande
 échelle, ni données sensibles).
 
@@ -35,15 +36,16 @@ consignées pour mémoire car elles touchent le terminal ou les données des vis
 
 | Rubrique | Contenu |
 | --- | --- |
-| Finalité | Répondre aux questions et aux demandes d'exercice des droits reçues dans le suivi de questions (issues) du dépôt public. |
+| Finalité | Répondre aux questions et aux demandes d'exercice des droits reçues à l'adresse ewenn.besnier@viacesi.fr ou, pour les remarques sur le site, dans le suivi de questions (issues) du dépôt public. |
 | Base légale | Intérêt légitime à répondre (art. 6, 1, f) ; obligation légale pour les demandes d'exercice des droits (art. 6, 1, c et art. 12). |
-| Personnes concernées | Personnes qui ouvrent ou commentent une issue. |
-| Données | Pseudonyme GitHub et contenu du message, rendus publics par la personne elle-même. La politique demande de n'y mettre aucune donnée personnelle. |
-| Destinataires | L'équipe ; le public (issues publiques). |
-| Sous-traitant / hébergement | GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, qui héberge les issues selon ses propres conditions. |
-| Transferts hors UE | Oui (GitHub, États-Unis). |
-| Durée de conservation | Tant que le dépôt existe ; une issue peut être supprimée par l'équipe sur demande. |
-| Mesures de sécurité | Avertissement de ne publier aucune donnée personnelle ; aucune copie hors de GitHub. |
+| Personnes concernées | Personnes qui écrivent à l'adresse de contact ; personnes qui ouvrent ou commentent une issue. |
+| Données | Courriel : adresse électronique, nom s'il figure dans l'adresse ou la signature, contenu du message. Issues : pseudonyme GitHub et contenu du message, rendus publics par la personne elle-même (la politique demande de n'y mettre aucune donnée personnelle). |
+| Destinataires | Courriel : le membre de l'équipe titulaire de la boîte. Issues : l'équipe et le public. |
+| Hébergement | Courriel : messagerie d'établissement CESI (`viacesi.fr`), hébergée chez Microsoft (enregistrement MX du domaine : `viacesi-fr.mail.protection.outlook.com`), selon les conditions de l'établissement. Issues : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, selon ses propres conditions. |
+| Transferts hors UE | Issues : oui (GitHub, États-Unis). Courriel : Microsoft est une société américaine ; la localisation des données relève du contrat de l'établissement, que l'équipe ne maîtrise pas. |
+| Durée de conservation | Courriel : le temps de traiter la demande, puis suppression au plus tard un an après la réponse. Issues : tant que le dépôt existe ; une issue peut être supprimée par l'équipe sur demande. |
+| Délai de réponse | Un mois (RGPD, art. 12, 3). |
+| Mesures de sécurité | Boîte nominative protégée par l'authentification de l'établissement ; aucune copie des messages hors de la messagerie ; avertissement de ne publier aucune donnée personnelle dans les issues. |
 
 ## Fiche 3 (pour mémoire) — Journaux de l'hébergeur
 

@@ -148,3 +148,47 @@ describe('dossier PDF (source docs/dossier/dossier-conformite.html)', () => {
     expect(dossier).not.toMatch(/\d+ tests unitaires/);
   });
 });
+
+describe('contact RGPD de l’éditeur', () => {
+  const CONTACT = 'ewenn.besnier@viacesi.fr';
+  const LIEN = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
+  const registre = lire('docs/registre-traitements.md');
+  const dossier = lire('docs/dossier/dossier-conformite.html');
+
+  it('est cliquable dans les mentions légales et la politique (rubrique responsable et droits)', () => {
+    expect(mentions).toContain(LIEN);
+    expect(politique.split(LIEN)).toHaveLength(3);
+  });
+
+  it('figure au registre et dans le dossier PDF', () => {
+    expect(registre).toContain(CONTACT);
+    expect(dossier).toContain(LIEN);
+  });
+
+  it('annonce partout la même durée de conservation et le même délai de réponse', () => {
+    expect(politique).toContain('supprimés au plus tard un an après notre réponse');
+    expect(registre).toContain('suppression au plus tard un an après la réponse');
+    for (const texte of [politique, registre, dossier]) expect(texte).toContain('12, 3');
+  });
+
+  it('nomme le même hébergeur de messagerie dans la politique et le registre', () => {
+    expect(politique).toContain('hébergée chez Microsoft');
+    expect(registre).toContain('viacesi-fr.mail.protection.outlook.com');
+  });
+});
+
+describe('anonymat LCEN (art. 1-1, II) : énoncé sans être revendiqué', () => {
+  const dossier = lire('docs/dossier/dossier-conformite.html');
+
+  it('les mentions posent la condition légale sans affirmer qu’elle est remplie', () => {
+    expect(mentions).toContain('sous réserve d\'avoir communiqué leurs');
+    expect(mentions).not.toMatch(/qui ont communiqué/);
+    expect(mentions).not.toMatch(/identité n'est pas publiée/);
+  });
+
+  it('le dossier explique honnêtement la condition et le choix d’un projet étudiant', () => {
+    expect(dossier).toContain('nous ne pouvons pas affirmer que GitHub détient');
+    expect(dossier).toContain('choix assumé');
+    expect(dossier).toContain('projet étudiant');
+  });
+});
