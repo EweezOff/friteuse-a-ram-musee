@@ -8,6 +8,7 @@ beforeAll(async () => {
     <nav id="nav-salles"></nav>
     <span id="annee-debut"></span><span id="annee-fin"></span>
     <div id="visite-contenu"></div>
+    <div id="filtre"></div>
     <div id="salles"></div>
     <div id="partage"></div>
     <div id="opposition-audience"></div>`;
@@ -73,5 +74,17 @@ describe('main.js', () => {
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     expect(document.querySelector('#oeuvre-chatgpt details').open).toBe(true);
     expect(document.activeElement.id).toBe('oeuvre-chatgpt');
+  });
+
+  it('révèle l’œuvre visée par un permalien même si le filtre la masquait', () => {
+    const choix = document.getElementById('filtre-domaine');
+    choix.value = 'Cloud';
+    choix.dispatchEvent(new Event('change'));
+    expect(document.getElementById('oeuvre-passkeys').hidden).toBe(true);
+    location.hash = '#oeuvre-passkeys';
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(document.getElementById('oeuvre-passkeys').hidden).toBe(false);
+    expect(choix.value).toBe('');
+    expect(document.activeElement.id).toBe('oeuvre-passkeys');
   });
 });

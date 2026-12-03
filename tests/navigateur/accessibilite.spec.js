@@ -142,6 +142,23 @@ test('fiches détaillées ouvertes : aucune violation axe, contrastes conformes'
   await contexte.close();
 });
 
+test('filtre par domaine : au clavier seul, résultat annoncé, rendu conforme', async () => {
+  const { contexte, page } = await ouvrir('', { reducedMotion: 'reduce' });
+  const choix = page.getByRole('combobox', { name: 'Domaine' });
+  assert.equal(await page.getByRole('search', { name: 'Filtrer les œuvres' }).count(), 1);
+  // Atteint par tabulation, puis choix au clavier (flèche bas : « Cloud », premier domaine).
+  for (let i = 0; i < 40 && !(await choix.evaluate((c) => c === document.activeElement)); i++) {
+    await page.keyboard.press('Tab');
+  }
+  await page.keyboard.press('ArrowDown');
+  const statut = page.getByRole('status');
+  assert.equal(await statut.textContent(), '1 œuvre du domaine Cloud affichée.');
+  assert.equal(await page.locator('.carte:visible').count(), 1);
+  const { violations } = await new AxeBuilder({ page }).withTags(NORMES).analyze();
+  assert.deepEqual(violations.map((v) => v.id), []);
+  await contexte.close();
+});
+
 test('prefers-reduced-motion : défilement doux et transitions coupés', async () => {
   const mesurer = async (reducedMotion) => {
     const { contexte, page } = await ouvrir('', { reducedMotion });

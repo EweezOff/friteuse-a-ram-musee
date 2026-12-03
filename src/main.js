@@ -7,14 +7,17 @@ import { monterVisite } from './visite-ui.js';
 import { monterOpposition, stockageLocal } from './audience.js';
 import { URL_SITE, TEXTE_PARTAGE, liensDePartage, afficherPartage } from './partage.js';
 import { ouvrirFicheDepuisHash } from './fiche.js';
+import { monterFiltre } from './filtre.js';
 
 afficherNavigation(document, SALLES);
 afficherMusee(document, SALLES);
+const filtre = monterFiltre(document, document.getElementById('filtre'), SALLES);
 monterVisite(document, document.getElementById('visite-contenu'), construireParcours(SALLES));
 monterOpposition(document, document.getElementById('opposition-audience'), stockageLocal(window));
 afficherPartage(document, document.getElementById('partage'), liensDePartage(URL_SITE, TEXTE_PARTAGE));
 
 // Permalien #oeuvre-<id> : à l'arrivée sur la page comme lors d'un clic sur un lien interne.
-const ouvrirFiche = () => ouvrirFicheDepuisHash(document, location.hash);
+// Une œuvre masquée par le filtre est d'abord révélée (filtre remis à « Tous les domaines »).
+const ouvrirFiche = () => ouvrirFicheDepuisHash(document, location.hash, filtre.afficherTout);
 ouvrirFiche();
 window.addEventListener('hashchange', ouvrirFiche);

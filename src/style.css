@@ -177,6 +177,41 @@ main {
   cursor: not-allowed;
 }
 
+/* Le filtre masque cartes, salles et liens par l'attribut hidden, quel que soit leur display. */
+[hidden] {
+  display: none !important;
+}
+
+.filtre {
+  margin-top: 2rem;
+}
+.filtre > h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+.filtre__formulaire {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.filtre__libelle {
+  font-weight: 600;
+}
+.filtre__choix {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+  border: 2px solid var(--encre);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--encre);
+}
+.filtre__statut {
+  margin: 0.5rem 0 0;
+  min-height: 1.5em; /* réserve la ligne : pas de saut de mise en page à l'annonce */
+  color: var(--gris);
+}
+
 .salle {
   margin-top: 2.5rem;
   scroll-margin-top: 7rem;
