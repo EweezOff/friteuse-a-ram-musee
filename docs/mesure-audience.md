@@ -64,7 +64,7 @@ Dans le `<head>` de chaque page du site :
 | Adresse | 28 Geary St, Suite 650 #243, San Francisco, Californie, États-Unis |
 | Pays | États-Unis (société américaine) |
 | Contrat | accord de traitement des données (DPA) appliqué automatiquement aux clients d'Umami Cloud, qui intègre les clauses contractuelles types de la Commission européenne (décision 2021/914) |
-| Hébergement | Umami Cloud a des serveurs aux États-Unis et dans l'Union européenne ; le compte de ce site a été créé en **région UE** (choix fait à l'inscription). Umami ne publie pas le pays ni le prestataire exact par région ; sa liste de sous-traitants ultérieurs cite notamment Hetzner Online GmbH (UE) et ClickHouse, Inc. (États-Unis/UE) |
+| Hébergement | Umami Cloud a des serveurs aux États-Unis et dans l'Union européenne ; le compte de ce site a été créé en **région UE** (choix fait à l'inscription ; le lien des statistiques publiques redirige vers `cloud.umami.is/analytics/eu/share/…`). Umami ne publie pas le pays ni le prestataire exact par région ; sa liste de sous-traitants ultérieurs cite notamment Hetzner Online GmbH (UE) et ClickHouse, Inc. (États-Unis/UE) |
 | Data Privacy Framework | aucune certification trouvée dans les documents d'Umami |
 | Conservation | 6 mois (offre gratuite « Hobby ») |
 

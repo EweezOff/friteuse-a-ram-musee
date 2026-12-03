@@ -105,3 +105,21 @@ describe('description de l’envoi (constatée par tests/navigateur/reseau.spec.
     expect(analyse).toContain('adresse complète de la page (sans paramètres ni ancre)');
   });
 });
+
+describe('registre docs/registre-traitements.md', () => {
+  const registre = lire('docs/registre-traitements.md');
+
+  it('reprend les faits annoncés par la politique de confidentialité', () => {
+    for (const fait of ['6 mois', STATS, CLE_OPPOSITION, 'Umami Software, Inc., 28 Geary St, Suite 650 #243']) {
+      expect(registre).toContain(fait);
+      expect(politique).toContain(fait);
+    }
+    expect(registre).toContain('88 Colin P. Kelly Jr. Street');
+    expect(mentions).toContain('88 Colin P. Kelly Jr. Street');
+  });
+
+  it('déclare le traitement des issues, que la politique annonce aussi', () => {
+    expect(registre).toContain('Réponse aux demandes');
+    expect(politique).toContain('pseudonyme GitHub');
+  });
+});
