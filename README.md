@@ -128,7 +128,9 @@ et que la fiction reste confinée à l'aile 2046.
   opposition en un clic) ; analyse détaillée dans `docs/mesure-audience.md`. Le workflow
   `conformite.yml` ouvre le site dans Chromium à chaque push et échoue si un autre domaine
   est contacté, si un envoi part malgré l'opposition, « Do Not Track » ou hors du domaine
-  public, ou si un cookie apparaît (`tests/navigateur/reseau.spec.js`).
+  public, ou si un cookie apparaît (`tests/navigateur/reseau.spec.js`). Registre des
+  traitements : `docs/registre-traitements.md` ; dossier de 4 pages pour le jury :
+  `docs/dossier-conformite.pdf` (source HTML et `generer-pdf.sh` dans `docs/dossier/`).
 - **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 123 Ko,
   construite avec `--network=none` (en local comme en CI).
 

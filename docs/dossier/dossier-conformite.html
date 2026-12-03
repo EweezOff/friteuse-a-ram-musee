@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Dossier de conformité — Friteuse à RAM — Nuit de l'Info 2026</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font: 9.2pt/1.38 system-ui, "DejaVu Sans", sans-serif; color: #1b2433; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 1mm; color: #1e2a44; }
+  h2 { font-size: 12pt; margin: 4mm 0 1.5mm; color: #1e2a44; border-bottom: 1.5px solid #c9a227; padding-bottom: 0.6mm; }
+  h3 { font-size: 10pt; margin: 2.5mm 0 1mm; }
+  p { margin: 0 0 1.6mm; }
+  ul, ol { margin: 0 0 1.6mm; padding-left: 5mm; }
+  li { margin-bottom: 0.5mm; }
+  a { color: #1a4fa0; }
+  code, pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; }
+  code { background: #eef1f6; padding: 0 0.6mm; border-radius: 1mm; }
+  pre { background: #f3f5f9; border: 1px solid #d8dde6; border-radius: 1.5mm; padding: 1.6mm 2.2mm; margin: 0 0 2mm; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 2mm; font-size: 8.4pt; }
+  th, td { border: 1px solid #d0d6e0; padding: 0.9mm 1.5mm; vertical-align: top; text-align: left; }
+  th { background: #eef1f6; width: 24%; }
+  thead th { width: auto; }
+  .sous-titre { color: #556; margin-bottom: 3mm; }
+  .cles { border: 1.5px solid #1e2a44; border-radius: 2mm; padding: 2mm 3mm; margin-bottom: 2.5mm; }
+  .cles p { margin: 0.4mm 0; }
+  .ok { color: #17663a; font-weight: 700; }
+  .vigilance { color: #9a4b00; font-weight: 700; }
+  .saut { break-before: page; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .note { font-size: 8.2pt; color: #445; }
+  img.capture { width: 100%; border: 1px solid #d0d6e0; border-radius: 1.5mm; margin: 1mm 0 2mm; }
+</style>
+</head>
+<body>
+
+<h1>Dossier de conformité « Conforme by design »</h1>
+<p class="sous-titre">Équipe « Friteuse à RAM » — Nuit de l'Info 2026 — Musée des réussites du numérique et de l'IA (2006-2046) — état au 3 décembre 2026</p>
+
+<div class="cles">
+  <p><strong>Site</strong> : <a href="https://eweezoff.github.io/friteuse-a-ram-musee/">https://eweezoff.github.io/friteuse-a-ram-musee/</a></p>
+  <p><strong>Statistiques publiques (lecture)</strong> : <a href="https://cloud.umami.is/share/gMPPSMbhRuIJoFBV">https://cloud.umami.is/share/gMPPSMbhRuIJoFBV</a></p>
+  <p><strong>Code source et preuves</strong> : <a href="https://github.com/EweezOff/friteuse-a-ram-musee">https://github.com/EweezOff/friteuse-a-ram-musee</a> (dossier <code>docs/</code>)</p>
+  <p><strong>Pages légales</strong> : <a href="https://eweezoff.github.io/friteuse-a-ram-musee/mentions-legales.html">mentions légales</a> · <a href="https://eweezoff.github.io/friteuse-a-ram-musee/confidentialite.html">politique de confidentialité</a> (liens en pied de chaque page)</p>
+</div>
+
+<h2>1. Ce que fait le site, en une minute</h2>
+<ul>
+  <li>Un site statique (HTML, CSS, JavaScript) servi par GitHub Pages : <strong>aucun compte, aucun formulaire, aucun cookie, aucune base de données</strong>, polices système, aucun contenu embarqué d'un tiers.</li>
+  <li>Une seule ressource externe : la <strong>mesure d'audience Umami Cloud</strong>, sans cookie, chargée depuis <code>cloud.umami.is</code> et qui envoie une requête par page vue à <code>gateway.umami.is</code>.</li>
+  <li>Un bouton <strong>« Ne pas être compté »</strong> en pied de chaque page, et le respect de « Do Not Track ».</li>
+  <li>Des boutons de <strong>partage</strong> (Bluesky, LinkedIn, courriel) qui sont de simples liens : rien ne part vers un réseau social avant le clic.</li>
+  <li>Ces affirmations sont <strong>vérifiées automatiquement à chaque push</strong> : un test Chromium échoue si le navigateur contacte un autre domaine qu'Umami (section 5), et un test de cohérence échoue si les pages légales ou ce dossier ne décrivent plus la configuration réelle.</li>
+</ul>
+
+<h2>2. Visite témoin : mode d'emploi</h2>
+<ol>
+  <li>Ouvrir <a href="https://eweezoff.github.io/friteuse-a-ram-musee/">le site</a> dans un navigateur <strong>sans « Do Not Track », sans bloqueur de publicité</strong> et sans avoir cliqué sur « Ne pas être compté ».</li>
+  <li>Ouvrir <a href="https://cloud.umami.is/share/gMPPSMbhRuIJoFBV">les statistiques publiques</a> (le lien redirige vers <code>cloud.umami.is/analytics/eu/share/…</code> : le compte est en région UE) et rafraîchir : la page vue apparaît.</li>
+  <li>Pour vérifier l'opposition : cliquer « Ne pas être compté », changer de page ; aucune nouvelle page vue n'est comptée. « Être de nouveau compté » rétablit la mesure.</li>
+</ol>
+<p class="note">Une visite n'est volontairement <strong>pas</strong> comptée si le navigateur envoie « Do Not Track », si l'opposition est active, si un bloqueur bloque Umami, ou si le site est consulté ailleurs que sur <code>eweezoff.github.io</code> (copie locale, image Docker) grâce à <code>data-domains</code>.</p>
+
+<h2>3. Mentions légales (LCEN) et politique de confidentialité (RGPD, art. 13)</h2>
+<table>
+  <tr><th>Éditeur</th><td>Équipe « Friteuse à RAM » (Nuit de l'Info 2026), à titre non professionnel, avec la faculté d'anonymat de l'<strong>article 1-1, II</strong> de la loi n° 2004-575 (LCEN, numérotation issue de la loi n° 2024-449 du 21 mai 2024).</td></tr>
+  <tr><th>Hébergeur</th><td>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. GitHub ne publie pas de numéro de téléphone ; contact : https://support.github.com/.</td></tr>
+  <tr><th>Politique</th><td>Responsable, finalité, base légale, données réellement envoyées, domaines contactés, sous-traitant et transferts, durée (6 mois), journaux IP de GitHub Pages, stockage local, partage, droits et réclamation CNIL. Chaque chiffre et nom de domaine cité est contrôlé par <code>src/conformite.test.js</code>.</td></tr>
+</table>
+
+<div class="saut"></div>
+<h2>4. Registre des activités de traitement (RGPD, art. 30) — synthèse</h2>
+<p>Version complète : <code>docs/registre-traitements.md</code>. Responsable : équipe « Friteuse à RAM », contact par les issues du dépôt public. Pas de DPO (non obligatoire).</p>
+
+<h3>Fiche 1 — Mesure d'audience</h3>
+<table>
+  <tr><th>Finalité</th><td>Compter les pages vues du site (quelles salles intéressent) et montrer au jury que la mesure fonctionne. Ni publicité, ni profilage, ni croisement.</td></tr>
+  <tr><th>Base légale</th><td>Intérêt légitime (art. 6, 1, f) ; dispense de consentement (art. 82 loi Informatique et Libertés, conditions CNIL : section 5).</td></tr>
+  <tr><th>Personnes</th><td>Visiteurs du site, hors « Do Not Track » et opposition.</td></tr>
+  <tr><th>Données</th><td>Par page vue : identifiant du site, taille d'écran, langue, titre, nom d'hôte, adresse complète de la page sans paramètres ni ancre, référent. Reçues avec la requête : IP et <code>User-Agent</code>, dont Umami déduit pays, navigateur, système, type d'appareil. Aucun identifiant de visiteur, aucun cookie.</td></tr>
+  <tr><th>Destinataires</th><td>L'équipe ; le public en agrégats (lien des statistiques).</td></tr>
+  <tr><th>Sous-traitant</th><td>Umami Software, Inc., 28 Geary St, Suite 650 #243, San Francisco, Californie, États-Unis ; DPA appliqué automatiquement (umami.is/dpa).</td></tr>
+  <tr><th>Transferts</th><td>Données en région UE d'Umami Cloud ; accès possible depuis les États-Unis, encadré par les clauses contractuelles types (décision 2021/914) du DPA. Pas de certification Data Privacy Framework trouvée.</td></tr>
+  <tr><th>Conservation</th><td>6 mois (offre « Hobby »). Journaux d'exploitation d'Umami : durée non publiée.</td></tr>
+  <tr><th>Sécurité</th><td>HTTPS ; URL tronquée ; <code>data-domains</code> ; « Do Not Track » ; agrégats seulement ; test Chromium en CI.</td></tr>
+</table>
+
+<h3>Fiche 2 — Réponse aux demandes (issues du dépôt)</h3>
+<table>
+  <tr><th>Finalité / base</th><td>Répondre aux questions et aux demandes d'exercice des droits ; intérêt légitime et obligation légale (art. 12).</td></tr>
+  <tr><th>Données</th><td>Pseudonyme GitHub et message, publiés par la personne (la politique demande de n'y mettre aucune donnée personnelle).</td></tr>
+  <tr><th>Hébergement</th><td>GitHub, Inc., États-Unis (transfert hors UE), selon ses propres conditions.</td></tr>
+  <tr><th>Conservation</th><td>Tant que le dépôt existe ; suppression d'une issue sur demande.</td></tr>
+</table>
+
+<h3>Pour mémoire (pas des traitements de l'équipe)</h3>
+<ul>
+  <li><strong>Journaux de GitHub Pages</strong> : GitHub journalise l'IP de chaque visiteur « à des fins de sécurité », pour son propre compte ; l'équipe n'y a pas accès. Annoncé dans la politique.</li>
+  <li><strong>Clé <code>umami.disabled</code></strong> : écrite dans le <code>localStorage</code> seulement sur clic « Ne pas être compté » ; ne quitte jamais le navigateur ; traceur de conservation du choix, exempté.</li>
+  <li><strong>Partage</strong> : liens simples, aucune donnée transmise avant le clic.</li>
+</ul>
+
+<div class="saut"></div>
+<h2>5. Choix de la mesure d'audience, et preuves</h2>
+<p><strong>Pourquoi Umami Cloud.</strong> Le sujet impose une mesure visible par le jury. Umami fonctionne sans cookie ni identifiant, publie des statistiques en lecture seule, et son script est court et lisible (9 490 octets, analysé ligne à ligne). Auto-héberger Umami supprimerait le fournisseur américain, mais GitHub Pages ne sert que des fichiers statiques : c'est le risque résiduel assumé, encadré par le DPA et réduit par l'hébergement en région UE.</p>
+
+<h3>Intégration (identique sur les trois pages)</h3>
+<pre>&lt;script defer src="https://cloud.umami.is/script.js"
+  data-website-id="4fb233ce-367c-4636-938e-11e178a64a77"
+  data-do-not-track="true" data-domains="eweezoff.github.io"
+  data-exclude-search="true" data-exclude-hash="true"&gt;&lt;/script&gt;</pre>
+
+<h3>Exemption de consentement CNIL : condition par condition</h3>
+<table>
+  <thead><tr><th>Condition de la CNIL</th><th>Situation du site</th><th>Verdict</th></tr></thead>
+  <tr><td>Finalité limitée à la mesure d'audience, pour le compte exclusif de l'éditeur</td><td>pages vues seulement ; Umami sous-traitant (DPA)</td><td class="ok">rempli</td></tr>
+  <tr><td>Statistiques anonymes uniquement</td><td>aucun identifiant envoyé, URL tronquée, agrégats</td><td class="ok">rempli</td></tr>
+  <tr><td>Pas de recoupement ni de suivi de la navigation entre sites</td><td>aucune autre donnée collectée ; aucun cookie ni identifiant partagé ; envoi limité au domaine du site</td><td class="ok">rempli</td></tr>
+  <tr><td>Traceurs limités à 13 mois, données à 25 mois</td><td>aucun traceur de mesure ; données conservées 6 mois</td><td class="ok">rempli</td></tr>
+  <tr><td>Information et droit d'opposition</td><td>politique de confidentialité ; bouton « Ne pas être compté » ; « Do Not Track »</td><td class="ok">rempli</td></tr>
+  <tr><td>Vigilance sur les transferts hors UE</td><td>région UE, mais fournisseur américain ; clauses contractuelles types</td><td class="vigilance">vigilance</td></tr>
+</table>
+<p>« Sans cookie » ne suffit pas à sortir de l'article 82 : le script lit la taille d'écran, la langue et la clé d'opposition. C'est le respect des conditions ci-dessus, et non l'absence de cookie, qui justifie l'absence de bandeau. Analyse complète : <code>docs/mesure-audience.md</code>.</p>
+
+<h3>Preuve 1 : test Chromium <code>tests/navigateur/reseau.spec.js</code></h3>
+<p>Le site construit est servi à l'adresse de GitHub Pages ; le <em>vrai</em> script Umami est chargé, ses envois sont interceptés (pour ne pas fausser les statistiques) et chaque requête du navigateur est relevée. Exécuté à chaque push par le workflow <code>conformite.yml</code> (<a href="https://github.com/EweezOff/friteuse-a-ram-musee/actions/runs/47204531265">run vert du 3 décembre 2026</a>, rapport JSON en artefact).</p>
+<table>
+  <thead><tr><th>Scénario</th><th>Résultat constaté</th></tr></thead>
+  <tr><td>Visite des 3 pages</td><td class="ok">domaines contactés : <code>eweezoff.github.io</code>, <code>cloud.umami.is</code>, <code>gateway.umami.is</code> — 3 envois — 0 cookie</td></tr>
+  <tr><td>Partage, sans clic</td><td class="ok"><code>bsky.app</code> et <code>www.linkedin.com</code> jamais contactés</td></tr>
+  <tr><td>Opposition puis révocation</td><td class="ok">clé <code>umami.disabled = "1"</code> ; 0 envoi après opposition ; envoi repris après « Être de nouveau compté »</td></tr>
+  <tr><td>« Do Not Track »</td><td class="ok">script chargé, 0 envoi</td></tr>
+  <tr><td>Copie locale / Docker (<code>127.0.0.1</code>)</td><td class="ok">0 envoi</td></tr>
+</table>
+<p class="note">Contre-épreuve : une police Google Fonts ajoutée à la page fait échouer 3 scénarios sur 5.</p>
+
+<h3>Preuve 2 : contenu exact d'un envoi capturé</h3>
+<pre>POST https://gateway.umami.is/api/send
+{ "type": "event", "payload": {
+    "website": "4fb233ce-367c-4636-938e-11e178a64a77", "screen": "1280x720",
+    "language": "fr-FR", "title": "Musée des réussites du numérique et de l'IA (2006-2046)",
+    "hostname": "eweezoff.github.io",
+    "url": "https://eweezoff.github.io/friteuse-a-ram-musee/", "referrer": "" } }</pre>
+<p class="note">Pas de champ d'identifiant de visiteur. Le test refuse tout champ non annoncé dans la politique, une URL contenant <code>?</code> ou <code>#</code>, et un autre hôte (<code>src/reseau.js</code>).</p>
+
+<div class="saut"></div>
+<h2>6. Choix du partage, et preuves</h2>
+<p><strong>Pourquoi des liens d'intention.</strong> Les boutons officiels des réseaux sociaux chargent un script ou une iframe du réseau dès l'affichage de la page : ils déposent ou lisent des traceurs et informent le réseau de la visite <em>avant tout clic</em>, ce qui imposerait un consentement. Un lien d'intention ne transmet rien tant que le visiteur ne clique pas ; il n'y a donc rien à consentir. Bluesky et LinkedIn documentent un format d'URL de partage ; le courriel complète sans aucun tiers.</p>
+
+<div class="deux">
+<div>
+<h3>Code (<code>src/partage.js</code>, extrait)</h3>
+<pre>`https://bsky.app/intent/compose?text=${enc(`${texte} ${url}`)}`
+`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`
+`mailto:?subject=${enc(texte)}&amp;body=${enc(url)}`
+// lien.rel = 'noreferrer' ; &lt;meta name="referrer" content="no-referrer"&gt;</pre>
+<ul>
+  <li>L'URL partagée est toujours l'adresse publique, jamais <code>location.href</code> : on ne partage pas une adresse locale.</li>
+  <li><code>noreferrer</code> et la balise <code>meta referrer</code> : le réseau ne reçoit pas l'adresse de la page d'origine.</li>
+  <li>Aucune donnée personnelle dans le texte partagé.</li>
+</ul>
+</div>
+<div>
+<h3>Rendu réel (pied de page du site)</h3>
+<img class="capture" src="pied.png" alt="Pied de page : liens de partage Bluesky, LinkedIn, courriel ; mention Umami et lien des statistiques ; bouton Ne pas être compté ; liens vers les pages légales" />
+</div>
+</div>
+
+<h2>7. Comment la cohérence est garantie</h2>
+<ul>
+  <li><code>src/conformite.test.js</code> (exécuté par <code>npm test</code>) lit les trois pages HTML, la politique, les mentions légales, le registre et l'analyse : même snippet Umami partout, aucune autre ressource externe, mêmes domaines, même clé d'opposition, même durée de conservation, même sous-traitant, article LCEN en vigueur, aucune phrase « aucun traceur ».</li>
+  <li>La politique réseau (domaines autorisés, champs annoncés d'un envoi) est écrite <strong>une seule fois</strong> dans <code>src/reseau.js</code> et partagée par les tests unitaires et le test Chromium.</li>
+  <li>Tests unitaires à 100 % de couverture (lignes, branches, fonctions), sans exclusion.</li>
+</ul>
+
+<h2>8. Limites et points de vigilance assumés</h2>
+<ul>
+  <li><span class="vigilance">Transfert</span> : Umami est une société américaine. Données en région UE et clauses contractuelles types, mais un accès depuis les États-Unis reste possible.</li>
+  <li><span class="vigilance">Journaux</span> : Umami (journaux d'exploitation) et GitHub Pages (sécurité) voient l'adresse IP ; leurs durées ne sont pas publiées.</li>
+  <li><span class="vigilance">Script tiers</span> : <code>script.js</code> est servi par Umami ; une modification de leur côté changerait le comportement. Le test Chromium charge le vrai script à chaque push et le détecterait (champ non annoncé, domaine nouveau).</li>
+  <li><span class="vigilance">Contact</span> : les issues publiques sont le seul canal ; la politique demande de n'y publier aucune donnée personnelle.</li>
+</ul>
+
+<h2>Sources (consultées le 3 décembre 2026)</h2>
+<p class="note">
+CNIL, outils de mesure d'audience : cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience · CNIL, délibération n° 2020-091 du 17 septembre 2020 (lignes directrices cookies et traceurs) · LCEN, art. 1-1 et 1-2 (Légifrance, loi n° 2004-575, version issue de la loi n° 2024-449) · RGPD, art. 6, 11, 12, 13, 30 · Umami : umami.is/privacy, umami.is/dpa, umami.is/subprocessors, umami.is/pricing, docs.umami.is/docs/tracker-configuration, cloud.umami.is/script.js · GitHub : docs.github.com (What is GitHub Pages?, section Data collection), adresse de GitHub, Inc. · Bluesky : docs.bsky.app (action intents) · LinkedIn : format share-offsite.
+</p>
+
+</body>
+</html>

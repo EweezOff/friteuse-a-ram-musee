@@ -123,3 +123,28 @@ describe('registre docs/registre-traitements.md', () => {
     expect(politique).toContain('pseudonyme GitHub');
   });
 });
+
+describe('dossier PDF (source docs/dossier/dossier-conformite.html)', () => {
+  const dossier = lire('docs/dossier/dossier-conformite.html');
+
+  it('cite le site, les statistiques et la configuration réelle', () => {
+    for (const fait of [URL_SITE, STATS, ID_SITE_UMAMI, CLE_OPPOSITION, 'gateway.umami.is', '6 mois']) {
+      expect(dossier).toContain(fait);
+    }
+  });
+
+  it('reprend le sous-traitant, l’hébergeur et l’article LCEN des pages légales', () => {
+    expect(dossier).toContain('Umami Software, Inc., 28 Geary St, Suite 650 #243');
+    expect(dossier).toContain('88 Colin P. Kelly Jr. Street');
+    expect(dossier).toContain('article 1-1, II');
+  });
+
+  it('décrit les liens de partage effectivement générés', () => {
+    expect(dossier).toContain('https://bsky.app/intent/compose?text=');
+    expect(dossier).toContain('https://www.linkedin.com/sharing/share-offsite/?url=');
+  });
+
+  it('ne fige pas un nombre de tests qui deviendrait faux', () => {
+    expect(dossier).not.toMatch(/\d+ tests unitaires/);
+  });
+});
