@@ -6,7 +6,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { connect } from 'node:net';
 import { join } from 'node:path';
 
-export const IMAGE = process.env.IMAGE ?? 'friteuse-musee';
+// IMAGE_TEST et non IMAGE : les workflows définissent déjà IMAGE (nom de publication GHCR).
+export const IMAGE = process.env.IMAGE_TEST ?? 'friteuse-musee';
 export const DIST = new URL('../../dist/', import.meta.url).pathname;
 
 export const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8' }).trim();
