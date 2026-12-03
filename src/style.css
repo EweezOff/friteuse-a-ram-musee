@@ -213,12 +213,64 @@ main {
 }
 
 .salle {
+  /* Identité de salle : accent (texte ≥ 4,5:1 sur blanc, papier et teinte) et teinte de fond. */
+  --accent: var(--or-texte);
+  --teinte: #f6efdd;
   margin-top: 2.5rem;
   scroll-margin-top: 7rem;
 }
+.salle--theme-1 {
+  --accent: #0e6a85;
+  --teinte: #e4f3f6;
+}
+.salle--theme-2 {
+  --accent: #4338ca;
+  --teinte: #ecedfd;
+}
+.salle--theme-3 {
+  --accent: #17703a;
+  --teinte: #e6f4ea;
+}
+.salle--theme-4 {
+  --accent: #a61b1b;
+  --teinte: #fbeaea;
+}
+.salle--theme-5 {
+  --accent: var(--fiction);
+  --teinte: #f2ecf9;
+}
+/* Cartel d'entrée de salle : bandeau teinté, emblème à gauche, filet d'accent. */
+.salle__entete {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--teinte);
+  border-left: 6px solid var(--accent);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.salle__embleme {
+  flex: none;
+  color: var(--accent);
+}
 .salle__titre {
-  border-bottom: 2px solid var(--or);
-  padding-bottom: 0.25rem;
+  margin: 0;
+}
+.salle__periode {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+.salle__cartel {
+  margin: 0.4rem 0 0;
+  max-width: 45rem;
+}
+@media (max-width: 30rem) {
+  .salle__embleme {
+    width: 36px;
+    height: 36px;
+  }
 }
 /* La dernière salle doit pouvoir remonter sous la barre collante. */
 .salle:last-child {
@@ -227,24 +279,20 @@ main {
 .salle:focus {
   outline: none;
 }
-.salle:focus > .salle__titre {
+.salle:focus > .salle__entete {
   outline: 3px solid var(--or);
   outline-offset: 4px;
-}
-.salle--fiction .salle__titre {
-  border-color: var(--fiction);
 }
 
 .frise {
   list-style: none;
   padding: 0 0 0 1.5rem;
-  border-left: 3px solid var(--or);
+  border-left: 3px solid var(--accent);
   display: grid;
   gap: 1rem;
 }
 .salle--fiction .frise {
   border-left-style: dashed;
-  border-left-color: var(--fiction);
 }
 
 .carte {
@@ -263,13 +311,10 @@ main {
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: var(--or);
+  background: var(--accent, var(--or));
 }
 .carte--fiction {
   border: 1px dashed var(--fiction);
-}
-.carte--fiction .carte__point {
-  background: var(--fiction);
 }
 .carte__entete {
   margin: 0;
@@ -278,10 +323,7 @@ main {
 }
 .carte__annee {
   font-weight: 700;
-  color: var(--or-texte);
-}
-.carte--fiction .carte__annee {
-  color: var(--fiction);
+  color: var(--accent, var(--or-texte));
 }
 .carte__titre {
   margin: 0.25rem 0;

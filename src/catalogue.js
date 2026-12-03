@@ -1,9 +1,11 @@
 // Catalogue du musée, organisé en salles. Chaque salle a exactement une œuvre « phare »,
-// étape de la visite guidée. Les œuvres de l'aile 2046 sont des fictions.
+// étape de la visite guidée, et un cartel d'introduction. Les œuvres de l'aile 2046 sont des fictions.
 export const SALLES = [
   {
     numero: 1,
     titre: 'Le monde dans la poche',
+    cartel:
+      'Trois années suffisent pour poser les fondations du numérique d’aujourd’hui : le calcul se loue, le téléphone devient un ordinateur de poche, le code se partage.',
     oeuvres: [
       {
         id: 'aws',
@@ -38,6 +40,8 @@ export const SALLES = [
   {
     numero: 2,
     titre: 'L’éveil des machines',
+    cartel:
+      'Longtemps marginaux, les réseaux de neurones apprennent à voir, puis à jouer, puis à converser. Dix ans séparent AlexNet de ChatGPT.',
     oeuvres: [
       {
         id: 'alexnet',
@@ -72,6 +76,8 @@ export const SALLES = [
   {
     numero: 3,
     titre: 'La science accélérée',
+    cartel:
+      'L’IA devient un instrument scientifique : un problème de biologie ouvert depuis un demi-siècle cède en 2020, et le prix Nobel le consacre quatre ans plus tard.',
     oeuvres: [
       {
         id: 'alphafold2',
@@ -97,6 +103,8 @@ export const SALLES = [
   {
     numero: 4,
     titre: 'La forteresse numérique',
+    cartel:
+      'Chiffrement par défaut, droit des données, fin annoncée du mot de passe : le numérique apprend à protéger celles et ceux qui l’utilisent.',
     oeuvres: [
       {
         id: 'lets-encrypt',
@@ -140,6 +148,8 @@ export const SALLES = [
   {
     numero: 5,
     titre: 'Aile 2046',
+    cartel:
+      'Aile d’anticipation : chaque œuvre est une fiction assumée, signalée comme telle et ancrée dans une tendance réelle, datée et sourcée.',
     fiction: true,
     oeuvres: [
       {
