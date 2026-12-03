@@ -1,3 +1,4 @@
-# Liste blanche : seul dist/ entre dans le contexte de build.
+# Liste blanche : seuls le site construit et le serveur entrent dans le contexte.
 *
 !dist/
+!docker/busybox-httpd
