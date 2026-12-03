@@ -5,9 +5,12 @@ import { readFileSync } from 'node:fs';
 import { CLE_OPPOSITION } from './audience.js';
 import { URL_SITE } from './partage.js';
 import { ID_SITE_UMAMI } from './reseau.js';
+import { SALLES } from './catalogue.js';
 
 const lire = (fichier) => readFileSync(new URL(`../${fichier}`, import.meta.url), 'utf8');
-const PAGES = ['index.html', 'mentions-legales.html', 'confidentialite.html'];
+const PAGES = ['index.html', 'mentions-legales.html', 'confidentialite.html', '404.html'];
+// La 404 peut être servie à n'importe quelle profondeur : ses liens internes sont absolus.
+const racine = (fichier) => (fichier === '404.html' ? new URL(URL_SITE).pathname : './');
 const ID_SITE = ID_SITE_UMAMI;
 const STATS = 'https://cloud.umami.is/share/gMPPSMbhRuIJoFBV';
 const politique = lire('confidentialite.html');
@@ -39,9 +42,28 @@ describe.each(PAGES)('%s', (fichier) => {
   it('donne accès aux statistiques, à l’opposition et aux pages légales', () => {
     expect(html).toContain(STATS);
     expect(html).toContain('id="opposition-audience"');
-    expect(html).toContain('href="./mentions-legales.html"');
-    expect(html).toContain('href="./confidentialite.html"');
+    expect(html).toContain(`href="${racine(fichier)}mentions-legales.html"`);
+    expect(html).toContain(`href="${racine(fichier)}confidentialite.html"`);
     expect(html).toContain('<meta name="referrer" content="no-referrer" />');
+  });
+});
+
+describe('page 404', () => {
+  const page = lire('404.html');
+
+  it('renvoie vers chaque salle du musée, sous son vrai titre', () => {
+    const liens = [...page.matchAll(/<a href="([^"]+#salle-\d)">([^<]+)<\/a>/g)];
+    expect(liens.map(([, href, texte]) => [href, texte])).toEqual(
+      SALLES.map((s) => [`${new URL(URL_SITE).pathname}#salle-${s.numero}`, `Salle ${s.numero} · ${s.titre}`]),
+    );
+  });
+
+  it('n’est pas indexée et n’a aucun lien relatif qui casserait en profondeur', () => {
+    expect(page).toContain('<meta name="robots" content="noindex" />');
+    const relatifs = [...page.matchAll(/\shref="([^"]+)"/g)]
+      .map((m) => m[1])
+      .filter((u) => !/^(https:\/\/|\/|#)/.test(u));
+    expect(relatifs).toEqual([]);
   });
 });
 

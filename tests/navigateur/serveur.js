@@ -13,7 +13,8 @@ const TYPES = {
 };
 
 export const ORIGINE_SITE = new URL(URL_SITE).origin;
-export const PAGES = ['', 'mentions-legales.html', 'confidentialite.html'];
+// La dernière est une adresse inconnue, à deux niveaux de profondeur : la 404 du musée.
+export const PAGES = ['', 'mentions-legales.html', 'confidentialite.html', 'salle-9/oeuvre-perdue'];
 
 export async function servirDist(
   contexte,
@@ -25,7 +26,9 @@ export async function servirDist(
       const corps = await readFile(new URL(chemin, DIST));
       await route.fulfill({ body: corps, contentType: TYPES[extname(chemin)] });
     } catch {
-      await route.fulfill({ status: 404, body: 'introuvable' });
+      // Comme GitHub Pages : la 404 du site, avec le statut 404.
+      const page404 = await readFile(new URL('404.html', DIST));
+      await route.fulfill({ status: 404, body: page404, contentType: TYPES['.html'] });
     }
   });
 }

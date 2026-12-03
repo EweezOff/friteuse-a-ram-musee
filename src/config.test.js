@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import config from '../vite.config.js';
+import config, { urlRessource } from '../vite.config.js';
 
 // Garde-fou : SonarCloud lit coverage/lcov.info, ce rapport ne doit jamais disparaître.
 describe('vite.config.js', () => {
@@ -12,8 +12,18 @@ describe('vite.config.js', () => {
     expect(config.base).toBe('./');
   });
 
-  it('construit les trois pages du site', () => {
+  it('construit les quatre pages du site, dont la 404', () => {
     const pages = Object.values(config.build.rollupOptions.input).map((f) => f.split('/').pop());
-    expect(pages).toEqual(['index.html', 'mentions-legales.html', 'confidentialite.html']);
+    expect(pages).toEqual(['index.html', 'mentions-legales.html', 'confidentialite.html', '404.html']);
+  });
+
+  it('donne des chemins absolus aux ressources de la 404, relatifs ailleurs', () => {
+    expect(config.experimental.renderBuiltUrl).toBe(urlRessource);
+    const html = (page) => ({ hostType: 'html', hostId: `/projet/${page}` });
+    expect(urlRessource('assets/a.css', html('404.html'))).toBe('/friteuse-a-ram-musee/assets/a.css');
+    expect(urlRessource('assets/a.css', html('index.html'))).toEqual({ relative: true });
+    expect(urlRessource('assets/a.js', { hostType: 'js', hostId: 'assets/404.html.js' })).toEqual({
+      relative: true,
+    });
   });
 });

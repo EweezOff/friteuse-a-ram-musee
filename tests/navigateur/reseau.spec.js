@@ -57,7 +57,7 @@ test('visite normale : seul Umami est contacté, aucun cookie, envoi conforme', 
   }
   assert.deepEqual(requetesInterdites(requetes, ORIGINE), []);
   assert.ok(requetes.includes('https://cloud.umami.is/script.js'), 'script Umami chargé');
-  assert.equal(envois.length, 3, 'une page vue envoyée par page');
+  assert.equal(envois.length, PAGES.length, 'une page vue envoyée par page');
   for (const envoi of envois) assert.deepEqual(ecartsEnvoi(envoi), []);
   assert.deepEqual(await contexte.cookies(), []);
   rapport.scenarios.visite = { hotes: hotes(requetes), envois };

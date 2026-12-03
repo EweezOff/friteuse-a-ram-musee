@@ -159,6 +159,24 @@ test('filtre par domaine : au clavier seul, résultat annoncé, rendu conforme',
   await contexte.close();
 });
 
+test('404 : statut 404, page du musée stylée, liens absolus qui fonctionnent', async () => {
+  const contexte = await navigateur.newContext({ locale: 'fr-FR' });
+  await servirDist(contexte);
+  await contexte.route('https://cloud.umami.is/**', (route) => route.abort());
+  const page = await contexte.newPage();
+  const reponse = await page.goto(`${URL_SITE}a/b/c/inconnue`);
+  assert.equal(reponse.status(), 404);
+  assert.equal(await page.locator('h1').textContent(), 'Salle introuvable');
+  // Feuille de style chargée malgré la profondeur de l'URL.
+  const fond = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  assert.equal(fond, 'rgb(251, 248, 242)');
+  assert.equal(await page.locator('#opposition-audience button').count(), 1);
+  await page.getByRole('link', { name: 'Salle 4 · La forteresse numérique' }).click();
+  await page.waitForURL(`${URL_SITE}#salle-4`);
+  assert.equal(await page.locator('#salle-4').count(), 1);
+  await contexte.close();
+});
+
 test('prefers-reduced-motion : défilement doux et transitions coupés', async () => {
   const mesurer = async (reducedMotion) => {
     const { contexte, page } = await ouvrir('', { reducedMotion });

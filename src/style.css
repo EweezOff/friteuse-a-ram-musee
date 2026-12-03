@@ -450,3 +450,15 @@ main {
   border-left: 4px solid var(--or);
   padding: 0.75rem 1rem;
 }
+
+/* Page 404 */
+.introuvable__code {
+  margin: 1.5rem 0 0;
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--or-texte);
+}
+.introuvable__salles a {
+  color: var(--encre);
+}

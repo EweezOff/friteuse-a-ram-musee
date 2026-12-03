@@ -1,7 +1,16 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { URL_SITE } from './src/partage.js';
 
 const page = (fichier) => fileURLToPath(new URL(fichier, import.meta.url));
+
+// La page 404 est servie par GitHub Pages à n'importe quelle profondeur d'URL
+// (/friteuse-a-ram-musee/a/b/c) : ses ressources doivent avoir un chemin absolu.
+export const CHEMIN_PUBLIC = new URL(URL_SITE).pathname;
+export function urlRessource(fichier, { hostType, hostId }) {
+  if (hostType === 'html' && hostId.endsWith('404.html')) return `${CHEMIN_PUBLIC}${fichier}`;
+  return { relative: true };
+}
 
 export default defineConfig({
   // Chemins relatifs : le même dist/ marche sous /friteuse-a-ram-musee/ (Pages) et à la racine (Docker).
@@ -12,8 +21,12 @@ export default defineConfig({
         accueil: page('index.html'),
         mentions: page('mentions-legales.html'),
         confidentialite: page('confidentialite.html'),
+        introuvable: page('404.html'),
       },
     },
+  },
+  experimental: {
+    renderBuiltUrl: urlRessource,
   },
   test: {
     environment: 'node',
@@ -23,7 +36,7 @@ export default defineConfig({
       // lcov.info est le format lu par SonarCloud (sonar.javascript.lcov.reportPaths)
       reporter: ['text', 'lcov'],
       reportsDirectory: 'coverage',
-      include: ['src/**/*.js'],
+      include: ['src/**/*.js', 'vite.config.js'],
     },
   },
 });

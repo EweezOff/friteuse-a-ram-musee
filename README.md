@@ -126,7 +126,7 @@ et que la fiction reste confinée à l'aile 2046.
 - Contrastes WCAG AA : le texte doré utilise `--or-texte` (5,32:1), `--or` est réservé aux
   filets et contours (3:1 suffit).
 - Vérifié automatiquement par `tests/navigateur/accessibilite.spec.js` (axe-core, WCAG 2.2 A
-  et AA + bonnes pratiques, sur les trois pages) : aucune violation, aucun contraste laissé
+  et AA + bonnes pratiques, sur les quatre pages, 404 comprise) : aucune violation, aucun contraste laissé
   « à vérifier » par axe, focus visible à chaque tabulation, lien d'évitement fonctionnel et
   non recouvert, préférence de mouvement respectée. axe-core n'est qu'une dépendance de
   développement : rien n'est ajouté au site publié.
