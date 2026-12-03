@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Image de partage (Open Graph) du musée</title>
+    <!-- Source de public/og-image.png (1200 × 630), régénérée par generer-og-image.sh.
+         Polices système uniquement, aucune ressource externe. -->
+    <style>
+      html, body { margin: 0; }
+      body {
+        width: 1200px; height: 630px; box-sizing: border-box; padding: 72px 88px;
+        background: #1d2a44; color: #fbf8f2;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .surtitre { margin: 0; color: #f2c14e; font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+      h1 { margin: 18px 0 0; font-size: 72px; line-height: 1.08; max-width: 980px; }
+      .periode { margin: 22px 0 0; font-size: 40px; color: #f2c14e; font-weight: 700; }
+      .frise { position: relative; height: 40px; margin: 0 8px; }
+      .frise::before { content: ''; position: absolute; left: 0; right: 120px; top: 18px; border-top: 4px solid #b8860b; }
+      .frise::after { content: ''; position: absolute; right: 0; width: 120px; top: 18px; border-top: 4px dashed #a98bd6; }
+      .point { position: absolute; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: #f2c14e; }
+      .point--fiction { background: #a98bd6; }
+      .pied { margin: 0; font-size: 28px; color: #d9dde6; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <p class="surtitre">Nuit de l'Info 2026</p>
+      <h1>Musée des réussites du numérique et de l'IA</h1>
+      <p class="periode">2006 → 2046</p>
+    </div>
+    <div class="frise" aria-hidden="true">
+      <span class="point" style="left: 0"></span>
+      <span class="point" style="left: 24%"></span>
+      <span class="point" style="left: 48%"></span>
+      <span class="point" style="left: 72%"></span>
+      <span class="point point--fiction" style="right: 0"></span>
+    </div>
+    <p class="pied">5 salles · 16 œuvres · une aile 2046 de fictions assumées</p>
+  </body>
+</html>

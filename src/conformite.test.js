@@ -48,6 +48,38 @@ describe.each(PAGES)('%s', (fichier) => {
   });
 });
 
+describe('aperçu de partage (Open Graph)', () => {
+  const accueil = lire('index.html');
+  const meta = (propriete) =>
+    accueil.match(new RegExp(`<meta\\s+property="${propriete}"\\s+content="([^"]+)"`))?.[1];
+
+  it('décrit le musée, à son adresse publique', () => {
+    expect(meta('og:url')).toBe(URL_SITE);
+    expect(meta('og:type')).toBe('website');
+    expect(meta('og:locale')).toBe('fr_FR');
+    expect(meta('og:title')).toContain('Musée des réussites du numérique et de l');
+    expect(meta('og:description').length).toBeLessThanOrEqual(200);
+    expect(meta('og:image:alt')).toBeTruthy();
+    expect(accueil).toContain('<meta name="twitter:card" content="summary_large_image" />');
+  });
+
+  it('utilise une image hébergée par le site, aux dimensions annoncées', () => {
+    const image = meta('og:image');
+    expect(image.startsWith(URL_SITE)).toBe(true);
+    const png = readFileSync(new URL(`../public/${image.slice(URL_SITE.length)}`, import.meta.url));
+    // En-tête PNG : largeur et hauteur aux octets 16 et 20 (big-endian).
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([
+      Number(meta('og:image:width')),
+      Number(meta('og:image:height')),
+    ]);
+    expect(png.length).toBeLessThan(50_000);
+  });
+
+  it('ne laisse pas l’image de partage alourdir l’image Docker', () => {
+    expect(lire('.dockerignore')).toMatch(/^dist\/og-image\.png$/m);
+  });
+});
+
 describe('page 404', () => {
   const page = lire('404.html');
 
