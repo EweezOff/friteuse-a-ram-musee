@@ -3,7 +3,7 @@
   --encre: #1d2a44;
   --papier: #fbf8f2;
   --or: #b8860b;
-  --futur: #3a6ea5;
+  --fiction: #6b3fa0;
   --gris: #5b6475;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   color: var(--encre);
@@ -57,6 +57,20 @@ main {
   max-width: 60rem;
   margin: 0 auto;
   padding: 2rem 1rem;
+}.salle {
+  margin-top: 2.5rem;
+  scroll-margin-top: 4.5rem;
+}
+.salle__titre {
+  border-bottom: 2px solid var(--or);
+  padding-bottom: 0.25rem;
+}
+.salle__titre:focus {
+  outline: 3px solid var(--or);
+  outline-offset: 4px;
+}
+.salle--fiction .salle__titre {
+  border-color: var(--fiction);
 }
 
 .frise {
@@ -65,6 +79,10 @@ main {
   border-left: 3px solid var(--or);
   display: grid;
   gap: 1rem;
+}
+.salle--fiction .frise {
+  border-left-style: dashed;
+  border-left-color: var(--fiction);
 }
 
 .carte {
@@ -84,28 +102,44 @@ main {
   border-radius: 50%;
   background: var(--or);
 }
-.carte--futur {
-  border: 1px dashed var(--futur);
+.carte--fiction {
+  border: 1px dashed var(--fiction);
 }
-.carte--futur::before {
-  background: var(--futur);
+.carte--fiction::before {
+  background: var(--fiction);
+}
+.carte__entete {
+  margin: 0;
+  color: var(--gris);
+  font-size: 0.9rem;
 }
 .carte__annee {
   font-weight: 700;
   color: var(--or);
 }
-.carte--futur .carte__annee {
-  color: var(--futur);
+.carte--fiction .carte__annee {
+  color: var(--fiction);
 }
 .carte__titre {
   margin: 0.25rem 0;
   font-size: 1.1rem;
 }
-.carte__meta {
+.carte__texte {
   margin: 0;
-  color: var(--gris);
-  font-size: 0.9rem;
 }
+.badge {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--fiction);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+
 
 .pied {
   text-align: center;

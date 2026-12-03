@@ -7,21 +7,14 @@ export function estDansPeriode(annee) {
   return Number.isInteger(annee) && annee >= ANNEE_DEBUT && annee <= ANNEE_FIN;
 }
 
-// L'année courante est injectée pour garder la fonction pure et testable.
-export function statutTemporel(annee, anneeCourante) {
-  if (annee < anneeCourante) return 'passe';
-  if (annee > anneeCourante) return 'futur';
-  return 'present';
-}
-
 // Copie triée : ne modifie jamais le tableau reçu.
-export function trierParAnnee(reussites) {
-  return [...reussites].sort((a, b) => a.annee - b.annee || a.titre.localeCompare(b.titre, 'fr'));
+export function trierParAnnee(oeuvres) {
+  return [...oeuvres].sort((a, b) => a.annee - b.annee || a.titre.localeCompare(b.titre, 'fr'));
 }
 
-// Ne garde que les réussites de la période du musée, triées.
-export function construireFrise(reussites) {
-  return trierParAnnee(reussites.filter((r) => estDansPeriode(r.annee)));
+// Ne garde que les œuvres de la période du musée, triées.
+export function construireFrise(oeuvres) {
+  return trierParAnnee(oeuvres.filter((o) => estDansPeriode(o.annee)));
 }
 
 // Minuscules sans accents ni espaces superflus : « Énergie » et « energie » deviennent égaux.
@@ -34,8 +27,8 @@ function normaliser(texte) {
 }
 
 // Filtre vide (ou absent) = tout le catalogue ; toujours une nouvelle liste.
-export function filtrerParDomaine(reussites, domaine) {
+export function filtrerParDomaine(oeuvres, domaine) {
   const cible = normaliser(domaine);
-  if (cible === '') return [...reussites];
-  return reussites.filter((r) => normaliser(r.domaine) === cible);
+  if (cible === '') return [...oeuvres];
+  return oeuvres.filter((o) => normaliser(o.domaine) === cible);
 }

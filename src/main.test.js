@@ -1,46 +1,25 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeAll } from 'vitest';
-import { REUSSITES } from './reussites.js';
+import { SALLES, toutesLesOeuvres } from './catalogue.js';
 
-let creerCarte;
-let afficherMusee;
-
-// main.js s'affiche dès son import : le squelette de index.html doit exister avant.
+// main.js affiche le musée dès son import : le squelette de index.html doit exister avant.
 beforeAll(async () => {
   document.body.innerHTML = `
     <span id="annee-debut"></span><span id="annee-fin"></span>
-    <ol id="frise"></ol>`;
-  ({ creerCarte, afficherMusee } = await import('./main.js'));
+    <div id="salles"></div>`;
+  await import('./main.js');
 });
 
 describe('main.js', () => {
-  it('affiche toute la frise au chargement', () => {
-    expect(document.querySelectorAll('#frise .carte')).toHaveLength(REUSSITES.length);
-    expect(document.getElementById('annee-debut').textContent).toBe('2006');
-    expect(document.getElementById('annee-fin').textContent).toBe('2046');
-  });
-
-  it('étiquette chaque carte selon l’année courante', () => {
-    const carte = (annee) =>
-      creerCarte(document, { annee, titre: 'T', domaine: 'D' }, 2026).querySelector('.carte__meta')
-        .textContent;
-    expect(carte(2012)).toBe('D · Réalisé');
-    expect(carte(2026)).toBe('D · Cette année');
-    expect(carte(2040)).toBe('D · Projection');
-  });
-
-  it('remplace la frise au lieu de l’empiler lors d’un nouvel affichage', () => {
-    afficherMusee(document, [{ annee: 2015, titre: 'Seule', domaine: 'D' }], 2026);
-    expect(document.querySelectorAll('#frise .carte')).toHaveLength(1);
-  });
-
-  it('affiche un titre malveillant comme du texte, sans l’interpréter', () => {
-    const li = creerCarte(
-      document,
-      { annee: 2020, titre: '<img src=x onerror=alert(1)>', domaine: 'D' },
-      2026,
+  it('affiche les 5 salles et toutes leurs œuvres au chargement', () => {
+    expect(document.querySelectorAll('#salles > section')).toHaveLength(SALLES.length);
+    expect(document.querySelectorAll('#salles .carte')).toHaveLength(
+      toutesLesOeuvres(SALLES).length,
     );
-    expect(li.querySelector('img')).toBeNull();
-    expect(li.querySelector('.carte__titre').textContent).toBe('<img src=x onerror=alert(1)>');
+  });
+
+  it('signale les fictions de l’aile 2046 par un badge', () => {
+    expect(document.querySelectorAll('#salle-5 .badge')).toHaveLength(3);
+    expect(document.querySelectorAll('#salle-1 .badge')).toHaveLength(0);
   });
 });

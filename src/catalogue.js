@@ -1,0 +1,168 @@
+// Catalogue du musée, organisé en salles. Chaque salle a exactement une œuvre « phare »,
+// étape de la visite guidée. Les œuvres de l'aile 2046 sont des fictions.
+export const SALLES = [
+  {
+    numero: 1,
+    titre: 'Le monde dans la poche',
+    oeuvres: [
+      {
+        id: 'aws',
+        annee: 2006,
+        domaine: 'Cloud',
+        titre: 'Lancement d’AWS, le cloud pour tous',
+        texte:
+          'En mars 2006, Amazon ouvre S3, un stockage en ligne facturé à l’usage, puis EC2 en août, des serveurs loués à l’heure. Plus besoin d’acheter des machines pour lancer un service : la puissance de calcul se loue à la demande.',
+      },
+      {
+        id: 'iphone',
+        annee: 2007,
+        domaine: 'Mobile',
+        phare: true,
+        titre: 'iPhone, le smartphone moderne',
+        texte:
+          'Présenté par Steve Jobs le 9 janvier 2007 et vendu aux États-Unis à partir du 29 juin, l’iPhone réunit téléphone, baladeur et vrai navigateur web derrière un écran tactile multipoint. L’App Store, ouvert en 2008, achève de fixer le modèle du smartphone.',
+      },
+      {
+        id: 'github',
+        annee: 2008,
+        domaine: 'Open source',
+        titre: 'GitHub, l’open source collaboratif',
+        texte:
+          'Ouvert au public en avril 2008, GitHub héberge des dépôts Git, l’outil de gestion de versions créé par Linus Torvalds en 2005. Avec le fork et la pull request, proposer une modification à n’importe quel projet public devient l’affaire de quelques clics.',
+      },
+    ],
+  },
+  {
+    numero: 2,
+    titre: 'L’éveil des machines',
+    oeuvres: [
+      {
+        id: 'alexnet',
+        annee: 2012,
+        domaine: 'IA',
+        titre: 'AlexNet relance le deep learning',
+        texte:
+          'En 2012, le réseau de neurones d’Alex Krizhevsky, Ilya Sutskever et Geoffrey Hinton remporte le concours de reconnaissance d’images ImageNet avec 15,3 % d’erreur (top-5), contre 26,2 % pour le deuxième. Entraîné sur deux cartes graphiques, il lance l’essor des réseaux profonds.',
+      },
+      {
+        id: 'alphago',
+        annee: 2016,
+        domaine: 'IA',
+        phare: true,
+        titre: 'AlphaGo bat Lee Sedol',
+        texte:
+          'En mars 2016 à Séoul, le programme AlphaGo de DeepMind bat Lee Sedol, l’un des meilleurs joueurs de go au monde, 4 parties à 1. Son 37e coup de la deuxième partie, que les experts jugeaient improbable, est resté célèbre.',
+      },
+      {
+        id: 'chatgpt',
+        annee: 2022,
+        domaine: 'IA',
+        titre: 'ChatGPT',
+        texte:
+          'Le 30 novembre 2022, OpenAI ouvre au public ChatGPT, un assistant conversationnel fondé sur un grand modèle de langage. Il dépasse le million d’utilisateurs en cinq jours et fait entrer l’IA générative dans le quotidien.',
+      },
+    ],
+  },
+  {
+    numero: 3,
+    titre: 'La science accélérée',
+    oeuvres: [
+      {
+        id: 'alphafold2',
+        annee: 2020,
+        domaine: 'Science',
+        phare: true,
+        titre: 'AlphaFold 2 résout le repliement des protéines',
+        texte:
+          'Au concours CASP14, fin 2020, AlphaFold 2 (DeepMind) prédit la forme 3D de protéines à partir de leur seule séquence, avec une précision proche des mesures expérimentales. Un problème ouvert depuis un demi-siècle est considéré comme largement résolu.',
+      },
+      {
+        id: 'nobel-alphafold',
+        annee: 2024,
+        domaine: 'Science',
+        titre: 'Prix Nobel de chimie pour AlphaFold',
+        texte:
+          'Le prix Nobel de chimie 2024 récompense pour moitié Demis Hassabis et John Jumper (Google DeepMind) pour la prédiction de la structure des protéines avec AlphaFold, et pour l’autre moitié David Baker pour la conception de protéines par ordinateur.',
+      },
+    ],
+  },
+  {
+    numero: 4,
+    titre: 'La forteresse numérique',
+    oeuvres: [
+      {
+        id: 'lets-encrypt',
+        annee: 2015,
+        domaine: 'Sécurité',
+        titre: 'Let’s Encrypt, le HTTPS gratuit pour tous',
+        texte:
+          'Portée par l’association à but non lucratif ISRG, l’autorité de certification Let’s Encrypt délivre son premier certificat en septembre 2015 et ouvre sa bêta publique en décembre. Certificats gratuits et renouvellement automatisé (protocole ACME) : le HTTPS devient la norme du web.',
+      },
+      {
+        id: 'whatsapp-e2ee',
+        annee: 2016,
+        domaine: 'Sécurité',
+        phare: true,
+        titre: 'WhatsApp chiffre de bout en bout plus d’un milliard d’utilisateurs',
+        texte:
+          'Le 5 avril 2016, WhatsApp annonce que tous les messages, appels et fichiers échangés sur son application sont chiffrés de bout en bout grâce au protocole Signal. Seuls l’expéditeur et le destinataire peuvent les lire, pas même WhatsApp.',
+      },
+      {
+        id: 'rgpd',
+        annee: 2018,
+        domaine: 'Vie privée',
+        titre: 'Le RGPD',
+        texte:
+          'Adopté en 2016, le Règlement général sur la protection des données s’applique dans toute l’Union européenne depuis le 25 mai 2018 : consentement, droits d’accès et d’effacement, notification des fuites. Les amendes peuvent atteindre 20 millions d’euros ou 4 % du chiffre d’affaires mondial.',
+      },
+      {
+        id: 'passkeys',
+        annee: 2022,
+        domaine: 'Sécurité',
+        titre: 'Passkeys, vers la fin du mot de passe',
+        texte:
+          'Le 5 mai 2022, Apple, Google et Microsoft s’engagent à généraliser les passkeys, fondées sur les standards FIDO et WebAuthn. La clé privée ne quitte pas l’appareil et chaque clé est liée au site qui l’a créée : rien à retenir, rien à se faire dérober par hameçonnage.',
+      },
+    ],
+  },
+  {
+    numero: 5,
+    titre: 'Aile 2046',
+    fiction: true,
+    oeuvres: [
+      {
+        id: 'ia-de-poche',
+        annee: 2032,
+        domaine: 'IA',
+        fiction: true,
+        phare: true,
+        titre: 'L’assistant de poche hors ligne',
+        texte:
+          'Texte provisoire. Un assistant d’IA tient entièrement dans le téléphone, sans connexion : vos données ne quittent plus votre poche.',
+      },
+      {
+        id: 'post-quantique',
+        annee: 2038,
+        domaine: 'Sécurité',
+        fiction: true,
+        titre: 'Le web passe au post-quantique',
+        texte:
+          'Texte provisoire. Les derniers sites migrent vers une cryptographie résistante aux ordinateurs quantiques, avant même qu’une telle machine ne menace les anciens algorithmes.',
+      },
+      {
+        id: 'numerique-sobre',
+        annee: 2046,
+        domaine: 'Numérique',
+        fiction: true,
+        titre: 'Le numérique sobre devient la norme',
+        texte:
+          'Texte provisoire. Sites légers, appareils réparables, centres de données alimentés par des énergies bas-carbone : la sobriété devient un critère de qualité.',
+      },
+    ],
+  },
+];
+
+// Toutes les œuvres, dans l'ordre des salles.
+export function toutesLesOeuvres(salles) {
+  return salles.flatMap((salle) => salle.oeuvres);
+}
