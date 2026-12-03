@@ -74,3 +74,14 @@ describe('afficherMusee', () => {
     expect(document.querySelectorAll('#salles > section')).toHaveLength(2);
   });
 });
+
+describe('point de frise', () => {
+  it('est un élément décoratif masqué aux technologies d’assistance', () => {
+    const doc = document.implementation.createHTMLDocument('');
+    const li = creerCarte(doc, { id: 'x', annee: 2016, domaine: 'IA', titre: 'T', texte: 'X.' });
+    const point = li.firstElementChild;
+    expect(point.className).toBe('carte__point');
+    expect(point.getAttribute('aria-hidden')).toBe('true');
+    expect(point.textContent).toBe('');
+  });
+});

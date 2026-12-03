@@ -18,7 +18,11 @@ export function creerCarte(doc, oeuvre) {
   entete.append(annee, ` · ${oeuvre.domaine}`);
   if (oeuvre.fiction) entete.append(' ', el(doc, 'span', 'badge', 'fiction'));
 
+  const point = el(doc, 'span', 'carte__point');
+  point.setAttribute('aria-hidden', 'true');
+
   li.append(
+    point,
     entete,
     el(doc, 'h3', 'carte__titre', oeuvre.titre),
     el(doc, 'p', 'carte__texte', oeuvre.texte),

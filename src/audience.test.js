@@ -77,6 +77,7 @@ describe('monterOpposition', () => {
     monterOpposition(document, conteneur, null);
     expect($('button')).toBeNull();
     expect($('.opposition__etat').textContent).toMatch(/stockage local .* bloqué/);
+    expect($('.opposition__etat [lang="en"]').textContent).toBe('Do Not Track');
   });
 
   it('signale un échec d’écriture au lieu de prétendre avoir enregistré', () => {

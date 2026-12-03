@@ -28,7 +28,7 @@ export const SALLES = [
         domaine: 'Open source',
         titre: 'GitHub, l’open source collaboratif',
         texte:
-          'Ouvert au public en avril 2008, GitHub héberge des dépôts Git, l’outil de gestion de versions créé par Linus Torvalds en 2005. Avec le fork et la pull request, proposer une modification à n’importe quel projet public devient l’affaire de quelques clics.',
+          'Ouvert au public en avril 2008, GitHub héberge des dépôts Git, l’outil de gestion de versions créé par Linus Torvalds en 2005. Copier n’importe quel projet public, le modifier puis proposer ses changements à ses auteurs devient l’affaire de quelques clics.',
       },
     ],
   },
@@ -40,7 +40,7 @@ export const SALLES = [
         id: 'alexnet',
         annee: 2012,
         domaine: 'IA',
-        titre: 'AlexNet relance le deep learning',
+        titre: 'AlexNet relance l’apprentissage profond',
         texte:
           'En 2012, le réseau de neurones d’Alex Krizhevsky, Ilya Sutskever et Geoffrey Hinton remporte le concours de reconnaissance d’images ImageNet avec 15,3 % d’erreur (top-5), contre 26,2 % pour le deuxième. Entraîné sur deux cartes graphiques, il lance l’essor des réseaux profonds.',
       },
