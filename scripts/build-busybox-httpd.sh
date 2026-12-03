@@ -52,23 +52,26 @@ docker run --rm "$@" \
     tar xjf "busybox-${BUSYBOX_VERSION}.tar.bz2"
     cd "busybox-${BUSYBOX_VERSION}"
 
-    # Tout désactivé, puis uniquement : binaire statique + applet httpd.
+    # Tout désactivé, puis uniquement : binaire statique + applet httpd + pages d erreur
+    # (la 404 du musée, déclarée dans docker/httpd.conf).
     # Le choix « shell » vaut ash par défaut : on force « aucun shell » (taille + surface d attaque).
     make allnoconfig >/dev/null
     sed -i \
       -e "s/^# CONFIG_STATIC is not set/CONFIG_STATIC=y/" \
       -e "s/^# CONFIG_HTTPD is not set/CONFIG_HTTPD=y/" \
+      -e "s/^# CONFIG_FEATURE_HTTPD_ERROR_PAGES is not set/CONFIG_FEATURE_HTTPD_ERROR_PAGES=y/" \
       -e "s/^CONFIG_SH_IS_ASH=y/# CONFIG_SH_IS_ASH is not set/" \
       -e "s/^# CONFIG_SH_IS_NONE is not set/CONFIG_SH_IS_NONE=y/" \
       -e "s/^CONFIG_SHELL_ASH=y/# CONFIG_SHELL_ASH is not set/" \
       .config
     yes "" | make oldconfig >/dev/null
 
-    # Garde-fou : la configuration finale ne doit activer que STATIC et HTTPD.
+    # Garde-fou : la configuration finale ne doit activer que STATIC, HTTPD et ses pages d erreur.
     for interdit in CONFIG_SH_IS_ASH CONFIG_SHELL_ASH CONFIG_ASH CONFIG_HUSH; do
       if grep -q "^${interdit}=y" .config; then echo "ERREUR : ${interdit} actif" >&2; exit 1; fi
     done
     grep -q "^CONFIG_HTTPD=y" .config && grep -q "^CONFIG_STATIC=y" .config
+    grep -q "^CONFIG_FEATURE_HTTPD_ERROR_PAGES=y" .config
 
     make -j"$(nproc)" >/dev/null
     strip --strip-all busybox_unstripped -o /sortie/busybox-httpd
