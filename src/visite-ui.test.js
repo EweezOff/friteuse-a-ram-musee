@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach } from 'vitest';
-import { monterVisite } from './visite-ui.js';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { monterVisite, animerEntree } from './visite-ui.js';
 
 const parcours = [1, 2, 3].map((n) => ({
-  salle: { numero: n, titre: `Salle${n}` },
+  salle: { numero: n, titre: `Salle${n}`, cartel: `Cartel ${n}` },
   oeuvre: { id: `o${n}`, titre: `Titre ${n}`, texte: `Texte ${n}` },
 }));
 
@@ -34,7 +34,7 @@ describe('monterVisite', () => {
   });
 
   it('utilise de vrais boutons, aux flèches masquées des lecteurs d’écran', () => {
-    for (const bouton of conteneur.querySelectorAll('button')) {
+    for (const bouton of conteneur.querySelectorAll('.visite__bouton')) {
       expect(bouton.type).toBe('button');
       expect(bouton.querySelector('[aria-hidden="true"]').textContent).toMatch(/^[←→]$/);
     }
@@ -82,5 +82,74 @@ describe('monterVisite', () => {
     const vide = document.createElement('div');
     expect(monterVisite(document, vide, []).index()).toBe(0);
     expect(vide.hidden).toBe(true);
+  });
+});
+
+describe('progression et ambiance de salle', () => {
+  const pastilles = () => [...conteneur.querySelectorAll('.visite__pastille')];
+
+  it('montre une pastille par étape, la courante marquée aria-current="step"', () => {
+    expect(pastilles().map((p) => p.textContent)).toEqual(['1', '2', '3']);
+    expect(pastilles()[1].getAttribute('aria-label')).toBe('Étape 2 : salle 2, Salle2');
+    expect($('.visite__etapes').getAttribute('aria-label')).toBe('Étapes de la visite');
+    $('.visite__bouton--suivant').click();
+    expect(pastilles().map((p) => p.getAttribute('aria-current'))).toEqual([null, 'step', null]);
+    expect(pastilles()[0].classList.contains('visite__pastille--faite')).toBe(true);
+    expect(pastilles()[2].classList.contains('visite__pastille--faite')).toBe(false);
+  });
+
+  it('saute directement à une étape par sa pastille', () => {
+    pastilles()[2].click();
+    expect(visite.index()).toBe(2);
+    expect($('.visite__titre').textContent).toBe('Titre 3');
+    pastilles()[2].click();
+    expect(visite.index()).toBe(2);
+  });
+
+  it('habille chaque étape aux couleurs, à l’emblème et au cartel de sa salle', () => {
+    expect($('.visite__scene').className).toBe('visite__scene salle--theme-1');
+    expect($('.visite__cartel svg').getAttribute('aria-hidden')).toBe('true');
+    expect($('.visite__cartel p').textContent).toBe('Cartel 1');
+    expect($('.visite__annonce .visite__cartel')).toBeNull();
+    $('.visite__bouton--suivant').click();
+    expect($('.visite__scene').className).toBe('visite__scene salle--theme-2');
+    expect($('.visite__cartel p').textContent).toBe('Cartel 2');
+  });
+
+  it('se passe d’emblème et de cartel pour une salle qui n’en a pas', () => {
+    const autre = document.createElement('div');
+    monterVisite(document, autre, [{ salle: { numero: 42, titre: 'X' }, oeuvre: parcours[0].oeuvre }]);
+    expect(autre.querySelector('.visite__cartel svg')).toBeNull();
+    expect(autre.querySelector('.visite__cartel p').textContent).toBe('');
+  });
+});
+
+describe('animerEntree', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const scene = () => ({ animate: vi.fn() });
+  const vue = (reduit) => ({ defaultView: { matchMedia: () => ({ matches: reduit }) } });
+
+  it('fait glisser la scène dans le sens de la marche', () => {
+    const s = scene();
+    animerEntree(vue(false), s, -1);
+    expect(s.animate).toHaveBeenCalledOnce();
+    expect(s.animate.mock.calls[0][0][0]).toEqual({ opacity: 0, transform: 'translateX(-1rem)' });
+  });
+
+  it('ne bouge pas si l’utilisateur réduit les animations ou si on ne peut pas le savoir', () => {
+    const s = scene();
+    animerEntree(vue(true), s, 1);
+    animerEntree({ defaultView: {} }, s, 1);
+    expect(s.animate).not.toHaveBeenCalled();
+    expect(() => animerEntree(vue(false), {}, 1)).not.toThrow();
+  });
+
+  it('est appelée à chaque changement d’étape', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const animate = vi.fn();
+    HTMLElement.prototype.animate = animate;
+    $('.visite__bouton--suivant').click();
+    delete HTMLElement.prototype.animate;
+    expect(animate).toHaveBeenCalledOnce();
   });
 });

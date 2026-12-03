@@ -145,8 +145,73 @@ main {
   font-size: 0.9rem;
 }
 .visite__etape {
-  margin-top: 1rem;
   font-weight: 700;
+}
+/* Progression : pastilles reliées par un fil ; faites = pleines, courante = cerclée d'or. */
+.visite__etapes {
+  list-style: none;
+  display: flex;
+  gap: 0;
+  margin: 1rem 0;
+  padding: 0;
+}
+.visite__etapes li {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+.visite__etapes li:last-child {
+  flex: none;
+}
+.visite__etapes li:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 3px;
+  background: #c8ccd4;
+}
+.visite__pastille {
+  font: inherit;
+  font-weight: 700;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid var(--encre);
+  background: #fff;
+  color: var(--encre);
+  cursor: pointer;
+}
+.visite__pastille--faite {
+  background: var(--encre);
+  color: #fff;
+}
+/* Blanc sur or foncé : 5,3:1 ; l'anneau d'or distingue l'étape courante des étapes faites. */
+.visite__pastille[aria-current='step'] {
+  background: var(--or-texte);
+  border-color: var(--or-texte);
+  color: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--or);
+}
+/* Scène : prend la couleur de la salle de l'étape (variables de .salle--theme-n). */
+.visite__scene {
+  border-left: 6px solid var(--accent);
+  background: var(--teinte);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+}
+.visite__cartel {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+}
+.visite__cartel svg {
+  flex: none;
+}
+.visite__cartel p {
+  margin: 0;
+  color: var(--encre);
+  font-style: italic;
 }
 .visite__titre {
   margin: 0.25rem 0 0.5rem;

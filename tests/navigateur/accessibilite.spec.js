@@ -194,3 +194,37 @@ test('prefers-reduced-motion : défilement doux et transitions coupés', async (
   assert.equal(reduit.defilement, 'auto');
   assert.ok(Number.parseFloat(reduit.transition) < 0.001, `transition : ${reduit.transition}`);
 });
+
+test('visite guidée : pastilles d’étape, ambiance de salle, transition seulement sans réduction', async () => {
+  const parcourir = async (reducedMotion) => {
+    const { contexte, page } = await ouvrir('', { reducedMotion });
+    await page.getByRole('button', { name: 'Étape 4 : salle 4, La forteresse numérique' }).click();
+    // Seule compte l'animation de script (Web Animations) : sous « reduce », la règle globale
+    // réduit déjà toute transition CSS à 0,01 ms.
+    const animations = await page
+      .locator('.visite__scene')
+      .evaluate((s) => s.getAnimations().filter((a) => a.constructor === Animation).length);
+    const etat = {
+      animations,
+      courante: await page.locator('[aria-current="step"]').getAttribute('aria-label'),
+      titre: await page.locator('.visite__titre').textContent(),
+      accent: await page.locator('.visite__scene').evaluate((s) => getComputedStyle(s).borderLeftColor),
+    };
+    // Audit une fois la scène arrivée : en plein fondu, l'opacité baisse le contraste.
+    await page.locator('.visite__scene').evaluate((s) => Promise.all(s.getAnimations().map((a) => a.finished)));
+    const { violations } = await new AxeBuilder({ page }).include('#visite').withTags(NORMES).analyze();
+    etat.violations = violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target).join(', ')}`);
+    await contexte.close();
+    return etat;
+  };
+  const normal = await parcourir('no-preference');
+  const reduit = await parcourir('reduce');
+  assert.equal(normal.animations, 1);
+  assert.equal(reduit.animations, 0);
+  for (const etat of [normal, reduit]) {
+    assert.equal(etat.courante, 'Étape 4 : salle 4, La forteresse numérique');
+    assert.match(etat.titre, /WhatsApp/);
+    assert.equal(etat.accent, 'rgb(166, 27, 27)', 'couleur de la salle 4');
+    assert.deepEqual(etat.violations, []);
+  }
+});
