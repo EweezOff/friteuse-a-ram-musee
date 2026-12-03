@@ -7,4 +7,8 @@ describe('vite.config.js', () => {
     expect(config.test.coverage.provider).toBe('v8');
     expect(config.test.coverage.reporter).toContain('lcov');
   });
+
+  it('utilise des chemins relatifs, compatibles GitHub Pages et Docker', () => {
+    expect(config.base).toBe('./');
+  });
 });

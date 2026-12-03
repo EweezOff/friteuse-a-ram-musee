@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  // Chemins relatifs : le même dist/ marche sous /friteuse-a-ram-musee/ (Pages) et à la racine (Docker).
+  base: './',
   test: {
     environment: 'node',
     include: ['src/**/*.test.js'],
