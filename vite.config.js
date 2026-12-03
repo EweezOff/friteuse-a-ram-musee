@@ -1,8 +1,20 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+
+const page = (fichier) => fileURLToPath(new URL(fichier, import.meta.url));
 
 export default defineConfig({
   // Chemins relatifs : le même dist/ marche sous /friteuse-a-ram-musee/ (Pages) et à la racine (Docker).
   base: './',
+  build: {
+    rollupOptions: {
+      input: {
+        accueil: page('index.html'),
+        mentions: page('mentions-legales.html'),
+        confidentialite: page('confidentialite.html'),
+      },
+    },
+  },
   test: {
     environment: 'node',
     include: ['src/**/*.test.js'],

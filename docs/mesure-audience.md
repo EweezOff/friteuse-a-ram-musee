@@ -41,7 +41,8 @@ Dans le `<head>` de chaque page du site :
 - **Stockage sur le terminal** : le script se contente de **lire** la clé
   `umami.disabled` du `localStorage`. Si elle contient une valeur non vide, rien n'est envoyé.
 - **Ce que reçoit Umami en plus** : comme pour toute requête web, l'adresse IP et l'en-tête
-  `User-Agent` du navigateur. Umami indique ne pas stocker l'adresse IP dans les
+  `User-Agent` du navigateur, dont il déduit le pays, le navigateur, le système et le type
+  d'appareil affichés dans les statistiques. Umami indique ne pas stocker l'adresse IP dans les
   enregistrements d'analyse, la traiter de façon transitoire, mais pouvoir la conserver dans
   des journaux d'exploitation et de sécurité distincts (durée non publiée).
 

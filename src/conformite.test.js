@@ -1,0 +1,99 @@
+// Garde-fous du défi « Conforme by design » : les pages et la documentation doivent dire
+// exactement ce que fait le code. Une contradiction fait échouer la CI.
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { CLE_OPPOSITION } from './audience.js';
+import { URL_SITE } from './partage.js';
+
+const lire = (fichier) => readFileSync(new URL(`../${fichier}`, import.meta.url), 'utf8');
+const PAGES = ['index.html', 'mentions-legales.html', 'confidentialite.html'];
+const ID_SITE = '4fb233ce-367c-4636-938e-11e178a64a77';
+const STATS = 'https://cloud.umami.is/share/gMPPSMbhRuIJoFBV';
+const politique = lire('confidentialite.html');
+const mentions = lire('mentions-legales.html');
+const analyse = lire('docs/mesure-audience.md');
+
+describe.each(PAGES)('%s', (fichier) => {
+  const html = lire(fichier);
+
+  it('charge Umami avec la configuration annoncée', () => {
+    const balise = html.match(/<script[^>]*cloud\.umami\.is[^>]*>/s)[0];
+    expect(balise).toContain(`data-website-id="${ID_SITE}"`);
+    expect(balise).toContain('data-do-not-track="true"');
+    expect(balise).toContain(`data-domains="${new URL(URL_SITE).hostname}"`);
+    expect(balise).toContain('data-exclude-search="true"');
+    expect(balise).toContain('data-exclude-hash="true"');
+  });
+
+  it('ne charge aucune autre ressource tierce (script, style, image, iframe)', () => {
+    const sources = [...html.matchAll(/<(?:script|img|iframe)[^>]*\ssrc="([^"]+)"/g)].map(
+      (m) => m[1],
+    );
+    const feuilles = [...html.matchAll(/<link[^>]*\shref="([^"]+)"/g)].map((m) => m[1]);
+    const externes = [...sources, ...feuilles].filter((u) => /^(https?:)?\/\//.test(u));
+    expect(externes).toEqual(['https://cloud.umami.is/script.js']);
+    expect(html).not.toMatch(/<iframe/);
+  });
+
+  it('donne accès aux statistiques, à l’opposition et aux pages légales', () => {
+    expect(html).toContain(STATS);
+    expect(html).toContain('id="opposition-audience"');
+    expect(html).toContain('href="./mentions-legales.html"');
+    expect(html).toContain('href="./confidentialite.html"');
+    expect(html).toContain('<meta name="referrer" content="no-referrer" />');
+  });
+});
+
+describe('politique de confidentialité', () => {
+  it('nomme les deux domaines Umami réellement contactés', () => {
+    expect(politique).toContain('cloud.umami.is');
+    expect(politique).toContain('gateway.umami.is');
+  });
+
+  it('cite la clé de stockage réellement écrite par le bouton d’opposition', () => {
+    expect(politique).toContain(`<code>${CLE_OPPOSITION}</code>`);
+  });
+
+  it('identifie le sous-traitant, l’hébergeur et la durée de conservation', () => {
+    expect(politique).toContain('Umami Software, Inc., 28 Geary St, Suite 650 #243');
+    expect(politique).toContain('GitHub, Inc.');
+    expect(politique).toMatch(/<dd>6 mois\.<\/dd>/);
+    expect(politique).toContain(STATS);
+  });
+
+  it('n’affirme pas l’absence de traceur alors qu’une mesure d’audience existe', () => {
+    for (const texte of [politique, mentions, lire('index.html'), lire('README.md')]) {
+      expect(texte).not.toMatch(/aucun traceur|aucune ressource tierce/i);
+    }
+  });
+});
+
+describe('mentions légales', () => {
+  it('cite l’article en vigueur de la LCEN, pas l’ancienne numérotation', () => {
+    expect(mentions).toContain('article 1-1, II');
+    expect(mentions).not.toMatch(/article 6, III/);
+  });
+
+  it('donne l’adresse complète de l’hébergeur et le nom de l’équipe', () => {
+    expect(mentions).toContain('88 Colin P. Kelly Jr. Street');
+    expect(mentions).toContain('San Francisco, CA 94107');
+    expect(mentions).toContain('« Friteuse à RAM »');
+    expect(mentions).toContain(URL_SITE);
+  });
+});
+
+describe('analyse docs/mesure-audience.md', () => {
+  it('reste alignée sur le site (identifiant, conservation, opposition)', () => {
+    expect(analyse).toContain(ID_SITE);
+    expect(analyse).toContain('6 mois');
+    expect(analyse).toContain(CLE_OPPOSITION);
+    expect(analyse).toContain(STATS);
+  });
+});
+
+describe('origine des catégories affichées dans les statistiques', () => {
+  it('explique que le pays vient de l’adresse IP, dans la politique comme dans l’analyse', () => {
+    expect(politique).toMatch(/Umami en déduit le pays/);
+    expect(analyse).toMatch(/dont il déduit le pays/);
+  });
+});

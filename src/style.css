@@ -295,3 +295,43 @@ main {
   color: var(--papier);
   outline: none;
 }
+
+.pied__liens a,
+.retour {
+  color: inherit;
+}
+.entete--page {
+  padding: 2rem 1rem 1.5rem;
+}
+.entete--page .retour {
+  color: var(--papier);
+}
+.texte-legal {
+  max-width: 46rem;
+}
+.texte-legal h2 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+}
+.texte-legal dt {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+.texte-legal dd {
+  margin-left: 0;
+}
+.texte-legal code {
+  font-size: 0.9em;
+  background: #eef0f4;
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+}
+.maj {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+.resume {
+  background: #fff;
+  border-left: 4px solid var(--or);
+  padding: 0.75rem 1rem;
+}

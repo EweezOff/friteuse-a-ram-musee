@@ -11,4 +11,9 @@ describe('vite.config.js', () => {
   it('utilise des chemins relatifs, compatibles GitHub Pages et Docker', () => {
     expect(config.base).toBe('./');
   });
+
+  it('construit les trois pages du site', () => {
+    const pages = Object.values(config.build.rollupOptions.input).map((f) => f.split('/').pop());
+    expect(pages).toEqual(['index.html', 'mentions-legales.html', 'confidentialite.html']);
+  });
 });
