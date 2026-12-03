@@ -11,6 +11,8 @@ beforeAll(async () => {
     <div id="salles"></div>
     <div id="partage"></div>
     <div id="opposition-audience"></div>`;
+  // Arrivée par un permalien d'œuvre.
+  history.replaceState(null, '', '#oeuvre-alphago');
   await import('./main.js');
 });
 
@@ -59,5 +61,17 @@ describe('main.js', () => {
   it('signale les fictions de l’aile 2046 par un badge', () => {
     expect(document.querySelectorAll('#salle-5 .badge')).toHaveLength(4);
     expect(document.querySelectorAll('#salle-1 .badge')).toHaveLength(0);
+  });
+
+  it('ouvre la fiche de l’œuvre visée par le permalien d’arrivée', () => {
+    expect(document.querySelector('#oeuvre-alphago details').open).toBe(true);
+    expect(document.activeElement.id).toBe('oeuvre-alphago');
+  });
+
+  it('ouvre la fiche visée quand le fragment change', () => {
+    location.hash = '#oeuvre-chatgpt';
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(document.querySelector('#oeuvre-chatgpt details').open).toBe(true);
+    expect(document.activeElement.id).toBe('oeuvre-chatgpt');
   });
 });

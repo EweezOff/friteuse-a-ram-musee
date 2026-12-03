@@ -1,11 +1,5 @@
 import { deplacer, libelleEtape } from './visite.js';
-
-function el(doc, balise, classe, texte) {
-  const noeud = doc.createElement(balise);
-  if (classe) noeud.className = classe;
-  if (texte !== undefined) noeud.textContent = texte;
-  return noeud;
-}
+import { el } from './dom.js';
 
 // La flèche est décorative : masquée aux lecteurs d'écran, qui ne lisent que le libellé.
 function creerBouton(doc, libelle, fleche, direction) {

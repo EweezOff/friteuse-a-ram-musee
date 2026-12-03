@@ -1,16 +1,12 @@
 import { ANNEE_DEBUT, ANNEE_FIN, construireFrise } from './frise.js';
+import { el } from './dom.js';
+import { ancreOeuvre, creerFiche } from './fiche.js';
 
-// Création d'élément avec classe et texte : textContent uniquement, jamais d'innerHTML.
-function el(doc, balise, classe, texte) {
-  const noeud = doc.createElement(balise);
-  if (classe) noeud.className = classe;
-  if (texte !== undefined) noeud.textContent = texte;
-  return noeud;
-}
-
-export function creerCarte(doc, oeuvre) {
+export function creerCarte(doc, oeuvre, salle) {
   const li = el(doc, 'li', oeuvre.fiction ? 'carte carte--fiction' : 'carte');
-  li.id = `oeuvre-${oeuvre.id}`;
+  li.id = ancreOeuvre(oeuvre.id);
+  // Cible d'un permalien : focalisable par le script, hors de l'ordre de tabulation.
+  li.tabIndex = -1;
 
   const entete = el(doc, 'p', 'carte__entete');
   const annee = el(doc, 'time', 'carte__annee', String(oeuvre.annee));
@@ -26,6 +22,7 @@ export function creerCarte(doc, oeuvre) {
     entete,
     el(doc, 'h3', 'carte__titre', oeuvre.titre),
     el(doc, 'p', 'carte__texte', oeuvre.texte),
+    creerFiche(doc, oeuvre, salle),
   );
   return li;
 }
@@ -42,7 +39,7 @@ export function creerSalle(doc, salle) {
   titre.id = `titre-salle-${salle.numero}`;
 
   const liste = el(doc, 'ol', 'frise');
-  liste.append(...construireFrise(salle.oeuvres).map((o) => creerCarte(doc, o)));
+  liste.append(...construireFrise(salle.oeuvres).map((o) => creerCarte(doc, o, salle)));
 
   section.append(titre, liste);
   return section;

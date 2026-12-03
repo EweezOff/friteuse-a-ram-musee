@@ -255,6 +255,63 @@ main {
 .carte__texte {
   margin: 0;
 }
+/* Arrivée par un permalien : la carte n'est pas cachée sous la barre de navigation collante. */
+.carte {
+  scroll-margin-top: 7rem;
+}
+
+/* Fiche détaillée : <details> natif, utilisable au clavier sans script. */
+.fiche {
+  margin-top: 0.75rem;
+  border-top: 1px solid #e4dfd3;
+  padding-top: 0.5rem;
+}
+.fiche__resume {
+  cursor: pointer;
+  color: var(--encre);
+  font-weight: 600;
+  width: fit-content;
+}
+.fiche__infos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.15rem 1rem;
+  margin: 0.75rem 0;
+}
+.fiche__infos dt {
+  color: var(--gris);
+}
+.fiche__infos dd {
+  margin: 0;
+}
+.fiche__permalien {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+.fiche__permalien a {
+  color: var(--encre);
+}
+.fiche__titre-partage {
+  margin: 0 0 0.25rem;
+  color: var(--gris);
+}
+.fiche__partage .partage__liste {
+  justify-content: flex-start;
+  margin: 0;
+}
+
+/* Texte réservé aux lecteurs d'écran (précise les libellés répétés). */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .badge {
   display: inline-block;
   padding: 0 0.5rem;

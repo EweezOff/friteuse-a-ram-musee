@@ -3,10 +3,11 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { creerCarte, creerSalle, afficherMusee } from './rendu.js';
 
 const oeuvre = { id: 'x', annee: 2016, domaine: 'IA', titre: 'Titre', texte: 'Texte.' };
+const salle = { numero: 2, titre: 'Éveil' };
 
 describe('creerCarte', () => {
   it('affiche année, domaine, titre et texte, avec une ancre stable', () => {
-    const li = creerCarte(document, oeuvre);
+    const li = creerCarte(document, oeuvre, salle);
     expect(li.id).toBe('oeuvre-x');
     expect(li.querySelector('time').dateTime).toBe('2016');
     expect(li.querySelector('.carte__entete').textContent).toBe('2016 · IA');
@@ -15,15 +16,22 @@ describe('creerCarte', () => {
     expect(li.querySelector('.badge')).toBeNull();
   });
 
+  it('est la cible focalisable du permalien et porte sa fiche détaillée', () => {
+    const li = creerCarte(document, oeuvre, salle);
+    expect(li.tabIndex).toBe(-1);
+    expect(li.lastElementChild.matches('details.fiche')).toBe(true);
+    expect(li.querySelector('dd').textContent).toBe('2 · Éveil');
+  });
+
   it('ajoute le badge « fiction » aux œuvres de fiction', () => {
-    const li = creerCarte(document, { ...oeuvre, fiction: true });
+    const li = creerCarte(document, { ...oeuvre, fiction: true }, salle);
     expect(li.classList.contains('carte--fiction')).toBe(true);
     expect(li.querySelector('.badge').textContent).toBe('fiction');
   });
 
   it('affiche un texte malveillant comme du texte, sans l’interpréter', () => {
     const piege = '<img src=x onerror=alert(1)>';
-    const li = creerCarte(document, { ...oeuvre, titre: piege, texte: piege });
+    const li = creerCarte(document, { ...oeuvre, titre: piege, texte: piege }, salle);
     expect(li.querySelector('img')).toBeNull();
     expect(li.querySelector('.carte__titre').textContent).toBe(piege);
   });
@@ -78,7 +86,7 @@ describe('afficherMusee', () => {
 describe('point de frise', () => {
   it('est un élément décoratif masqué aux technologies d’assistance', () => {
     const doc = document.implementation.createHTMLDocument('');
-    const li = creerCarte(doc, { id: 'x', annee: 2016, domaine: 'IA', titre: 'T', texte: 'X.' });
+    const li = creerCarte(doc, { id: 'x', annee: 2016, domaine: 'IA', titre: 'T', texte: 'X.' }, salle);
     const point = li.firstElementChild;
     expect(point.className).toBe('carte__point');
     expect(point.getAttribute('aria-hidden')).toBe('true');

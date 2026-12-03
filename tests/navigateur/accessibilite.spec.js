@@ -96,7 +96,7 @@ for (const fichier of PAGES) {
   test(`${nom(fichier)} : focus visible à chaque tabulation`, async () => {
     const { contexte, page } = await ouvrir(fichier, { reducedMotion: 'reduce' });
     const vus = new Set();
-    for (let i = 0; i < 80; i++) {
+    for (let i = 0; i < 200; i++) {
       await page.keyboard.press('Tab');
       const focus = await page.evaluate(() => {
         const el = document.activeElement;
@@ -115,6 +115,32 @@ for (const fichier of PAGES) {
     await contexte.close();
   });
 }
+
+test('permalien d’œuvre : fiche ouverte, focus sur la carte, visible sous la barre collante', async () => {
+  const { contexte, page } = await ouvrir('#oeuvre-alphago');
+  const etat = await page.evaluate(() => {
+    const carte = document.getElementById('oeuvre-alphago');
+    const nav = document.querySelector('.nav-salles').getBoundingClientRect();
+    return {
+      ouverte: carte.querySelector('details.fiche').open,
+      focus: document.activeElement === carte,
+      sousLaBarre: carte.getBoundingClientRect().top >= nav.bottom - 1,
+    };
+  });
+  assert.deepEqual(etat, { ouverte: true, focus: true, sousLaBarre: true });
+  await contexte.close();
+});
+
+test('fiches détaillées ouvertes : aucune violation axe, contrastes conformes', async () => {
+  const { contexte, page } = await ouvrir('');
+  await page.evaluate(() => document.querySelectorAll('details.fiche').forEach((d) => (d.open = true)));
+  const { violations } = await new AxeBuilder({ page }).withTags(NORMES).analyze();
+  assert.deepEqual(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target).join(', ')}`), []);
+  // Un lien de partage par réseau et par œuvre, chacun au nom accessible unique.
+  const noms = await page.locator('.fiche__partage a').evaluateAll((as) => as.map((a) => a.textContent));
+  assert.equal(new Set(noms).size, noms.length);
+  await contexte.close();
+});
 
 test('prefers-reduced-motion : défilement doux et transitions coupés', async () => {
   const mesurer = async (reducedMotion) => {
