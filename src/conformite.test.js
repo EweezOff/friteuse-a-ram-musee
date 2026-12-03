@@ -80,6 +80,26 @@ describe('aperçu de partage (Open Graph)', () => {
   });
 });
 
+describe('anonymat et conservation des courriels (décision de l’éditeur)', () => {
+  const registre = lire('docs/registre-traitements.md');
+  const dossier = lire('docs/dossier/dossier-conformite.html');
+
+  it('n’affirme nulle part une identité cachée, puisque le contact est nominatif', () => {
+    for (const texte of [mentions, politique, registre, dossier]) {
+      expect(texte).not.toMatch(/identité[^.]{0,40}n['’]est pas publiée|identité non publiée/i);
+    }
+    expect(registre).toContain('nominative');
+    expect(dossier).toContain('nominative');
+    expect(mentions).toContain('sous réserve d\'avoir communiqué leurs');
+  });
+
+  it('annonce partout la même conservation : au plus un an après la réponse', () => {
+    expect(politique).toMatch(/supprimés au plus tard un an après notre\s+réponse/);
+    expect(registre).toContain('suppression au plus tard un an après la réponse');
+    expect(dossier).toContain('jusqu\'à un an après la réponse');
+  });
+});
+
 describe('page 404', () => {
   const page = lire('404.html');
 

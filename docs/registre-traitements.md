@@ -5,9 +5,10 @@ Site : https://eweezoff.github.io/friteuse-a-ram-musee/ — tenu le 3 décembre 
 publiques restent alignées sur la configuration réelle).
 
 **Responsable de traitement** : l'équipe « Friteuse à RAM » (Nuit de l'Info 2026), éditrice
-du site à titre non professionnel. L'identité de ses membres n'est pas publiée (faculté
-d'anonymat, article 1-1, II de la loi n° 2004-575 du 21 juin 2004, voir les mentions
-légales). Contact (éditeur, données personnelles, exercice des droits) : ewenn.besnier@viacesi.fr.
+du site à titre non professionnel, qui use de la faculté d'anonymat de l'article 1-1, II de
+la loi n° 2004-575 du 21 juin 2004 (ni adresse postale ni téléphone publiés, voir les
+mentions légales). L'adresse de contact est nominative : elle identifie de fait un membre de
+l'équipe. Contact (éditeur, données personnelles, exercice des droits) : ewenn.besnier@viacesi.fr.
 Pas de délégué
 à la protection des données (non obligatoire : ni organisme public, ni suivi à grande
 échelle, ni données sensibles).
