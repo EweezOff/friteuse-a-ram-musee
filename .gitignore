@@ -1,0 +1,14 @@
+# Dépendances
+node_modules/
+
+# Build Vite
+dist/
+
+# Rapports de couverture (LCOV généré par Vitest)
+coverage/
+
+# Divers
+.DS_Store
+*.log
+.env
+.env.*
