@@ -44,6 +44,13 @@ describe('catalogue', () => {
     }
   });
 
+  it('cite pour chaque fait réel son année dans le texte, et une source pour chaque œuvre', () => {
+    for (const o of oeuvres) {
+      if (!o.fiction) expect(o.texte, o.id).toContain(String(o.annee));
+      expect(o.source, o.id).toMatch(/\S.{10,}/);
+    }
+  });
+
   it('aplatit les œuvres dans l’ordre des salles', () => {
     expect(oeuvres).toHaveLength(16);
     expect(oeuvres[0].id).toBe('aws');
