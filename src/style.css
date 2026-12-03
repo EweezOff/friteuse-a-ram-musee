@@ -266,3 +266,32 @@ main {
   outline: 3px solid var(--or);
   outline-offset: 2px;
 }
+
+.partage__titre {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--encre);
+}
+.partage__liste {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.partage__liste a {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--encre);
+  border-radius: 999px;
+  color: var(--encre);
+  text-decoration: none;
+}
+.partage__liste a:hover,
+.partage__liste a:focus-visible {
+  background: var(--encre);
+  color: var(--papier);
+  outline: none;
+}
