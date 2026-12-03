@@ -30,7 +30,8 @@ L'image part de `scratch` : aucune image de base, donc rien à télécharger. De
   chemin hors d'une liste blanche de caractères, donc `..`, les encodages et les fichiers
   cachés. Il ouvre les fichiers par `openat` sous `/www` avec `O_NOFOLLOW`. Il envoie des
   Content-Type explicites, `nosniff` et une CSP, et sert la page 404 du musée.
-- `/www` : le site construit par Vite (44 623 octets, 9 fichiers).
+- `/www` : le site construit par Vite (40 296 octets, 9 fichiers). Le JS et le CSS sont
+  minifiés par Vite, et le HTML est minifié sans perte (indentation et commentaires retirés).
 
 Le conteneur tourne en utilisateur `nobody` (65534) sur le port 8080, avec un système de
 fichiers en lecture seule et sans aucune capacité.
@@ -39,9 +40,9 @@ fichiers en lecture seule et sans aucune capacité.
 
 | Mesure | Avant : busybox httpd (`:latest`) | Après : musee-httpd (`:drame`) |
 | --- | --- | --- |
-| `docker history`, toutes couches | 188,4 kB | **98,3 kB** |
+| `docker history`, toutes couches | 176,1 kB | **86,0 kB** |
 | Couche serveur | 94,2 kB | 16,4 kB |
-| Couches compressées (ce qu'on télécharge) | 63 884 octets | **17 254 octets** (−73 %) |
+| Couches compressées (ce qu'on télécharge) | 63 373 octets | **16 738 octets** (−74 %) |
 | Taille réelle du binaire serveur | 88 128 octets | 9 376 octets |
 | Mémoire au repos (`docker stats`, RSS) | 752 Kio | 12 Kio |
 
@@ -50,12 +51,12 @@ Méthode :
 ```bash
 docker build --network=none -t friteuse-musee .
 docker history friteuse-musee
-docker save friteuse-musee | tar -x -C image/   # tailles des couches compressées
+mkdir image && docker save friteuse-musee | tar -x -C image   # couches compressées : image/blobs
 ```
 
 Avec le stockage containerd, `docker history` compte l'espace disque de chaque couche,
-arrondi aux blocs du système de fichiers. C'est pourquoi la couche du site (81,9 kB) dépasse
-son poids réel. La taille compressée se lit aussi dans le manifeste publié :
+arrondi aux blocs du système de fichiers. C'est pourquoi la couche du site (69,6 kB) dépasse
+son poids réel. Avant la minification du HTML, elle pesait 81,9 kB. La taille compressée se lit aussi dans le manifeste publié :
 
 ```bash
 docker buildx imagetools inspect --raw ghcr.io/eweezoff/friteuse-a-ram-musee:drame

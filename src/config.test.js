@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import config, { urlRessource } from '../vite.config.js';
+import { minifierHtml } from './minifier-html.js';
 
 // Garde-fou : SonarCloud lit coverage/lcov.info, ce rapport ne doit jamais disparaître.
 describe('vite.config.js', () => {
@@ -25,5 +26,10 @@ describe('vite.config.js', () => {
     expect(urlRessource('assets/a.js', { hostType: 'js', hostId: 'assets/404.html.js' })).toEqual({
       relative: true,
     });
+  });
+
+  it('minifie les pages HTML construites, après les ajouts de Vite', () => {
+    const [plugin] = config.plugins;
+    expect(plugin.transformIndexHtml).toEqual({ order: 'post', handler: minifierHtml });
   });
 });
