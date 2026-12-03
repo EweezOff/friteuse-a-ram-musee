@@ -2,24 +2,25 @@ import './style.css';
 import { ANNEE_DEBUT, ANNEE_FIN, construireFrise, statutTemporel } from './frise.js';
 import { REUSSITES } from './reussites.js';
 
-const LIBELLES = { passe: 'Réalisé', present: 'Cette année', futur: 'Projection' };
+export const LIBELLES = { passe: 'Réalisé', present: 'Cette année', futur: 'Projection' };
 
-function creerCarte(reussite, anneeCourante) {
+// textContent uniquement : une donnée ne peut jamais être interprétée comme du HTML.
+export function creerCarte(doc, reussite, anneeCourante) {
   const statut = statutTemporel(reussite.annee, anneeCourante);
 
-  const li = document.createElement('li');
+  const li = doc.createElement('li');
   li.className = `carte carte--${statut}`;
 
-  const annee = document.createElement('time');
+  const annee = doc.createElement('time');
   annee.className = 'carte__annee';
   annee.dateTime = String(reussite.annee);
   annee.textContent = reussite.annee;
 
-  const titre = document.createElement('h3');
+  const titre = doc.createElement('h3');
   titre.className = 'carte__titre';
   titre.textContent = reussite.titre;
 
-  const meta = document.createElement('p');
+  const meta = doc.createElement('p');
   meta.className = 'carte__meta';
   meta.textContent = `${reussite.domaine} · ${LIBELLES[statut]}`;
 
@@ -27,9 +28,12 @@ function creerCarte(reussite, anneeCourante) {
   return li;
 }
 
-const anneeCourante = new Date().getFullYear();
-document.getElementById('annee-debut').textContent = ANNEE_DEBUT;
-document.getElementById('annee-fin').textContent = ANNEE_FIN;
-document
-  .getElementById('frise')
-  .append(...construireFrise(REUSSITES).map((r) => creerCarte(r, anneeCourante)));
+export function afficherMusee(doc, reussites, anneeCourante) {
+  doc.getElementById('annee-debut').textContent = ANNEE_DEBUT;
+  doc.getElementById('annee-fin').textContent = ANNEE_FIN;
+  doc
+    .getElementById('frise')
+    .replaceChildren(...construireFrise(reussites).map((r) => creerCarte(doc, r, anneeCourante)));
+}
+
+afficherMusee(document, REUSSITES, new Date().getFullYear());
