@@ -1,8 +1,18 @@
-# Musée des réussites de l'Humanité (2006-2046)
+# Musée des réussites du numérique et de l'IA (2006-2046)
 
-Projet de la **Nuit de l'Info 2026** : un musée en ligne qui retrace quarante ans de
-réussites de l'Humanité, de 2006 à 2046. Les entrées postérieures à l'année en cours sont
-présentées comme des **projections**.
+Projet de la **Nuit de l'Info 2026** (sujet : « le musée des réussites de l'Humanité,
+2006-2046 »). Cinq salles retracent quarante ans de numérique :
+
+| Salle | Thème | Œuvre phare (visite guidée) |
+| ----- | ----- | --------------------------- |
+| 1 | Le monde dans la poche | iPhone (2007) |
+| 2 | L'éveil des machines | AlphaGo bat Lee Sedol (2016) |
+| 3 | La science accélérée | AlphaFold 2 (2020) |
+| 4 | La forteresse numérique | WhatsApp chiffré de bout en bout (2016) |
+| 5 | Aile 2046 | projections **fictives**, badge « fiction » |
+
+Les textes des salles 1 à 4 décrivent des faits vérifiés. Ceux de l'aile 2046 sont
+**provisoires** (marqués « Texte provisoire ») en attendant leur version définitive.
 
 Site statique : **Vite 5** + **JavaScript vanilla**, testé avec **Vitest 2.1**.
 
@@ -81,19 +91,36 @@ embarquer `wget`) : la sonde HTTP est à faire côté orchestrateur.
 ## Structure
 
 ```
-index.html          page d'accueil du musée
-public/             fichiers servis tels quels (favicon)
-src/frise.js        logique pure de la frise (période, tri, statut passé/futur)
-src/frise.test.js   tests Vitest du module
-src/reussites.js    catalogue des réussites
-src/main.js         rendu DOM (textContent uniquement, pas d'innerHTML), testé sous jsdom
-src/style.css       styles, polices système uniquement
+index.html              page du musée (en-tête, navigation, visite, salles)
+public/                 fichiers servis tels quels (favicon)
+src/catalogue.js        les 5 salles et leurs œuvres (une « phare » par salle)
+src/frise.js            logique pure : période, tri, filtre par domaine
+src/rendu.js            rendu des salles et des cartes (textContent, jamais innerHTML)
+src/navigation.js       navigation par salle (liens d'ancre, focus natif)
+src/visite.js           logique pure de la visite guidée (parcours, déplacement borné)
+src/visite-ui.js        interface de la visite : boutons, flèches ← →, annonce aria-live
+src/main.js             point d'entrée
+src/*.test.js           un fichier de tests par module (jsdom pour le DOM)
+src/style.css           styles, polices système uniquement
+docker/, scripts/       serveur busybox httpd-only et son script de build
 ```
+
+Pour ajouter une œuvre, il suffit d'éditer `src/catalogue.js` : les tests vérifient qu'il y
+a exactement une œuvre phare par salle, des identifiants uniques, des années dans la période
+et que la fiction reste confinée à l'aile 2046.
+
+## Accessibilité
+
+- Navigation par salle : les sections sont focalisables (`tabindex="-1"`), le navigateur y
+  place le focus après un lien d'ancre ; la barre collante ne masque pas le titre.
+- Visite guidée : boutons natifs (Tab, Entrée, Espace) et flèches ← → ; en bout de
+  parcours les boutons passent en `aria-disabled` (le focus n'est jamais perdu) ; l'étape
+  et le titre sont annoncés par une zone `aria-live` atomique.
 
 ## Défis suivis
 
 - **Toyota TPS** : tests Vitest avec couverture LCOV (`coverage/lcov.info`, le format lu par
-  SonarCloud), 100 % du code couvert sans aucune exclusion, commits petits et fréquents.
+  SonarCloud), 100 % du code couvert (42 tests) sans aucune exclusion, commits petits et fréquents.
   Workflow `appeler-tps-challenge.yml` fourni par les organisateurs (ne jamais le modifier).
 - **Conforme by design** : aucun traceur, aucun cookie, pas de Google Fonts ni d'embed tiers.
   Le navigateur ne contacte que le domaine du site ; tout est auto-hébergé.
