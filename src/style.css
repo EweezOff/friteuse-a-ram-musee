@@ -57,15 +57,64 @@ main {
   max-width: 60rem;
   margin: 0 auto;
   padding: 2rem 1rem;
-}.salle {
+}.nav-salles {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--encre);
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+.nav-salles__liste {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  max-width: 60rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+/* Sur mobile, une seule ligne qui défile : la barre collante reste basse. */
+@media (max-width: 48rem) {
+  .nav-salles__liste {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+}
+.nav-salles a {
+  display: block;
+  white-space: nowrap;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  color: var(--papier);
+  text-decoration: none;
+  border: 1px solid rgb(255 255 255 / 0.3);
+}
+.nav-salles a:hover,
+.nav-salles a:focus-visible {
+  background: #f2c14e;
+  color: var(--encre);
+  outline: none;
+}
+
+.salle {
   margin-top: 2.5rem;
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 7rem;
 }
 .salle__titre {
   border-bottom: 2px solid var(--or);
   padding-bottom: 0.25rem;
 }
-.salle__titre:focus {
+/* La dernière salle doit pouvoir remonter sous la barre collante. */
+.salle:last-child {
+  min-height: calc(100vh - 7rem);
+}
+.salle:focus {
+  outline: none;
+}
+.salle:focus > .salle__titre {
   outline: 3px solid var(--or);
   outline-offset: 4px;
 }

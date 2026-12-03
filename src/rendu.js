@@ -30,11 +30,12 @@ export function creerSalle(doc, salle) {
   const section = el(doc, 'section', salle.fiction ? 'salle salle--fiction' : 'salle');
   section.id = `salle-${salle.numero}`;
   section.setAttribute('aria-labelledby', `titre-salle-${salle.numero}`);
+  // Cible des liens #salle-n : focalisable pour que le navigateur y place le focus
+  // après la navigation par ancre, sans entrer dans l'ordre de tabulation.
+  section.tabIndex = -1;
 
   const titre = el(doc, 'h2', 'salle__titre', `Salle ${salle.numero} · ${salle.titre}`);
   titre.id = `titre-salle-${salle.numero}`;
-  // Cible focalisable des liens de navigation (#salle-n), sans entrer dans l'ordre de tabulation.
-  titre.tabIndex = -1;
 
   const liste = el(doc, 'ol', 'frise');
   liste.append(...construireFrise(salle.oeuvres).map((o) => creerCarte(doc, o)));

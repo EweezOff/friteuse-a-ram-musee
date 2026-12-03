@@ -41,9 +41,8 @@ describe('creerSalle', () => {
     });
     expect(section.id).toBe('salle-2');
     expect(section.getAttribute('aria-labelledby')).toBe('titre-salle-2');
-    const h2 = section.querySelector('h2');
-    expect(h2.textContent).toBe('Salle 2 · Éveil');
-    expect(h2.tabIndex).toBe(-1);
+    expect(section.tabIndex).toBe(-1);
+    expect(section.querySelector('h2').textContent).toBe('Salle 2 · Éveil');
     expect([...section.querySelectorAll('.carte')].map((c) => c.id)).toEqual([
       'oeuvre-a',
       'oeuvre-b',
