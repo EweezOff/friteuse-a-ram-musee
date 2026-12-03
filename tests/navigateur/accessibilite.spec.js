@@ -1,0 +1,135 @@
+// Test Chromium d'accessibilité (RGAA 4.1 / WCAG 2.2 niveau AA), sur le site construit (dist/).
+// axe-core audite chaque page ; les critères qu'il ne sait pas juger seul (lien d'évitement,
+// focus visible à chaque tabulation, préférence de mouvement) sont vérifiés à la main.
+// Hors ligne : le script Umami est bloqué, il n'affiche rien.
+//
+// Lancement : npm run build && npm run test:navigateur
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { AxeBuilder } from '@axe-core/playwright';
+import { URL_SITE } from '../../src/partage.js';
+import { PAGES, servirDist } from './serveur.js';
+
+const NORMES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+const nom = (fichier) => fichier || 'accueil';
+let navigateur;
+
+before(async () => {
+  navigateur = await chromium.launch();
+});
+
+after(async () => {
+  await navigateur?.close();
+});
+
+async function ouvrir(fichier, options = {}) {
+  const contexte = await navigateur.newContext({ locale: 'fr-FR', ...options });
+  await servirDist(contexte);
+  await contexte.route('https://cloud.umami.is/**', (route) => route.abort());
+  const page = await contexte.newPage();
+  await page.goto(`${URL_SITE}${fichier}`);
+  return { contexte, page };
+}
+
+for (const fichier of PAGES) {
+  test(`${nom(fichier)} : aucune violation axe (WCAG 2.2 A et AA, bonnes pratiques)`, async () => {
+    const { contexte, page } = await ouvrir(fichier);
+    const { violations } = await new AxeBuilder({ page }).withTags(NORMES).analyze();
+    const resume = violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target).join(', ')}`);
+    assert.deepEqual(resume, []);
+    await contexte.close();
+  });
+
+  test(`${nom(fichier)} : chaque contraste de texte est mesuré, et conforme`, async () => {
+    const { contexte, page } = await ouvrir(fichier);
+    const { passes, incomplete } = await new AxeBuilder({ page })
+      .withRules(['color-contrast'])
+      .analyze();
+    // axe classe « à vérifier » ce qu'il ne sait pas mesurer (fond masqué par un pseudo-
+    // élément, image…). Seuls les caractères sans texte (tirets, flèches décoratives) sont admis.
+    const nonMesures = incomplete
+      .flatMap((r) => r.nodes)
+      .filter((n) => !n.any.every((c) => c.data?.messageKey === 'nonBmp'))
+      .map((n) => `${n.target} : ${n.any.map((c) => c.message).join(' ; ')}`);
+    assert.deepEqual(nonMesures, []);
+    assert.ok(passes.flatMap((r) => r.nodes).length > 5, 'des contrastes ont bien été mesurés');
+    await contexte.close();
+  });
+
+  test(`${nom(fichier)} : langue, landmarks et lien d'évitement`, async () => {
+    const { contexte, page } = await ouvrir(fichier);
+    assert.equal(await page.getAttribute('html', 'lang'), 'fr');
+    // Les expressions anglaises sont balisées (RGAA 8.7).
+    const nonBalises = await page.evaluate(() => {
+      const parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const fautifs = [];
+      while (parcours.nextNode()) {
+        const texte = parcours.currentNode;
+        if (/Do Not Track/.test(texte.data) && texte.parentElement.closest('[lang]').lang !== 'en') {
+          fautifs.push(texte.data.trim());
+        }
+      }
+      return fautifs;
+    });
+    assert.deepEqual(nonBalises, []);
+
+    for (const role of ['banner', 'main', 'contentinfo']) {
+      assert.equal(await page.getByRole(role).count(), 1, `un seul landmark ${role}`);
+    }
+
+    await page.keyboard.press('Tab');
+    const lien = page.locator('.lien-evitement');
+    assert.equal(await lien.evaluate((a) => a === document.activeElement), true, 'premier arrêt');
+    assert.equal(await lien.textContent(), 'Aller au contenu');
+    // Visible et non recouvert (par exemple par la barre de navigation collante).
+    const recouvert = await lien.evaluate((a) => {
+      const { x, y, width, height } = a.getBoundingClientRect();
+      return document.elementFromPoint(x + width / 2, y + height / 2) !== a;
+    });
+    assert.equal(recouvert, false);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'contenu');
+    await contexte.close();
+  });
+
+  test(`${nom(fichier)} : focus visible à chaque tabulation`, async () => {
+    const { contexte, page } = await ouvrir(fichier, { reducedMotion: 'reduce' });
+    const vus = new Set();
+    for (let i = 0; i < 80; i++) {
+      await page.keyboard.press('Tab');
+      const focus = await page.evaluate(() => {
+        const el = document.activeElement;
+        const style = getComputedStyle(el);
+        return {
+          cle: `${el.tagName}#${el.id}.${el.className}:${el.textContent.trim().slice(0, 30)}`,
+          contour: style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) >= 2,
+          corps: el === document.body,
+        };
+      });
+      if (focus.corps || vus.has(focus.cle)) break; // fin du parcours (retour au début)
+      vus.add(focus.cle);
+      assert.ok(focus.contour, `contour de focus visible sur ${focus.cle}`);
+    }
+    assert.ok(vus.size >= 5, `parcours clavier trop court : ${vus.size} arrêts`);
+    await contexte.close();
+  });
+}
+
+test('prefers-reduced-motion : défilement doux et transitions coupés', async () => {
+  const mesurer = async (reducedMotion) => {
+    const { contexte, page } = await ouvrir('', { reducedMotion });
+    const mesure = await page.evaluate(() => ({
+      defilement: getComputedStyle(document.documentElement).scrollBehavior,
+      transition: getComputedStyle(document.querySelector('.nav-salles a')).transitionDuration,
+    }));
+    await contexte.close();
+    return mesure;
+  };
+  const normal = await mesurer('no-preference');
+  const reduit = await mesurer('reduce');
+  assert.equal(normal.defilement, 'smooth');
+  assert.notEqual(normal.transition, '0s');
+  assert.equal(reduit.defilement, 'auto');
+  assert.ok(Number.parseFloat(reduit.transition) < 0.001, `transition : ${reduit.transition}`);
+});

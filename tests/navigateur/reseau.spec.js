@@ -7,28 +7,18 @@
 // RAPPORT=chemin.json écrit les preuves (requêtes, envois) pour le dossier de conformité.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
-import { extname } from 'node:path';
+import { writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { URL_SITE } from '../../src/partage.js';
 import { classerRequete, requetesInterdites, ecartsEnvoi } from '../../src/reseau.js';
+import { ORIGINE_SITE as ORIGINE, PAGES, servirDist, optionsLancement } from './serveur.js';
 
-const DIST = new URL('../../dist/', import.meta.url);
-const ORIGINE = new URL(URL_SITE).origin;
 const ENVOI = 'https://gateway.umami.is/api/send';
-const TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.svg': 'image/svg+xml',
-};
 const rapport = { date: new Date().toISOString(), scenarios: {} };
 let navigateur;
 
 before(async () => {
-  // Dans un environnement à proxy obligatoire, Chromium doit passer par lui pour joindre Umami.
-  const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
-  navigateur = await chromium.launch({ proxy });
+  navigateur = await chromium.launch(optionsLancement());
 });
 
 after(async () => {
@@ -43,15 +33,7 @@ async function ouvrirContexte({ origine = ORIGINE, prefixe = new URL(URL_SITE).p
   const requetes = [];
   const envois = [];
   contexte.on('request', (r) => requetes.push(r.url()));
-  await contexte.route(`${origine}/**`, async (route) => {
-    const chemin = new URL(route.request().url()).pathname.slice(prefixe.length) || 'index.html';
-    try {
-      const corps = await readFile(new URL(chemin, DIST));
-      await route.fulfill({ body: corps, contentType: TYPES[extname(chemin)] });
-    } catch {
-      await route.fulfill({ status: 404, body: 'introuvable' });
-    }
-  });
+  await servirDist(contexte, { origine, prefixe });
   await contexte.route(ENVOI, async (route) => {
     envois.push(route.request().postDataJSON());
     await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
@@ -70,7 +52,7 @@ const hotes = (urls) => [...new Set(urls.map((u) => new URL(u).host))].sort((a, 
 
 test('visite normale : seul Umami est contacté, aucun cookie, envoi conforme', async () => {
   const { contexte, requetes, envois, page } = await ouvrirContexte();
-  for (const fichier of ['', 'mentions-legales.html', 'confidentialite.html']) {
+  for (const fichier of PAGES) {
     await visiter(page, `${URL_SITE}${fichier}`);
   }
   assert.deepEqual(requetesInterdites(requetes, ORIGINE), []);

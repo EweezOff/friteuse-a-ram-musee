@@ -36,7 +36,7 @@ npm run dev
 | `npm run preview`  | sert le contenu de `dist/` en local                    |
 | `npm test`         | lance les tests une fois (`vitest run`)                |
 | `npm run coverage` | tests + couverture (texte et `coverage/lcov.info`)     |
-| `npm run test:navigateur` | après `npm run build` : test Chromium des requêtes réseau |
+| `npm run test:navigateur` | après `npm run build` : tests Chromium (réseau, accessibilité) |
 
 ## En ligne
 
@@ -118,6 +118,18 @@ et que la fiction reste confinée à l'aile 2046.
 - Visite guidée : boutons natifs (Tab, Entrée, Espace) et flèches ← → ; en bout de
   parcours les boutons passent en `aria-disabled` (le focus n'est jamais perdu) ; l'étape
   et le titre sont annoncés par une zone `aria-live` atomique.
+- Lien d'évitement « Aller au contenu » en premier arrêt clavier ; landmarks uniques
+  (`header`, `nav` nommée, `main`, `footer`) ; `lang="fr"` et termes anglais en `lang="en"`.
+- Focus visible partout (une seule règle `:focus-visible`, contour doré contrasté sur le
+  papier comme sur l'en-tête) ; défilement doux et transitions coupés sous
+  `prefers-reduced-motion: reduce`.
+- Contrastes WCAG AA : le texte doré utilise `--or-texte` (5,32:1), `--or` est réservé aux
+  filets et contours (3:1 suffit).
+- Vérifié automatiquement par `tests/navigateur/accessibilite.spec.js` (axe-core, WCAG 2.2 A
+  et AA + bonnes pratiques, sur les trois pages) : aucune violation, aucun contraste laissé
+  « à vérifier » par axe, focus visible à chaque tabulation, lien d'évitement fonctionnel et
+  non recouvert, préférence de mouvement respectée. axe-core n'est qu'une dépendance de
+  développement : rien n'est ajouté au site publié.
 
 ## Défis suivis
 
