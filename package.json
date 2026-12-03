@@ -1,0 +1,19 @@
+{
+  "name": "friteuse-a-ram-musee",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Le musée des réussites de l'Humanité (2006-2046) — Nuit de l'Info 2026",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}
