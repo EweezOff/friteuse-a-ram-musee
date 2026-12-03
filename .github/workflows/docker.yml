@@ -40,6 +40,7 @@ jobs:
       # avant toute publication : une image qui échoue n'est jamais poussée.
       - name: Tests du conteneur
         run: |
+          npx playwright install --with-deps chromium
           docker build --network=none -t friteuse-musee .
           npm run test:docker
 
