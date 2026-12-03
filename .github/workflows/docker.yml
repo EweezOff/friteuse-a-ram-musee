@@ -39,6 +39,7 @@ jobs:
       # Tests de sécurité sur un vrai conteneur (traversée, fuzz des chemins, 404 du musée)
       # avant toute publication : une image qui échoue n'est jamais poussée.
       - name: Tests du conteneur
+        timeout-minutes: 10
         run: |
           npx playwright install --with-deps chromium
           docker build --network=none -t friteuse-musee .
