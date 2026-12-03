@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "Friteuse à RAM"
+      identity-hash: "fb364babe5141abfdef25baf4285ace0fc7fc5a496f1da6885209f4e6af3a0a4"
+      sonar-org: "eweezoff"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
