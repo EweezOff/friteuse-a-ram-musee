@@ -77,20 +77,21 @@ test('aucune normalisation : chaque attaque connue reçoit 400 ou 404', async ()
   }
 });
 
-test('connexions simultanées : un client lent ne bloque pas les autres', async () => {
+test('connexions simultanées : un client lent ne bloque pas les autres', async (t) => {
   const { connect } = await import('node:net');
   // Client « slowloris » : ouvre une connexion et n'envoie rien.
   const lent = connect(conteneur.port, '127.0.0.1');
+  t.after(() => lent.destroy());
   await new Promise((r) => lent.once('connect', r));
   const debut = Date.now();
   const reponses = await Promise.all(Array.from({ length: 20 }, () => conteneur.get('/')));
   assert.ok(reponses.every((r) => r.statut === 200));
   assert.ok(Date.now() - debut < 2000, 'réponses servies sans attendre le client lent');
-  lent.destroy();
 });
 
-test('navigateur : aucune violation de la politique de sécurité (CSP)', async () => {
+test('navigateur : aucune violation de la politique de sécurité (CSP)', async (t) => {
   const navigateur = await chromium.launch();
+  t.after(() => navigateur.close());
   const page = await navigateur.newPage();
   await page.route('https://cloud.umami.is/**', (route) => route.abort());
   const violations = [];
@@ -104,5 +105,4 @@ test('navigateur : aucune violation de la politique de sécurité (CSP)', async 
   await page.goto(`${base}/#oeuvre-alphago`);
   assert.equal(await page.locator('#oeuvre-alphago details').getAttribute('open'), '');
   assert.deepEqual(violations, []);
-  await navigateur.close();
 });

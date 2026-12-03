@@ -46,6 +46,7 @@ jobs:
 
       # Défi « dRAMe de la pénurie » : le build de l'image doit réussir sans Internet.
       - name: Build hors ligne et tests de sécurité du conteneur
+        timeout-minutes: 10
         run: |
           npx playwright install --with-deps chromium
           docker build --network=none -t friteuse-musee .
