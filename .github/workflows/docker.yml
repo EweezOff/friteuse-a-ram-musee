@@ -32,14 +32,15 @@ jobs:
       - run: npm run build
 
       # Le serveur est un binaire versionné : on refuse de l'embarquer s'il a été altéré.
-      - name: Intégrité de musee-httpd
+      - name: Intégrité de busybox-httpd
         working-directory: docker
-        run: sha256sum -c musee-httpd.sha256
+        run: sha256sum -c busybox-httpd.sha256
 
-      # Tests de sécurité sur un vrai conteneur (traversée, fuzz des chemins, CSP) avant
-      # toute publication : une image qui échoue n'est jamais poussée.
+      # Tests de sécurité sur un vrai conteneur (traversée, fuzz des chemins, 404 du musée)
+      # avant toute publication : une image qui échoue n'est jamais poussée.
       - name: Tests du conteneur
         run: |
+          npx playwright install --with-deps chromium
           docker build --network=none -t friteuse-musee .
           npm run test:docker
 

@@ -48,9 +48,15 @@ sous-chemin de GitHub Pages et à la racine du conteneur.
 
 ## Docker
 
-L'image part de `scratch` et ne contient que deux choses : un binaire busybox statique réduit
-au seul applet `httpd`, et le site. Aucune image de base à télécharger, aucun `npm` dans le
-Dockerfile : on copie `dist/` déjà construit, donc le build fonctionne sans réseau.
+> **Branche dRAMe.** Sur cette branche, l'image utilise `musee-httpd`, un serveur statique
+> écrit pour le musée (`serveur/musee-httpd.c`) à la place de busybox. Elle est publiée sous
+> `ghcr.io/eweezoff/friteuse-a-ram-musee:drame` par `.github/workflows/drame.yml`.
+> `main` garde busybox et publie `:latest`.
+
+L'image part de `scratch` et ne contient que deux choses : `musee-httpd` (9 376 octets,
+sans libc ni shell, appels système Linux directs) et le site. Aucune image de base à
+télécharger, aucun `npm` dans le Dockerfile : on copie `dist/` déjà construit, donc le
+build fonctionne sans réseau.
 
 ```bash
 npm run build
@@ -64,12 +70,29 @@ docker build --network=none -t friteuse-musee .
 docker run --rm --read-only --cap-drop ALL -p 8080:8080 friteuse-musee
 ```
 
-Mesures du 3 décembre 2026 (détail et méthode dans `docs/rendus/mail-defi-drame.md`) :
-`docker history` affiche **~176 Ko** (94,2 Ko de serveur + 81,9 Ko de site, espace disque
-arrondi aux blocs), pour 130 Kio de fichiers réels ; **62 Kio compressées** sur GHCR ;
-moins de 1 Mio de RAM au repos. Le serveur tourne en utilisateur `nobody` (65534) sur le
-port 8080, sans shell dans l'image. L'image de partage `og-image.png` est exclue du
-contexte Docker (`.dockerignore`).
+Mesures du 3 décembre 2026 (méthode dans `docs/rendus/mail-defi-drame.md`) : `docker history`
+affiche **~98 Ko** (16,4 Ko de serveur + 81,9 Ko de site, espace disque arrondi aux blocs),
+contre ~188 Ko avec busybox ; **17 Kio compressées** contre 62 Kio (−73 %) ; 12 Kio de RAM
+au repos. Le serveur tourne en utilisateur `nobody` (65534) sur le port 8080.
+
+### Le serveur `serveur/musee-httpd.c`
+
+- **Chemins** : liste blanche `[A-Za-z0-9._-/]`, ni `//` ni segment commençant par `.`. Les
+  `..`, fichiers cachés, encodages `%2e`, `\`, octet nul et UTF-8 trompeur sont refusés
+  (400) avant tout accès au disque. Fichiers ouverts par `openat` sous `/www` avec
+  `O_NOFOLLOW`, fichiers ordinaires seulement.
+- **HTTP** : GET et HEAD (sinon 405), en-têtes limités à 4 Kio (431), un processus par
+  connexion avec délais de 5 s, `Connection: close`. Content-Type explicites, `nosniff`,
+  `Referrer-Policy: no-referrer` et une CSP qui n'autorise qu'Umami.
+- **404 du musée** pour toute adresse inconnue ; `/friteuse-a-ram-musee/…` est un alias de
+  la racine, pour que les chemins absolus de cette 404 marchent dans le conteneur.
+- **Build** : `scripts/build-musee-httpd.sh` (Alpine épinglée par digest, gcc `-Os`,
+  `-nostdlib`, sans build-id). La CI le recompile et exige un binaire identique à
+  `docker/musee-httpd`, puis vérifie `docker/musee-httpd.sha256`.
+- **Tests** : `npm run test:docker` lance un vrai conteneur. `serveur.spec.js` contient
+  les exigences communes à tout serveur : utilisateur, lecture seule, 33 attaques de
+  traversée, 2 000 chemins aléatoires, 404, navigateur. `musee-httpd.spec.js` ajoute les
+  exigences strictes : aucune normalisation, en-têtes, méthodes, limites, client lent, CSP.
 
 ### Le serveur `docker/busybox-httpd`
 
@@ -146,7 +169,7 @@ et que la fiction reste confinée à l'aile 2046.
   public, ou si un cookie apparaît (`tests/navigateur/reseau.spec.js`). Registre des
   traitements : `docs/registre-traitements.md` ; dossier de 4 pages pour le jury :
   `docs/dossier-conformite.pdf` (source HTML et `generer-pdf.sh` dans `docs/dossier/`).
-- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 176 Ko selon `docker history` (62 Kio compressées),
+- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 188 Ko selon `docker history` (62 Kio compressées),
   construite avec `--network=none` (en local comme en CI).
 
 ## Note sur `npm audit`
