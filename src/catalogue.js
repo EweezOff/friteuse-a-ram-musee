@@ -131,6 +131,15 @@ export const SALLES = [
     fiction: true,
     oeuvres: [
       {
+        id: 'post-quantique',
+        annee: 2030,
+        domaine: 'Sécurité',
+        fiction: true,
+        titre: 'Le web passe au post-quantique',
+        texte:
+          'La quasi-totalité des connexions HTTPS échangent leurs clés avec un algorithme résistant aux ordinateurs quantiques : un message intercepté et stocké aujourd’hui ne pourra pas être déchiffré demain. Tendance réelle : le NIST a normalisé ML-KEM en août 2024 et Chrome l’utilise par défaut depuis sa version 131, fin 2024.',
+      },
+      {
         id: 'ia-de-poche',
         annee: 2032,
         domaine: 'IA',
@@ -138,16 +147,16 @@ export const SALLES = [
         phare: true,
         titre: 'L’assistant de poche hors ligne',
         texte:
-          'Texte provisoire. Un assistant d’IA tient entièrement dans le téléphone, sans connexion : vos données ne quittent plus votre poche.',
+          'Un assistant d’IA capable de résumer, traduire et répondre tient entièrement dans le téléphone et fonctionne sans connexion : les questions et les documents ne quittent plus l’appareil. Tendance réelle : dès 2024, des modèles de langage compacts tournent sur les puces des smartphones récents.',
       },
       {
-        id: 'post-quantique',
-        annee: 2038,
-        domaine: 'Sécurité',
+        id: 'medicament-ia',
+        annee: 2039,
+        domaine: 'Science',
         fiction: true,
-        titre: 'Le web passe au post-quantique',
+        titre: 'Des médicaments conçus avec l’IA, prescrits au quotidien',
         texte:
-          'Texte provisoire. Les derniers sites migrent vers une cryptographie résistante aux ordinateurs quantiques, avant même qu’une telle machine ne menace les anciens algorithmes.',
+          'Les premiers traitements dont la cible et la molécule ont été proposées par une IA sont prescrits couramment ; la phase de découverte, qui prenait des années, se compte en mois. Tendance réelle : dans les années 2020, des molécules conçues avec l’aide de l’IA entrent en essais cliniques et AlphaFold prédit la structure de plus de 200 millions de protéines.',
       },
       {
         id: 'numerique-sobre',
@@ -156,7 +165,7 @@ export const SALLES = [
         fiction: true,
         titre: 'Le numérique sobre devient la norme',
         texte:
-          'Texte provisoire. Sites légers, appareils réparables, centres de données alimentés par des énergies bas-carbone : la sobriété devient un critère de qualité.',
+          'Téléphones réparables pendant dix ans, sites légers, centres de données alimentés par une électricité bas-carbone : l’empreinte environnementale devient un critère de qualité aussi visible que la vitesse. Tendance réelle : depuis le 20 juin 2025, l’Union européenne impose que les pièces détachées des smartphones restent disponibles sept ans après la fin de leur commercialisation.',
       },
     ],
   },

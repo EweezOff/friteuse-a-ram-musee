@@ -57,7 +57,7 @@ describe('main.js', () => {
   });
 
   it('signale les fictions de l’aile 2046 par un badge', () => {
-    expect(document.querySelectorAll('#salle-5 .badge')).toHaveLength(3);
+    expect(document.querySelectorAll('#salle-5 .badge')).toHaveLength(4);
     expect(document.querySelectorAll('#salle-1 .badge')).toHaveLength(0);
   });
 });

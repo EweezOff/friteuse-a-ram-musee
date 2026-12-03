@@ -33,8 +33,19 @@ describe('catalogue', () => {
     expect(SALLES.filter((s) => s.fiction).map((s) => s.titre)).toEqual(['Aile 2046']);
   });
 
+  it('donne à l’aile 2046 quatre projections définitives, ancrées dans une tendance réelle', () => {
+    const aile = SALLES.find((s) => s.fiction).oeuvres;
+    expect(aile).toHaveLength(4);
+    expect(aile.map((o) => o.domaine)).toEqual(expect.arrayContaining(['IA', 'Sécurité']));
+    for (const o of aile) {
+      expect(o.annee).toBeGreaterThanOrEqual(2027);
+      expect(o.texte).not.toMatch(/provisoire/i);
+      expect(o.texte).toContain('Tendance réelle\u00a0:');
+    }
+  });
+
   it('aplatit les œuvres dans l’ordre des salles', () => {
-    expect(oeuvres).toHaveLength(15);
+    expect(oeuvres).toHaveLength(16);
     expect(oeuvres[0].id).toBe('aws');
     expect(oeuvres.at(-1).id).toBe('numerique-sobre');
   });

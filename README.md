@@ -11,8 +11,9 @@ Projet de la **Nuit de l'Info 2026** (sujet : « le musée des réussites de l'H
 | 4 | La forteresse numérique | WhatsApp chiffré de bout en bout (2016) |
 | 5 | Aile 2046 | projections **fictives**, badge « fiction » |
 
-Les textes des salles 1 à 4 décrivent des faits vérifiés. Ceux de l'aile 2046 sont
-**provisoires** (marqués « Texte provisoire ») en attendant leur version définitive.
+Les textes des salles 1 à 4 décrivent des faits vérifiés. L'aile 2046 expose quatre
+projections 2030-2046 (sécurité, IA, science, sobriété) : chaque texte se termine par la
+« tendance réelle », vérifiée, dont il prolonge la courbe.
 
 Site statique : **Vite 5** + **JavaScript vanilla**, testé avec **Vitest 2.1**.
 
