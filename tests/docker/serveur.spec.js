@@ -127,8 +127,10 @@ test('fuzz des chemins : 2 000 cibles aléatoires, jamais rien hors du site', as
   }
 });
 
-test('navigateur : le musée et sa 404 fonctionnent dans le conteneur, sans erreur de console', async () => {
+test('navigateur : le musée et sa 404 fonctionnent dans le conteneur, sans erreur de console', async (t) => {
   const navigateur = await chromium.launch();
+  // Toujours fermer Chromium, même en cas d'échec : sinon le processus de test ne finit jamais.
+  t.after(() => navigateur.close());
   const page = await navigateur.newPage();
   await page.route('https://cloud.umami.is/**', (route) => route.abort());
   const violations = [];
@@ -148,5 +150,4 @@ test('navigateur : le musée et sa 404 fonctionnent dans le conteneur, sans erre
   assert.equal(fond, 'rgb(251, 248, 242)', 'feuille de style de la 404 chargée');
   assert.equal(await page.locator('#opposition-audience button').count(), 1);
   assert.deepEqual(violations, []);
-  await navigateur.close();
 });
