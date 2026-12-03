@@ -1,0 +1,40 @@
+# Rendu national · Nuit de l'Info 2026
+
+**Équipe « Friteuse à RAM »** · projet : *Musée des réussites du numérique et de l'IA (2006-2046)*
+
+- Site : https://eweezoff.github.io/friteuse-a-ram-musee/
+- Dépôt : https://github.com/EweezOff/friteuse-a-ram-musee
+- Image Docker : `ghcr.io/eweezoff/friteuse-a-ram-musee:latest`
+
+## Pitch
+
+Le numérique a ses catastrophes, il a aussi ses réussites : nous leur avons ouvert un musée.
+Cinq salles parcourent quarante ans, du smartphone et du cloud à l'IA générative, d'AlphaFold
+au chiffrement de bout en bout et à la fin du mot de passe. Seize œuvres, chacune datée
+et rédigée au ton factuel d'un cartel de musée. La cinquième salle, l'aile 2046,
+expose quatre projections plausibles, ancrées dans des tendances réelles et signalées
+comme fictions par un badge : on ne confond jamais le vrai et l'imaginé. Une visite guidée
+mène d'une œuvre phare à l'autre, un filtre trie par domaine, chaque œuvre a sa fiche et son
+lien permanent à partager. Le musée se visite au clavier comme au lecteur d'écran, ne pose
+aucun cookie, et compte ses visiteurs sans les suivre. Il tient dans une image Docker de
+moins de 200 Ko, construite sans Internet.
+
+## Choix techniques
+
+| Choix | Pourquoi |
+| --- | --- |
+| HTML, CSS et JavaScript sans framework, Vite pour le build | Un site de contenu n'a pas besoin de plus ; moins de 16 Ko de JavaScript pour l'accueil. |
+| Contenu dans `src/catalogue.js`, rendu par le DOM (`textContent`) | Une seule source de vérité, aucun `innerHTML` : pas d'injection possible. |
+| Vitest + jsdom, couverture LCOV à 100 % | Quality Gate SonarCloud vert à chaque push (défi Toyota). |
+| Tests Chromium (Playwright + axe-core) sur le site construit | Accessibilité WCAG 2.2 AA vérifiée, et preuve que seul Umami est contacté. |
+| Umami Cloud, sans cookie, Do Not Track respecté, bouton d'opposition | Mesure d'audience exemptée de consentement, documentée et testée (défi « Conforme by design »). |
+| Partage par liens d'intention, polices système, image de partage auto-hébergée | Aucune ressource tierce chargée par le visiteur. |
+| Image `FROM scratch` + busybox réduit au seul `httpd`, utilisateur `nobody` | Image minimale, sans shell, construite avec `--network=none` (défi « dRAMe de la pénurie »). |
+| Actions GitHub épinglées par SHA, `npm ci --ignore-scripts` | Chaîne d'approvisionnement maîtrisée. |
+
+## Défis suivis
+
+- **Toyota (TPS)** : Quality Gate SonarCloud, couverture, commits petits et réguliers.
+- **Conforme by design** : mentions légales, politique de confidentialité, registre des
+  traitements et dossier PDF (`docs/dossier-conformite.pdf`), tenus cohérents par des tests.
+- **Le dRAMe de la pénurie** : voir `docs/rendus/mail-defi-drame.md`.

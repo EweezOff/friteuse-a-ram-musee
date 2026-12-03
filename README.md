@@ -64,10 +64,12 @@ docker build --network=none -t friteuse-musee .
 docker run --rm --read-only --cap-drop ALL -p 8080:8080 friteuse-musee
 ```
 
-Mesures (`docker history`) : **~123 Ko** de couches (94 Ko de serveur + 29 Ko de site),
-~55 Ko compressées, moins de 1 Mio de RAM au repos. Le serveur tourne en utilisateur
-`nobody` (65534) sur le port 8080, sans shell dans l'image. Avec le stockage containerd,
-`docker images` affiche ~179 Ko car il additionne couches compressées et décompressées.
+Mesures du 3 décembre 2026 (détail et méthode dans `docs/rendus/mail-defi-drame.md`) :
+`docker history` affiche **~176 Ko** (94,2 Ko de serveur + 81,9 Ko de site, espace disque
+arrondi aux blocs), pour 130 Kio de fichiers réels ; **62 Kio compressées** sur GHCR ;
+moins de 1 Mio de RAM au repos. Le serveur tourne en utilisateur `nobody` (65534) sur le
+port 8080, sans shell dans l'image. L'image de partage `og-image.png` est exclue du
+contexte Docker (`.dockerignore`).
 
 ### Le serveur `docker/busybox-httpd`
 
@@ -144,7 +146,7 @@ et que la fiction reste confinée à l'aile 2046.
   public, ou si un cookie apparaît (`tests/navigateur/reseau.spec.js`). Registre des
   traitements : `docs/registre-traitements.md` ; dossier de 4 pages pour le jury :
   `docs/dossier-conformite.pdf` (source HTML et `generer-pdf.sh` dans `docs/dossier/`).
-- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 123 Ko,
+- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 176 Ko selon `docker history` (62 Kio compressées),
   construite avec `--network=none` (en local comme en CI).
 
 ## Note sur `npm audit`
