@@ -8,7 +8,8 @@ beforeAll(async () => {
     <nav id="nav-salles"></nav>
     <span id="annee-debut"></span><span id="annee-fin"></span>
     <div id="visite-contenu"></div>
-    <div id="salles"></div>`;
+    <div id="salles"></div>
+    <div id="opposition-audience"></div>`;
   await import('./main.js');
 });
 
@@ -40,6 +41,12 @@ describe('main.js', () => {
       expect(document.getElementById(cible)).not.toBeNull();
       suivant.click();
     }
+  });
+
+  it('propose de ne pas être compté par la mesure d’audience', () => {
+    expect(document.querySelector('#opposition-audience button').textContent).toBe(
+      'Ne pas être compté',
+    );
   });
 
   it('signale les fictions de l’aile 2046 par un badge', () => {

@@ -122,8 +122,9 @@ et que la fiction reste confinée à l'aile 2046.
 - **Toyota TPS** : tests Vitest avec couverture LCOV (`coverage/lcov.info`, le format lu par
   SonarCloud), 100 % du code couvert (42 tests) sans aucune exclusion, commits petits et fréquents.
   Workflow `appeler-tps-challenge.yml` fourni par les organisateurs (ne jamais le modifier).
-- **Conforme by design** : aucun traceur, aucun cookie, pas de Google Fonts ni d'embed tiers.
-  Le navigateur ne contacte que le domaine du site ; tout est auto-hébergé.
+- **Conforme by design** : aucun cookie, polices système, pas d'embed tiers. Seule ressource
+  externe : la mesure d'audience Umami Cloud (sans cookie, exemptée de consentement, avec
+  opposition en un clic) ; analyse détaillée dans `docs/mesure-audience.md`.
 - **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 123 Ko,
   construite avec `--network=none` (en local comme en CI).
 

@@ -6,6 +6,19 @@
     <meta name="description" content="Le musée des réussites du numérique et de l'IA, de 2006 à 2046." />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Mesure d'audience Umami Cloud, sans cookie : voir confidentialite.html.
+         data-do-not-track : respecte le réglage « Do Not Track » du navigateur.
+         data-domains : ne compte que le site public (ni local, ni conteneur Docker).
+         data-exclude-search / data-exclude-hash : ni paramètres ni ancres dans l'URL envoyée. -->
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="4fb233ce-367c-4636-938e-11e178a64a77"
+      data-do-not-track="true"
+      data-domains="eweezoff.github.io"
+      data-exclude-search="true"
+      data-exclude-hash="true"
+    ></script>
     <title>Musée des réussites du numérique et de l'IA (2006-2046)</title>
   </head>
   <body>
@@ -39,7 +52,11 @@
     </main>
 
     <footer class="pied">
-      <p>Aucun traceur, aucun cookie, aucune ressource tierce : tout est servi depuis ce site.</p>
+      <p>
+        Mesure d'audience anonyme et sans cookie (Umami) ·
+        <a href="https://cloud.umami.is/share/gMPPSMbhRuIJoFBV">statistiques publiques</a>
+      </p>
+      <div id="opposition-audience" class="opposition"></div>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

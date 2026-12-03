@@ -248,3 +248,21 @@ main {
   font-size: 0.85rem;
   padding: 2rem 1rem;
 }
+
+.opposition {
+  margin-top: 0.5rem;
+}
+/* Bouton d'action à l'allure de lien. */
+.opposition__bouton {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.opposition__bouton:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 2px;
+}
