@@ -1,13 +1,21 @@
 import { describe, it, expect } from 'vitest';
 import { SALLES, toutesLesOeuvres } from './catalogue.js';
+import { SALLES_ANGLAISES } from './catalogue-en.js';
 import { QUESTIONS, corriger, messageScore } from './quiz.js';
+import { QUESTIONS_EN } from './quiz-en.js';
 
-const oeuvres = new Map(toutesLesOeuvres(SALLES).map((o) => [o.id, o]));
+// Les mêmes exigences dans les deux langues : chaque quiz est vérifié contre son propre musée.
+const VERSIONS = [
+  ['français', QUESTIONS, SALLES],
+  ['anglais', QUESTIONS_EN, SALLES_ANGLAISES],
+];
 
-describe('questions du quiz', () => {
+describe.each(VERSIONS)('questions du quiz (%s)', (_langue, questions, salles) => {
+  const oeuvres = new Map(toutesLesOeuvres(salles).map((o) => [o.id, o]));
+
   it('portent chacune sur une œuvre du musée, avec trois choix et une bonne réponse', () => {
-    expect(QUESTIONS).toHaveLength(7);
-    for (const q of QUESTIONS) {
+    expect(questions).toHaveLength(7);
+    for (const q of questions) {
       expect(oeuvres.has(q.oeuvre), q.oeuvre).toBe(true);
       expect(q.choix).toHaveLength(3);
       expect(new Set(q.choix).size).toBe(3);
@@ -16,19 +24,24 @@ describe('questions du quiz', () => {
   });
 
   it('ne contredisent jamais le musée : la bonne réponse est étayée par le texte de l’œuvre', () => {
-    for (const q of QUESTIONS) {
+    for (const q of questions) {
       const texte = `${oeuvres.get(q.oeuvre).titre} ${oeuvres.get(q.oeuvre).texte}`.toLowerCase();
       expect(texte, q.oeuvre).toContain(q.preuve.toLowerCase());
     }
     // La question sur la fiction désigne bien la seule œuvre fictive proposée.
-    const fiction = QUESTIONS.find((q) => q.oeuvre === 'ia-de-poche');
+    const fiction = questions.find((q) => q.oeuvre === 'ia-de-poche');
     expect(oeuvres.get('ia-de-poche').fiction).toBe(true);
     expect(fiction.choix[fiction.bonne]).toContain('2032');
   });
 
   it('variant la position de la bonne réponse', () => {
-    expect(new Set(QUESTIONS.map((q) => q.bonne))).toEqual(new Set([0, 1, 2]));
+    expect(new Set(questions.map((q) => q.bonne))).toEqual(new Set([0, 1, 2]));
   });
+});
+
+it('pose en anglais les mêmes questions, avec les mêmes bonnes réponses, que le quiz français', () => {
+  expect(QUESTIONS_EN.map((q) => [q.oeuvre, q.bonne])).toEqual(QUESTIONS.map((q) => [q.oeuvre, q.bonne]));
+  QUESTIONS_EN.forEach((q, i) => expect(q.question).not.toBe(QUESTIONS[i].question));
 });
 
 describe('corriger', () => {

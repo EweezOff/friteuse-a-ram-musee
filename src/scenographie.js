@@ -1,6 +1,8 @@
 // Scénographie des salles : un emblème SVG dessiné à la main pour chacune, tracé en
 // currentColor pour prendre la couleur d'accent de la salle (définie en CSS, .salle--theme-n).
 // Aucune image externe : chaque emblème pèse quelques centaines d'octets dans le script.
+import { TEXTES } from './textes.js';
+
 const SVG = 'http://www.w3.org/2000/svg';
 
 // Chaque emblème est une liste de formes [balise, attributs], sur une grille de 48 × 48.
@@ -71,10 +73,10 @@ export function creerEmbleme(doc, numero) {
 }
 
 // Période couverte par une salle, en toutes lettres pour la synthèse vocale (pas de flèche).
-export function periodeSalle(salle) {
+export function periodeSalle(salle, t = TEXTES.fr) {
   if (salle.oeuvres.length === 0) return null;
   const annees = salle.oeuvres.map((o) => o.annee);
   const debut = Math.min(...annees);
   const fin = Math.max(...annees);
-  return debut === fin ? `En ${debut}` : `De ${debut} à ${fin}`;
+  return t.periode(debut, fin);
 }

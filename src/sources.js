@@ -3,11 +3,29 @@
 // qui récupère les pages est passée en paramètre (fetch en vrai, une doublure en test).
 const ENTITES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 
+// Retire chaque bloc <balise>…</balise> par simple recherche de texte : une expression
+// régulière avec répétition paresseuse peut revenir en arrière longuement sur une grosse page.
+// Un bloc jamais refermé emporte tout le reste de la page, comme le ferait un navigateur.
+export function retirerBloc(html, balise) {
+  const minuscules = html.toLowerCase();
+  const fermeture = `</${balise}>`;
+  let resultat = '';
+  let position = 0;
+  let debut = minuscules.indexOf(`<${balise}`, position);
+  while (debut !== -1) {
+    resultat += `${html.slice(position, debut)} `;
+    const fin = minuscules.indexOf(fermeture, debut);
+    if (fin === -1) return resultat;
+    position = fin + fermeture.length;
+    debut = minuscules.indexOf(`<${balise}`, position);
+  }
+  return resultat + html.slice(position);
+}
+
 // Texte lisible d'une page HTML : sans scripts, styles ni balises, entités décodées, espaces
 // (insécables compris) ramenés à un seul.
 export function texteDePage(html) {
-  return html
-    .replaceAll(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+  return retirerBloc(retirerBloc(html, 'script'), 'style')
     .replaceAll(/<[^>]*>/g, ' ')
     .replaceAll(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(Number.parseInt(h, 16)))
     .replaceAll(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))

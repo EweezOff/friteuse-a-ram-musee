@@ -3,6 +3,8 @@
 //
 // Chaque question renvoie à son œuvre ; `preuve` est un extrait du texte de l'œuvre qui
 // justifie la bonne réponse (vérifié par les tests : le quiz ne peut pas contredire le musée).
+import { TEXTES } from './textes.js';
+
 export const QUESTIONS = [
   {
     oeuvre: 'iphone',
@@ -64,9 +66,6 @@ export function corriger(questions, reponses) {
   return { details, bonnes: details.filter((d) => d.juste).length, total: questions.length };
 }
 
-export function messageScore(bonnes, total) {
-  const score = `Score : ${bonnes} sur ${total}.`;
-  if (bonnes === total) return `${score} Parfait, vous connaissez le musée par cœur.`;
-  if (bonnes * 2 >= total) return `${score} Belle visite : revoyez les œuvres manquées.`;
-  return `${score} Une nouvelle visite s’impose : chaque correction mène à son œuvre.`;
+export function messageScore(bonnes, total, t = TEXTES.fr) {
+  return t.quiz.score(bonnes, total);
 }

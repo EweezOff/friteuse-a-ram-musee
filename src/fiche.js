@@ -2,7 +2,8 @@
 // La fiche est un <details> natif : lisible et utilisable au clavier sans script. Le script
 // ne fait que l'ouvrir et y placer le focus quand on arrive par un permalien.
 import { el, texteCache } from './dom.js';
-import { URL_SITE, TEXTE_PARTAGE, liensDePartage, afficherPartage } from './partage.js';
+import { URL_SITE, liensDePartage, afficherPartage } from './partage.js';
+import { TEXTES } from './textes.js';
 
 const PREFIXE = 'oeuvre-';
 
@@ -21,27 +22,27 @@ export function idDepuisHash(hash) {
   return resultat ? resultat[1] : null;
 }
 
-export function texteDePartage(oeuvre) {
+export function texteDePartage(oeuvre, t = TEXTES.fr) {
   const nature = oeuvre.fiction ? ', fiction' : '';
-  return `${oeuvre.titre} (${oeuvre.annee}${nature}) · ${TEXTE_PARTAGE}`;
+  return `${oeuvre.titre} (${oeuvre.annee}${nature}) · ${t.textePartage}`;
 }
 
 function ligne(doc, terme, definition) {
   return [el(doc, 'dt', '', terme), el(doc, 'dd', '', definition)];
 }
 
-export function creerFiche(doc, oeuvre, salle) {
+export function creerFiche(doc, oeuvre, salle, t = TEXTES.fr) {
   const fiche = el(doc, 'details', 'fiche');
   // Le titre caché distingue les 16 « Fiche détaillée » dans la liste des contrôles.
-  const resume = el(doc, 'summary', 'fiche__resume', 'Fiche détaillée');
+  const resume = el(doc, 'summary', 'fiche__resume', t.fiche.resume);
   resume.append(texteCache(doc, ` : ${oeuvre.titre}`));
 
   const infos = el(doc, 'dl', 'fiche__infos');
   infos.append(
-    ...ligne(doc, 'Salle', `${salle.numero} · ${salle.titre}`),
-    ...ligne(doc, 'Année', String(oeuvre.annee)),
-    ...ligne(doc, 'Domaine', oeuvre.domaine),
-    ...ligne(doc, 'Nature', oeuvre.fiction ? 'projection fictive' : 'fait vérifié'),
+    ...ligne(doc, t.fiche.salle, `${salle.numero} · ${salle.titre}`),
+    ...ligne(doc, t.fiche.annee, String(oeuvre.annee)),
+    ...ligne(doc, t.fiche.domaine, oeuvre.domaine),
+    ...ligne(doc, t.fiche.nature, oeuvre.fiction ? t.fiche.fiction : t.fiche.reel),
   );
   // Sources primaires, vérifiées en ligne (src/sources.js) ; pour une fiction, elles étayent la
   // « tendance réelle » qui l'ancre dans le présent. Simples liens : rien n'est chargé avant le clic.
@@ -56,23 +57,23 @@ export function creerFiche(doc, oeuvre, salle) {
     }
     const definition = el(doc, 'dd', '');
     definition.append(liste);
-    infos.append(el(doc, 'dt', '', oeuvre.sources.length > 1 ? 'Sources' : 'Source'), definition);
+    infos.append(el(doc, 'dt', '', oeuvre.sources.length > 1 ? t.fiche.sources : t.fiche.source), definition);
   }
 
-  const url = urlOeuvre(oeuvre.id);
-  const permalien = el(doc, 'p', 'fiche__permalien', 'Lien permanent : ');
+  const url = urlOeuvre(oeuvre.id, t.urlSite);
+  const permalien = el(doc, 'p', 'fiche__permalien', t.fiche.lienPermanent);
   const lien = el(doc, 'a', '', url);
   lien.href = `#${ancreOeuvre(oeuvre.id)}`;
   permalien.append(lien);
 
   const partage = el(doc, 'div', 'fiche__partage');
-  const liens = liensDePartage(url, texteDePartage(oeuvre)).map((l) => ({
+  const liens = liensDePartage(url, texteDePartage(oeuvre, t), t).map((l) => ({
     ...l,
     precision: ` : ${oeuvre.titre}`,
   }));
   afficherPartage(doc, partage, liens);
 
-  fiche.append(resume, infos, permalien, el(doc, 'p', 'fiche__titre-partage', 'Partager cette œuvre :'), partage);
+  fiche.append(resume, infos, permalien, el(doc, 'p', 'fiche__titre-partage', t.fiche.partager), partage);
   return fiche;
 }
 

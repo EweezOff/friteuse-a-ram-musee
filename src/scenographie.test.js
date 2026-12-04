@@ -35,7 +35,7 @@ describe('periodeSalle', () => {
   });
 
   it('donne à chaque salle du musée une période et un cartel d’introduction', () => {
-    expect(SALLES.map(periodeSalle)).toEqual([
+    expect(SALLES.map((s) => periodeSalle(s))).toEqual([
       'De 2006 à 2008',
       'De 2012 à 2022',
       'De 2020 à 2024',

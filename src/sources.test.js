@@ -1,8 +1,23 @@
 import { describe, it, expect } from 'vitest';
 import { SALLES, toutesLesOeuvres } from './catalogue.js';
-import { texteDePage, verifierSource, verifierToutes } from './sources.js';
+import { retirerBloc, texteDePage, verifierSource, verifierToutes } from './sources.js';
 
 const page = (corps, statut = 200) => ({ ok: statut < 400, status: statut, text: async () => corps });
+
+describe('retirerBloc', () => {
+  it('retire chaque bloc, quelle que soit la casse de la balise', () => {
+    expect(retirerBloc('a<script>x</script>b<SCRIPT src="y"></SCRIPT>c', 'script')).toBe('a b c');
+  });
+
+  it('retire tout le reste de la page après un bloc jamais refermé', () => {
+    expect(retirerBloc('début<style>p{}', 'style')).toBe('début ');
+  });
+
+  it('reste linéaire sur une page géante sans balise fermante', () => {
+    const page = `${'<script>'.repeat(20_000)}fin`;
+    expect(retirerBloc(page, 'script')).toBe(' ');
+  });
+});
 
 describe('texteDePage', () => {
   it('ne garde que le texte lisible, entités décodées et espaces réduits', () => {
