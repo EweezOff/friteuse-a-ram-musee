@@ -42,7 +42,7 @@
   <p><strong>Statistiques publiques (lecture)</strong> : <a href="https://cloud.umami.is/share/gMPPSMbhRuIJoFBV">https://cloud.umami.is/share/gMPPSMbhRuIJoFBV</a></p>
   <p><strong>Code source et preuves</strong> : <a href="https://github.com/EweezOff/friteuse-a-ram-musee">https://github.com/EweezOff/friteuse-a-ram-musee</a> (dossier <code>docs/</code>)</p>
   <p><strong>Contact éditeur et données personnelles</strong> : <a href="mailto:ewenn.besnier@viacesi.fr">ewenn.besnier@viacesi.fr</a></p>
-  <p><strong>Pages légales</strong> : <a href="https://eweezoff.github.io/friteuse-a-ram-musee/mentions-legales.html">mentions légales</a> · <a href="https://eweezoff.github.io/friteuse-a-ram-musee/confidentialite.html">politique de confidentialité</a> (liens en pied de chaque page)</p>
+  <p><strong>Pages légales</strong> : <a href="https://eweezoff.github.io/friteuse-a-ram-musee/mentions-legales.html">mentions légales</a> · <a href="https://eweezoff.github.io/friteuse-a-ram-musee/confidentialite.html">politique de confidentialité</a> (liens en pied de chaque page) · version anglaise : <a href="https://eweezoff.github.io/friteuse-a-ram-musee/en/legal-notice.html">legal notice</a> · <a href="https://eweezoff.github.io/friteuse-a-ram-musee/en/privacy.html">privacy policy</a> (la version française fait foi)</p>
 </div>
 
 <h2>1. Ce que fait le site, en une minute</h2>
@@ -101,13 +101,15 @@
   <li><strong>Journaux de GitHub Pages</strong> : GitHub journalise l'IP de chaque visiteur « à des fins de sécurité », pour son propre compte ; l'équipe n'y a pas accès. Annoncé dans la politique.</li>
   <li><strong>Clé <code>umami.disabled</code></strong> : écrite dans le <code>localStorage</code> seulement sur clic « Ne pas être compté » ; ne quitte jamais le navigateur ; traceur de conservation du choix, exempté.</li>
   <li><strong>Partage</strong> : liens simples, aucune donnée transmise avant le clic.</li>
+  <li><strong>Lecture audio</strong> : synthèse vocale du navigateur, voix installées sur l'appareil seulement (<code>localService</code>) ; rien n'est envoyé ni conservé.</li>
+  <li><strong>Langue</strong> : dans l'adresse (<code>/en/</code>) ; rien n'est mémorisé.</li>
 </ul>
 
 <div class="saut"></div>
 <h2>5. Choix de la mesure d'audience, et preuves</h2>
 <p><strong>Pourquoi Umami Cloud.</strong> Le sujet impose une mesure visible par le jury. Umami fonctionne sans cookie ni identifiant, publie des statistiques en lecture seule, et son script est court et lisible (9 490 octets, analysé ligne à ligne). Auto-héberger Umami supprimerait le fournisseur américain, mais GitHub Pages ne sert que des fichiers statiques : c'est le risque résiduel assumé, encadré par le DPA et réduit par l'hébergement en région UE.</p>
 
-<h3>Intégration (identique sur les trois pages)</h3>
+<h3>Intégration (identique sur les neuf pages, françaises et anglaises, 404 comprise)</h3>
 <pre>&lt;script defer src="https://cloud.umami.is/script.js"
   data-website-id="4fb233ce-367c-4636-938e-11e178a64a77"
   data-do-not-track="true" data-domains="eweezoff.github.io"
@@ -126,10 +128,10 @@
 <p>« Sans cookie » ne suffit pas à sortir de l'article 82 : le script lit la taille d'écran, la langue et la clé d'opposition. C'est le respect des conditions ci-dessus, et non l'absence de cookie, qui justifie l'absence de bandeau. Analyse complète : <code>docs/mesure-audience.md</code>.</p>
 
 <h3>Preuve 1 : test Chromium <code>tests/navigateur/reseau.spec.js</code></h3>
-<p>Le site construit est servi à l'adresse de GitHub Pages ; le <em>vrai</em> script Umami est chargé, ses envois sont interceptés (pour ne pas fausser les statistiques) et chaque requête du navigateur est relevée. Exécuté à chaque push par le workflow <code>conformite.yml</code> (<a href="https://github.com/EweezOff/friteuse-a-ram-musee/actions/runs/47204531265">run vert du 3 décembre 2026</a>, rapport JSON en artefact).</p>
+<p>Le site construit est servi à l'adresse de GitHub Pages ; le <em>vrai</em> script Umami est chargé, ses envois sont interceptés (pour ne pas fausser les statistiques) et chaque requête du navigateur est relevée. Exécuté à chaque push par le workflow <code>conformite.yml</code> (<a href="https://github.com/EweezOff/friteuse-a-ram-musee/actions/runs/47257131094">run vert du 4 décembre 2026</a>, rapport JSON en artefact).</p>
 <table>
   <thead><tr><th>Scénario</th><th>Résultat constaté</th></tr></thead>
-  <tr><td>Visite des 3 pages</td><td class="ok">domaines contactés : <code>eweezoff.github.io</code>, <code>cloud.umami.is</code>, <code>gateway.umami.is</code> — 3 envois — 0 cookie</td></tr>
+  <tr><td>Visite des 9 pages (français, anglais, 404)</td><td class="ok">domaines contactés : <code>eweezoff.github.io</code>, <code>cloud.umami.is</code>, <code>gateway.umami.is</code> — 9 envois, un par page — 0 cookie</td></tr>
   <tr><td>Partage, sans clic</td><td class="ok"><code>bsky.app</code> et <code>www.linkedin.com</code> jamais contactés</td></tr>
   <tr><td>Opposition puis révocation</td><td class="ok">clé <code>umami.disabled = "1"</code> ; 0 envoi après opposition ; envoi repris après « Être de nouveau compté »</td></tr>
   <tr><td>« Do Not Track »</td><td class="ok">script chargé, 0 envoi</td></tr>
@@ -171,7 +173,7 @@
 
 <h2>7. Comment la cohérence est garantie</h2>
 <ul>
-  <li><code>src/conformite.test.js</code> (exécuté par <code>npm test</code>) lit les trois pages HTML, la politique, les mentions légales, le registre et l'analyse : même snippet Umami partout, aucune autre ressource externe, mêmes domaines, même clé d'opposition, même durée de conservation, même sous-traitant, article LCEN en vigueur, aucune phrase « aucun traceur ».</li>
+  <li><code>src/conformite.test.js</code> (exécuté par <code>npm test</code>) lit les neuf pages HTML (français et anglais), la politique, les mentions légales, le registre et l'analyse : même snippet Umami partout, aucune autre ressource externe, mêmes domaines, même clé d'opposition, même durée de conservation, même sous-traitant, article LCEN en vigueur, aucune phrase « aucun traceur ».</li>
   <li>La politique réseau (domaines autorisés, champs annoncés d'un envoi) est écrite <strong>une seule fois</strong> dans <code>src/reseau.js</code> et partagée par les tests unitaires et le test Chromium.</li>
   <li>Tests unitaires à 100 % de couverture (lignes, branches, fonctions), sans exclusion.</li>
 </ul>
