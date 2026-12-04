@@ -9,21 +9,28 @@
 ## Pitch
 
 Le numérique a ses catastrophes, il a aussi ses réussites : nous leur avons ouvert un musée.
-Cinq salles parcourent quarante ans, du smartphone et du cloud à l'IA générative, d'AlphaFold
-au chiffrement de bout en bout et à la fin du mot de passe. Seize œuvres, chacune datée
-et rédigée au ton factuel d'un cartel de musée. La cinquième salle, l'aile 2046,
-expose quatre projections plausibles, ancrées dans des tendances réelles et signalées
-comme fictions par un badge : on ne confond jamais le vrai et l'imaginé. Une visite guidée
-mène d'une œuvre phare à l'autre, un filtre trie par domaine, chaque œuvre a sa fiche et son
-lien permanent à partager. Le musée se visite au clavier comme au lecteur d'écran, ne pose
-aucun cookie, et compte ses visiteurs sans les suivre. Il tient dans une image Docker de
-moins de 200 Ko, construite sans Internet.
+Cinq salles parcourent quarante ans, du smartphone et du cloud à l'IA générative,
+d'AlphaFold au chiffrement de bout en bout et à la fin du mot de passe. Seize œuvres,
+chacune datée, sourcée et rédigée au ton factuel d'un cartel de musée. Chaque salle a sa
+propre identité : une couleur, un emblème dessiné à la main, un cartel d'entrée. La
+cinquième salle, l'aile 2046, expose quatre projections plausibles, ancrées dans des
+tendances réelles et signalées comme fictions par un badge : on ne confond jamais le vrai et
+l'imaginé. Une visite guidée mène d'une œuvre phare à l'autre, salle par salle, avec sa
+progression visible, et se termine par un quiz de sortie corrigé dans le navigateur, sans
+rien enregistrer. Un filtre trie par domaine, chaque œuvre a sa fiche, sa source et son lien
+permanent à partager. Le musée se visite au clavier comme au lecteur d'écran, ne pose aucun
+cookie, et compte ses visiteurs sans les suivre. Il tient dans une image Docker de moins de
+200 Ko, construite sans Internet.
 
 ## Choix techniques
 
 | Choix | Pourquoi |
 | --- | --- |
-| HTML, CSS et JavaScript sans framework, Vite pour le build | Un site de contenu n'a pas besoin de plus ; moins de 16 Ko de JavaScript pour l'accueil. |
+| Emblèmes SVG dessinés à la main, construits par le script en `currentColor` | Une identité par salle pour quelques centaines d'octets, sans image ni ressource externe. |
+| Transitions par l'API Web Animations, coupées sous `prefers-reduced-motion` | Une visite vivante, sans gêner les personnes sensibles au mouvement. |
+| Quiz en boutons radio natifs, chaque bonne réponse étayée par le catalogue (test) | Accessible sans effort, et incapable de contredire le musée. |
+| Budget de performance testé (poids gzip, LCP, CLS, temps de blocage, DOM) | Le site reste léger : un ajout trop lourd fait échouer le build. |
+| HTML, CSS et JavaScript sans framework, Vite pour le build | Un site de contenu n'a pas besoin de plus ; moins de 10 Ko de JavaScript compressé pour l'accueil. |
 | Contenu dans `src/catalogue.js`, rendu par le DOM (`textContent`) | Une seule source de vérité, aucun `innerHTML` : pas d'injection possible. |
 | Vitest + jsdom, couverture LCOV à 100 % | Quality Gate SonarCloud vert à chaque push (défi Toyota). |
 | Tests Chromium (Playwright + axe-core) sur le site construit | Accessibilité WCAG 2.2 AA vérifiée, et preuve que seul Umami est contacté. |
