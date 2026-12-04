@@ -1,6 +1,6 @@
 # Brouillon · mail du défi « Le dRAMe de la pénurie »
 
-> Brouillon à relire avant envoi : rien n'a été envoyé. Mesures relevées le 3 décembre 2026
+> Brouillon à relire avant envoi : rien n'a été envoyé. Mesures relevées le 4 décembre 2026
 > (Docker 29.9.3, stockage containerd). Avant d'envoyer, vérifier que le dernier run du
 > workflow « Image dRAMe » de la branche est vert et que le tag `:drame` existe sur GHCR.
 
@@ -30,7 +30,7 @@ L'image part de `scratch` : aucune image de base, donc rien à télécharger. De
   chemin hors d'une liste blanche de caractères, donc `..`, les encodages et les fichiers
   cachés. Il ouvre les fichiers par `openat` sous `/www` avec `O_NOFOLLOW`. Il envoie des
   Content-Type explicites, `nosniff` et une CSP, et sert la page 404 du musée.
-- `/www` : le site construit par Vite (40 296 octets, 9 fichiers). Le JS et le CSS sont
+- `/www` : le site construit par Vite (52 380 octets, 9 fichiers). Le JS et le CSS sont
   minifiés par Vite, et le HTML est minifié sans perte (indentation et commentaires retirés).
 
 Le conteneur tourne en utilisateur `nobody` (65534) sur le port 8080, avec un système de
@@ -40,9 +40,9 @@ fichiers en lecture seule et sans aucune capacité.
 
 | Mesure | Avant : busybox httpd (`:latest`) | Après : musee-httpd (`:drame`) |
 | --- | --- | --- |
-| `docker history`, toutes couches | 176,1 kB | **86,0 kB** |
+| `docker history`, toutes couches | 188,4 kB | **98,3 kB** |
 | Couche serveur | 94,2 kB | 16,4 kB |
-| Couches compressées (ce qu'on télécharge) | 63 373 octets | **16 738 octets** (−74 %) |
+| Couches compressées (ce qu'on télécharge) | 68 012 octets | **21 381 octets** (−69 %) |
 | Taille réelle du binaire serveur | 88 128 octets | 9 376 octets |
 | Mémoire au repos (`docker stats`, RSS) | 752 Kio | 12 Kio |
 
@@ -55,8 +55,10 @@ mkdir image && docker save friteuse-musee | tar -x -C image   # couches compress
 ```
 
 Avec le stockage containerd, `docker history` compte l'espace disque de chaque couche,
-arrondi aux blocs du système de fichiers. C'est pourquoi la couche du site (69,6 kB) dépasse
-son poids réel. Avant la minification du HTML, elle pesait 81,9 kB. La taille compressée se lit aussi dans le manifeste publié :
+arrondi aux blocs du système de fichiers. C'est pourquoi la couche du site (81,9 kB) dépasse
+son poids réel (52 380 octets). Le serveur, lui, ne pèse que 2 451 octets compressés : le
+reste du téléchargement, c'est le musée. La taille compressée se lit aussi dans le manifeste
+publié :
 
 ```bash
 docker buildx imagetools inspect --raw ghcr.io/eweezoff/friteuse-a-ram-musee:drame

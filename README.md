@@ -75,29 +75,11 @@ docker build --network=none -t friteuse-musee .
 docker run --rm --read-only --cap-drop ALL -p 8080:8080 friteuse-musee
 ```
 
-Mesures du 3 décembre 2026 (méthode dans `docs/rendus/mail-defi-drame.md`) : `docker history`
-affiche **~86 Ko** (16,4 Ko de serveur + 69,6 Ko de site, espace disque arrondi aux blocs),
-contre ~176 Ko avec busybox ; **16 738 octets compressés** contre 63 373 (−74 %) ; 12 Kio de
-RAM au repos. Les pages HTML sont minifiées sans perte au build (`src/minifier-html.js`). Le serveur tourne en utilisateur `nobody` (65534) sur le port 8080.
-
-### Le serveur `serveur/musee-httpd.c`
-
-- **Chemins** : liste blanche `[A-Za-z0-9._-/]`, ni `//` ni segment commençant par `.`. Les
-  `..`, fichiers cachés, encodages `%2e`, `\`, octet nul et UTF-8 trompeur sont refusés
-  (400) avant tout accès au disque. Fichiers ouverts par `openat` sous `/www` avec
-  `O_NOFOLLOW`, fichiers ordinaires seulement.
-- **HTTP** : GET et HEAD (sinon 405), en-têtes limités à 4 Kio (431), un processus par
-  connexion avec délais de 5 s, `Connection: close`. Content-Type explicites, `nosniff`,
-  `Referrer-Policy: no-referrer` et une CSP qui n'autorise qu'Umami.
-- **404 du musée** pour toute adresse inconnue ; `/friteuse-a-ram-musee/…` est un alias de
-  la racine, pour que les chemins absolus de cette 404 marchent dans le conteneur.
-- **Build** : `scripts/build-musee-httpd.sh` (Alpine épinglée par digest, gcc `-Os`,
-  `-nostdlib`, sans build-id). La CI le recompile et exige un binaire identique à
-  `docker/musee-httpd`, puis vérifie `docker/musee-httpd.sha256`.
-- **Tests** : `npm run test:docker` lance un vrai conteneur. `serveur.spec.js` contient
-  les exigences communes à tout serveur : utilisateur, lecture seule, 33 attaques de
-  traversée, 2 000 chemins aléatoires, 404, navigateur. `musee-httpd.spec.js` ajoute les
-  exigences strictes : aucune normalisation, en-têtes, méthodes, limites, client lent, CSP.
+Mesures du 4 décembre 2026 (méthode dans `docs/rendus/mail-defi-drame.md`) : `docker history`
+affiche **~98 Ko** (16,4 Ko de serveur + 81,9 Ko de site, espace disque arrondi aux blocs),
+contre ~188 Ko avec busybox ; **21 381 octets compressés** contre 68 012 (−69 %), dont 2 451
+pour le serveur ; 12 Kio de RAM au repos. Les pages HTML sont minifiées sans perte au build
+(`src/minifier-html.js`). Le serveur tourne en utilisateur `nobody` (65534) sur le port 8080.
 
 ### Le serveur `docker/busybox-httpd`
 
@@ -195,7 +177,7 @@ ralenti (les fichiers sont servis depuis `dist/`) : le poids gzip est contrôlé
   public, ou si un cookie apparaît (`tests/navigateur/reseau.spec.js`). Registre des
   traitements : `docs/registre-traitements.md` ; dossier de 4 pages pour le jury :
   `docs/dossier-conformite.pdf` (source HTML et `generer-pdf.sh` dans `docs/dossier/`).
-- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 176 Ko selon `docker history` (62 Kio compressées) ; variante `:drame` à 86 Ko avec notre serveur C,
+- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 188 Ko selon `docker history` (66 Kio compressées) ; variante `:drame` à 98 Ko (21 Kio compressées) avec notre serveur C,
   construite avec `--network=none` (en local comme en CI).
 
 ## Note sur `npm audit`
