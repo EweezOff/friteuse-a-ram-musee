@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { ANNEE_DEBUT, ANNEE_FIN, construireFrise } from './frise.js';
 import { el } from './dom.js';
 import { ancreOeuvre, creerFiche } from './fiche.js';
@@ -5,7 +6,7 @@ import { creerEmbleme, periodeSalle } from './scenographie.js';
 import { TEXTES } from './textes.js';
 
 export function creerCarte(doc, oeuvre, salle, t = TEXTES.fr) {
-  const li = el(doc, 'li', oeuvre.fiction ? 'carte carte--fiction' : 'carte');
+  const li = el(doc, 'li', clsx('carte', { 'carte--fiction': oeuvre.fiction }));
   li.id = ancreOeuvre(oeuvre.id);
   // Cible d'un permalien : focalisable par le script, hors de l'ordre de tabulation.
   li.tabIndex = -1;
@@ -30,7 +31,7 @@ export function creerCarte(doc, oeuvre, salle, t = TEXTES.fr) {
 }
 
 export function creerSalle(doc, salle, t = TEXTES.fr) {
-  const classes = `salle salle--theme-${salle.numero}${salle.fiction ? ' salle--fiction' : ''}`;
+  const classes = clsx('salle', `salle--theme-${salle.numero}`, { 'salle--fiction': salle.fiction });
   const section = el(doc, 'section', classes);
   section.id = `salle-${salle.numero}`;
   section.setAttribute('aria-labelledby', `titre-salle-${salle.numero}`);

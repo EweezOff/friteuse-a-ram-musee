@@ -182,6 +182,7 @@
 <ul>
   <li><span class="vigilance">Transfert</span> : Umami est une société américaine. Données en région UE et clauses contractuelles types, mais un accès depuis les États-Unis reste possible.</li>
   <li><span class="vigilance">Journaux</span> : Umami (journaux d'exploitation) et GitHub Pages (sécurité) voient l'adresse IP ; leurs durées ne sont pas publiées.</li>
+  <li><span class="vigilance">Dépendance</span> : une seule bibliothèque de production, <code>clsx</code> 2.1.1 (MIT, sans dépendance, 0 vulnérabilité connue), ajoutée à la demande des organisateurs (<a href="https://github.com/Haingue/nuitdelinfo2026/issues/108">issue #108</a>). Elle compose des noms de classes CSS ; Vite l'intègre au bundle : aucun appel réseau, aucune donnée lue ni envoyée.</li>
   <li><span class="vigilance">Script tiers</span> : <code>script.js</code> est servi par Umami ; une modification de leur côté changerait le comportement. Le test Chromium charge le vrai script à chaque push et le détecterait (champ non annoncé, domaine nouveau).</li>
   <li><span class="vigilance">Anonymat partiel</span> : condition de l'art. 1-1, II LCEN non démontrée (section 3) ; l'adresse de contact nominative identifie de fait un membre de l'équipe. Choix assumé pour un projet étudiant.</li>
 </ul>

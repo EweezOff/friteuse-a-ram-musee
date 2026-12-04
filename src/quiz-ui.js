@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { el } from './dom.js';
 import { ancreOeuvre } from './fiche.js';
 import { corriger, messageScore } from './quiz.js';
@@ -32,7 +33,7 @@ function afficherCorrection(doc, groupe, detail, oeuvre, t) {
   const verdict = juste ? t.quiz.bonne : t.quiz.fausse(choisie === null, question.choix[question.bonne]);
   const lien = el(doc, 'a', '', t.quiz.revoir(oeuvre.titre));
   lien.href = `#${ancreOeuvre(oeuvre.id)}`;
-  correction.className = `quiz__correction quiz__correction--${juste ? 'juste' : 'fausse'}`;
+  correction.className = clsx('quiz__correction', { 'quiz__correction--juste': juste, 'quiz__correction--fausse': !juste });
   correction.replaceChildren(symbole, ` ${verdict}`, lien);
   correction.hidden = false;
 }
