@@ -15,6 +15,8 @@ export const TEXTES = {
     urlSite: URL_SITE,
     textePartage: 'Musée des réussites du numérique et de l’IA (2006-2046)',
     salle: (numero, titre) => `Salle ${numero} · ${titre}`,
+    // Précision cachée qui distingue un libellé répété (« Fiche détaillée : AlphaGo »).
+    precision: (titre) => ` : ${titre}`,
     badgeFiction: 'fiction',
     periode: (debut, fin) => (debut === fin ? `En ${debut}` : `De ${debut} à ${fin}`),
     fiche: {
@@ -90,6 +92,8 @@ export const TEXTES = {
     urlSite: `${URL_SITE}en/`,
     textePartage: 'Museum of digital and AI achievements (2006-2046)',
     salle: (numero, titre) => `Room ${numero} · ${titre}`,
+    // Sans espace avant les deux-points, à l'anglaise.
+    precision: (titre) => `: ${titre}`,
     badgeFiction: 'fiction',
     periode: (debut, fin) => (debut === fin ? `In ${debut}` : `From ${debut} to ${fin}`),
     fiche: {

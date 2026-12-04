@@ -43,6 +43,15 @@ describe('main-en.js', () => {
     expect(document.querySelector('#oeuvre-aws .fiche__permalien a').textContent).toBe(`${URL_SITE}en/#oeuvre-aws`);
   });
 
+  it('précise les libellés répétés à l’anglaise, sans espace avant les deux-points', () => {
+    expect(document.querySelector('#oeuvre-aws summary').textContent).toBe(
+      'Details: AWS launches, the cloud for everyone',
+    );
+    expect(document.querySelector('#oeuvre-aws .fiche__partage a').textContent).toBe(
+      'Share on Bluesky: AWS launches, the cloud for everyone',
+    );
+  });
+
   it('n’affiche aucun libellé d’interface resté en français', () => {
     const texte = document.body.textContent;
     for (const mot of ['Salle', 'Étape', 'Fiche détaillée', 'Partager', 'Domaine', 'compté']) {

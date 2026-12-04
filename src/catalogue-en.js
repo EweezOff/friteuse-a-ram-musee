@@ -104,7 +104,7 @@ const OEUVRES_EN = {
   rgpd: {
     titre: 'The GDPR',
     texte:
-      'Adopted in 2016, the General Data Protection Regulation applies across the European Union since 25 May 2018: consent, rights of access and erasure, breach notification. Fines can reach 20 million euros or 4% of worldwide turnover.',
+      'Adopted in 2016, the General Data Protection Regulation has applied across the European Union since 25 May 2018: consent, rights of access and erasure, breach notification. Fines can reach 20 million euros or 4% of worldwide turnover.',
     sources: ['Regulation (EU) 2016/679, official text on EUR-Lex (in French)'],
   },
   passkeys: {
@@ -122,7 +122,7 @@ const OEUVRES_EN = {
   'ia-de-poche': {
     titre: 'The offline pocket assistant',
     texte:
-      'An AI assistant able to summarise, translate and answer fits entirely in the phone and works without a connection: questions and documents no longer leave the device. Real trend: since late 2023, compact language models run on the chips of recent smartphones.',
+      'An AI assistant able to summarise, translate and answer fits entirely in the phone and works without a connection: questions and documents no longer leave the device. Real trend: since late 2023, compact language models have been running on the chips of recent smartphones.',
     sources: ['Google blog, December 2023: Gemini Nano on Pixel 8 Pro', 'Apple press release, 10 June 2024: Apple Intelligence'],
   },
   'medicament-ia': {
@@ -137,7 +137,7 @@ const OEUVRES_EN = {
   'numerique-sobre': {
     titre: 'Sustainable digital becomes the norm',
     texte:
-      'Phones repairable for ten years, lightweight websites, data centres powered by low-carbon electricity: the environmental footprint becomes a quality criterion as visible as speed. Real trend: since 20 June 2025, the European Union requires smartphone spare parts to remain available for seven years after the end of sales.',
+      'Phones repairable for ten years, lightweight websites, data centres powered by low-carbon electricity: the environmental footprint becomes a quality criterion as visible as speed. Real trend: since 20 June 2025, the European Union has required smartphone spare parts to remain available for seven years after the end of sales.',
     sources: ['Regulation (EU) 2023/1670, official text on EUR-Lex (in French)'],
   },
 };

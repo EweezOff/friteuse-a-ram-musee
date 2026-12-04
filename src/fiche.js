@@ -35,7 +35,7 @@ export function creerFiche(doc, oeuvre, salle, t = TEXTES.fr) {
   const fiche = el(doc, 'details', 'fiche');
   // Le titre caché distingue les 16 « Fiche détaillée » dans la liste des contrôles.
   const resume = el(doc, 'summary', 'fiche__resume', t.fiche.resume);
-  resume.append(texteCache(doc, ` : ${oeuvre.titre}`));
+  resume.append(texteCache(doc, t.precision(oeuvre.titre)));
 
   const infos = el(doc, 'dl', 'fiche__infos');
   infos.append(
@@ -69,7 +69,7 @@ export function creerFiche(doc, oeuvre, salle, t = TEXTES.fr) {
   const partage = el(doc, 'div', 'fiche__partage');
   const liens = liensDePartage(url, texteDePartage(oeuvre, t), t).map((l) => ({
     ...l,
-    precision: ` : ${oeuvre.titre}`,
+    precision: t.precision(oeuvre.titre),
   }));
   afficherPartage(doc, partage, liens);
 

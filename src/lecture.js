@@ -67,7 +67,7 @@ export function monterLecture(doc, fenetre, t = TEXTES.fr) {
     const icone = el(doc, 'span', 'lecture__icone');
     icone.setAttribute('aria-hidden', 'true');
     // Le titre caché distingue les cinq boutons dans la liste des contrôles.
-    bouton.append(icone, t.lecture.ecouter, texteCache(doc, ` : ${entete.querySelector('.salle__titre').textContent}`));
+    bouton.append(icone, t.lecture.ecouter, texteCache(doc, t.precision(entete.querySelector('.salle__titre').textContent)));
     const etat = el(doc, 'span', 'lecture__etat');
     etat.setAttribute('aria-live', 'polite');
     bouton.addEventListener('click', () => {
