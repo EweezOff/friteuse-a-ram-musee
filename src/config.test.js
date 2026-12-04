@@ -20,7 +20,7 @@ describe('vite.config.js', () => {
     expect(config.base).toBe('./');
   });
 
-  it('construit les pages du site en français, dont la 404, et leur version anglaise', () => {
+  it('construit les pages du site en français, dont la 404 et « à propos », et leur version anglaise', () => {
     const racine = fileURLToPath(new URL('../', import.meta.url));
     const pages = Object.values(config.build.rollupOptions.input).map((f) => f.slice(racine.length));
     expect(pages).toEqual([
@@ -28,9 +28,11 @@ describe('vite.config.js', () => {
       'mentions-legales.html',
       'confidentialite.html',
       '404.html',
+      'a-propos.html',
       'en/index.html',
       'en/legal-notice.html',
       'en/privacy.html',
+      'en/about.html',
     ]);
   });
 

@@ -21,6 +21,8 @@ export const PAGES = [
   'en/',
   'en/legal-notice.html',
   'en/privacy.html',
+  'a-propos.html',
+  'en/about.html',
   'salle-9/oeuvre-perdue',
 ];
 

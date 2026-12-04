@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { CLE_OPPOSITION } from './audience.js';
 import { URL_SITE } from './partage.js';
 import { ID_SITE_UMAMI } from './reseau.js';
-import { SALLES } from './catalogue.js';
+import { SALLES, toutesLesOeuvres } from './catalogue.js';
 
 const lire = (fichier) => readFileSync(new URL(`../${fichier}`, import.meta.url), 'utf8');
 const PAGES = [
@@ -13,16 +13,18 @@ const PAGES = [
   'mentions-legales.html',
   'confidentialite.html',
   '404.html',
+  'a-propos.html',
   'en/index.html',
   'en/legal-notice.html',
   'en/privacy.html',
+  'en/about.html',
 ];
 // Liens du pied de page vers les pages légales de la même langue. La 404 peut être servie à
 // n'importe quelle profondeur : ses liens internes sont absolus.
 const liensLegaux = (fichier) => {
-  if (fichier.startsWith('en/')) return ['./legal-notice.html', './privacy.html'];
+  if (fichier.startsWith('en/')) return ['./about.html', './legal-notice.html', './privacy.html'];
   const racine = fichier === '404.html' ? new URL(URL_SITE).pathname : './';
-  return [`${racine}mentions-legales.html`, `${racine}confidentialite.html`];
+  return [`${racine}a-propos.html`, `${racine}mentions-legales.html`, `${racine}confidentialite.html`];
 };
 const ID_SITE = ID_SITE_UMAMI;
 const STATS = 'https://cloud.umami.is/share/gMPPSMbhRuIJoFBV';
@@ -56,7 +58,7 @@ describe.each(PAGES)('%s', (fichier) => {
     expect(html).not.toMatch(/<iframe/);
   });
 
-  it('donne accès aux statistiques, à l’opposition et aux pages légales', () => {
+  it('donne accès aux statistiques, à l’opposition, à la page « à propos » et aux pages légales', () => {
     expect(html).toContain(STATS);
     expect(html).toContain('id="opposition-audience"');
     for (const lien of liensLegaux(fichier)) expect(html).toContain(`href="${lien}"`);
@@ -69,6 +71,7 @@ const PAIRES = [
   ['', 'en/'],
   ['mentions-legales.html', 'en/legal-notice.html'],
   ['confidentialite.html', 'en/privacy.html'],
+  ['a-propos.html', 'en/about.html'],
 ];
 const fichierDe = (chemin) => (chemin === '' || chemin.endsWith('/') ? `${chemin}index.html` : chemin);
 
@@ -340,5 +343,22 @@ describe('anonymat LCEN (art. 1-1, II) : énoncé sans être revendiqué', () =>
     expect(dossier).toContain('nous ne pouvons pas affirmer que GitHub détient');
     expect(dossier).toContain('choix assumé');
     expect(dossier).toContain('projet étudiant');
+  });
+});
+
+describe('pages « à propos »', () => {
+  const oeuvres = toutesLesOeuvres(SALLES);
+  const sources = oeuvres.flatMap((o) => o.sources).length;
+  const fictions = oeuvres.filter((o) => o.fiction).length;
+
+  it('donnent les chiffres du catalogue, en français comme en anglais', () => {
+    const fr = lire('a-propos.html');
+    const en = lire('en/about.html');
+    expect(fr).toContain(`${SALLES.length} salles et ${oeuvres.length} œuvres`);
+    expect(fr).toContain(`dont ${fictions} fictions`);
+    expect(fr).toContain(`${sources} sources primaires`);
+    expect(en).toContain(`${SALLES.length} rooms and ${oeuvres.length} exhibits`);
+    expect(en).toContain(`including ${fictions} labelled fictions`);
+    expect(en).toContain(`${sources} primary sources`);
   });
 });
