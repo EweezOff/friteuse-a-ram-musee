@@ -529,6 +529,15 @@ main {
 .fiche__infos dd {
   margin: 0;
 }
+/* Sources alignées sur la colonne des valeurs, une par ligne. Les puces restent : sans elles,
+   Safari et VoiceOver n'annoncent plus la liste comme une liste. */
+.fiche__sources {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.fiche__sources li + li {
+  margin-top: 0.25rem;
+}
 .fiche__permalien {
   margin: 0 0 0.5rem;
   overflow-wrap: anywhere;

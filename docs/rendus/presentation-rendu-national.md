@@ -24,6 +24,23 @@ l'appareil (rien n'est envoyé), il se visite au clavier comme au lecteur d'écr
 cookie, et compte ses visiteurs sans les suivre. Il tient dans une image Docker de moins de
 200 Ko, construite sans Internet.
 
+## Captures
+
+Prises dans Chromium sur le site construit (1280 × 800, mobile 390 × 844), dans
+`docs/rendus/captures/` :
+
+| Capture | Ce qu'elle montre |
+| --- | --- |
+| `01-accueil.png` | L'entrée du musée, le sélecteur de langue et la visite guidée. |
+| `02-visite-guidee.png` | Une étape de la visite : pastilles de progression, cartel et emblème de la salle. |
+| `03-salle-et-fiche.png` | Une fiche ouverte par permalien : sources, lien permanent, partage. |
+| `04-aile-2046-fiction.png` | L'aile 2046, ses fictions signalées et la lecture audio du cartel. |
+| `05-quiz-corrige.png` | Le quiz de sortie corrigé, chaque correction menant à son œuvre. |
+| `06-version-anglaise.png` | La version anglaise, sous `/en/`. |
+| `07-mobile.png` | L'accueil sur téléphone. |
+| `08-confidentialite.png` | La politique de confidentialité. |
+| `09-a-propos.png` | La page « à propos » : équipe, défis relevés, choix techniques. |
+
 ## Choix techniques
 
 | Choix | Pourquoi |
