@@ -9,6 +9,12 @@ describe('vite.config.js', () => {
     expect(config.test.coverage.reporter).toContain('lcov');
   });
 
+  it('mesure aussi sa propre configuration : seuls les tests sortent du rapport', () => {
+    // Par défaut, Vitest écarte tout vite.config.* et SonarCloud le compte alors non couvert.
+    expect(config.test.coverage.include).toContain('vite.config.js');
+    expect(config.test.coverage.exclude).toEqual(['src/**/*.test.js']);
+  });
+
   it('utilise des chemins relatifs, compatibles GitHub Pages et Docker', () => {
     expect(config.base).toBe('./');
   });

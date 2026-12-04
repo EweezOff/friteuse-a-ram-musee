@@ -45,6 +45,9 @@ export default defineConfig({
       reporter: ['text', 'lcov'],
       reportsDirectory: 'coverage',
       include: ['src/**/*.js', 'vite.config.js'],
+      // Remplace la liste par défaut de Vitest, qui écarte en silence tout vite.config.* :
+      // seuls les fichiers de test restent hors du rapport, la configuration y entre.
+      exclude: ['src/**/*.test.js'],
     },
   },
 });
