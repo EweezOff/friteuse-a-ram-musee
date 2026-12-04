@@ -19,14 +19,17 @@ Le Quality Gate n'a été rouge qu'une fois, douze minutes (deux scans, 22 h 46 
 il est vert à chacun des 34 scans suivants. Les autres défauts ont été arrêtés avant le
 gate : règles Sonar corrigées dès leur signalement, tests bloquants en CI.
 
-## Ce qui reste ouvert
+## Points restés ouverts dans la nuit
 
-- **Supply chain (audit des dépendances)** : le job des organisateurs échoue à chaque push
-  sur une étape de leur workflow (analyse Trivy), hors de notre dépôt. Nous ne l'avons ni
-  contourné ni masqué, et n'avons ajouté aucune dépendance factice pour le faire
-  passer. `npm audit` est commenté dans le README.
+- **Supply chain (audit des dépendances)** : ce job des organisateurs a échoué à chaque push
+  jusqu'à 06 h 53 : le site n'avait aucune dépendance de production, ce que leur analyse
+  n'attendait pas. Nous ne l'avons ni contourné ni masqué. À la demande écrite de
+  l'organisateur ([Haingue/nuitdelinfo2026#108](https://github.com/Haingue/nuitdelinfo2026/issues/108)),
+  nous avons ajouté une dépendance réelle et utilisée, `clsx` 2.1.1 (`0fdec35`, détails dans le
+  README) : le run TPS de ce commit est le premier entièrement vert
+  ([run 47277141975](https://github.com/EweezOff/friteuse-a-ram-musee/actions/runs/47277141975)).
 - **Densité de commentaires** : 5,0 % au dernier scan. Elle a varié de 4,6 à 5,1 % au fil
   des ajouts. Les commentaires ajoutés en `7aec2fa` visaient d'abord la mesure ; nous ne
   l'avons plus fait ensuite.
-- **Complexité** : elle croît avec les fonctionnalités (complexité cognitive 251 → 281).
+- **Complexité** : elle croît avec les fonctionnalités (complexité cognitive 251 → 281, puis 278 avec `clsx`).
   Aucune fonction ne dépasse le seuil de Sonar (0 smell).
