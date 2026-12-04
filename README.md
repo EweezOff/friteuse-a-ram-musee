@@ -11,7 +11,12 @@ Projet de la **Nuit de l'Info 2026** (sujet : « le musée des réussites de l'H
 | 4 | La forteresse numérique | WhatsApp chiffré de bout en bout (2016) |
 | 5 | Aile 2046 | projections **fictives**, badge « fiction » |
 
-Les textes des salles 1 à 4 décrivent des faits vérifiés. L'aile 2046 expose quatre
+Chaque salle a son identité visuelle (couleur, emblème SVG dessiné à la main, cartel
+d'entrée), la visite guidée montre sa progression et la visite se termine par un quiz de
+sortie corrigé dans le navigateur, sans rien enregistrer.
+
+Les textes des salles 1 à 4 décrivent des faits vérifiés, chacun avec sa source primaire
+affichée dans la fiche de l'œuvre. L'aile 2046 expose quatre
 projections 2030-2046 (sécurité, IA, science, sobriété) : chaque texte se termine par la
 « tendance réelle », vérifiée, dont il prolonge la courbe.
 
@@ -36,7 +41,7 @@ npm run dev
 | `npm run preview`  | sert le contenu de `dist/` en local                    |
 | `npm test`         | lance les tests une fois (`vitest run`)                |
 | `npm run coverage` | tests + couverture (texte et `coverage/lcov.info`)     |
-| `npm run test:navigateur` | après `npm run build` : tests Chromium (réseau, accessibilité) |
+| `npm run test:navigateur` | après `npm run build` : tests Chromium (réseau, accessibilité, performance) |
 
 ## En ligne
 
@@ -107,7 +112,9 @@ src/frise.js            logique pure : période, tri, filtre par domaine
 src/rendu.js            rendu des salles et des cartes (textContent, jamais innerHTML)
 src/navigation.js       navigation par salle (liens d'ancre, focus natif)
 src/visite.js           logique pure de la visite guidée (parcours, déplacement borné)
-src/visite-ui.js        interface de la visite : boutons, flèches ← →, annonce aria-live
+src/visite-ui.js        interface de la visite : pastilles d'étape, boutons, flèches ← →, aria-live
+src/scenographie.js     emblèmes SVG des salles et période en toutes lettres
+src/quiz.js, quiz-ui.js quiz de sortie : questions étayées par le catalogue, correction locale
 src/main.js             point d'entrée
 src/*.test.js           un fichier de tests par module (jsdom pour le DOM)
 src/style.css           styles, polices système uniquement
@@ -137,6 +144,25 @@ et que la fiction reste confinée à l'aile 2046.
   « à vérifier » par axe, focus visible à chaque tabulation, lien d'évitement fonctionnel et
   non recouvert, préférence de mouvement respectée. axe-core n'est qu'une dépendance de
   développement : rien n'est ajouté au site publié.
+
+## Performance
+
+`tests/navigateur/performance.spec.js` fait échouer le build si le site s'alourdit :
+
+| Contrôle | Budget | Mesure actuelle |
+| --- | --- | --- |
+| Script de l'accueil (gzip) | 12 000 o | 9 230 o |
+| Feuille de style (gzip) | 3 500 o | 2 579 o |
+| Chaque page HTML (gzip) | 4 000 o | 1 136 à 3 561 o |
+| Tout ce que charge une page (gzip) | 18 000 o | 14 380 o (accueil) |
+| LCP / FCP, mobile, processeur ralenti ×4 | 2 500 / 1 800 ms | ≈ 80 à 110 ms |
+| Décalage de mise en page (CLS) | 0,1 | 0 |
+| Temps de blocage total | 200 ms | ≈ 40 à 70 ms (accueil), 0 ailleurs |
+| Éléments DOM | 1 400 | 800 (accueil) |
+
+Les métriques sont celles des audits mobiles de Lighthouse, relevées par les API de
+performance de Chromium, sans ajouter Lighthouse aux dépendances. Le réseau n'est pas
+ralenti (les fichiers sont servis depuis `dist/`) : le poids gzip est contrôlé à part.
 
 ## Défis suivis
 
