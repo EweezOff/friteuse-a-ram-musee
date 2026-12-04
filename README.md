@@ -48,8 +48,12 @@ npm run dev
 
 ## En ligne
 
-- Site : https://eweezoff.github.io/friteuse-a-ram-musee/ (workflow `pages.yml`)
+- Site : https://eweezoff.github.io/friteuse-a-ram-musee/ (workflow `pages.yml`), en anglais
+  sous `/en/` ; l'équipe, les défis et les choix techniques sur la page « à propos »
+  (`a-propos.html`, `en/about.html`)
 - Image : `ghcr.io/eweezoff/friteuse-a-ram-musee:latest` (workflow `docker.yml`)
+- Rendus : `docs/rendus/` (présentation pour le dépôt national, neuf captures du site dans
+  `docs/rendus/captures/`, brouillon du mail dRAMe) et `docs/dossier-conformite.pdf`
 
 Le build Vite utilise `base: './'` (chemins relatifs) : le même `dist/` fonctionne sous le
 sous-chemin de GitHub Pages et à la racine du conteneur.
@@ -78,11 +82,11 @@ docker build --network=none -t friteuse-musee .
 docker run --rm --read-only --cap-drop ALL -p 8080:8080 friteuse-musee
 ```
 
-Mesures du 4 décembre 2026 (méthode dans `docs/rendus/mail-defi-drame.md`) : `docker history`
-affiche **~98 Ko** (16,4 Ko de serveur + 81,9 Ko de site, espace disque arrondi aux blocs),
-contre ~188 Ko avec busybox ; **21 381 octets compressés** contre 68 012 (−69 %), dont 2 451
-pour le serveur ; 12 Kio de RAM au repos. Les pages HTML sont minifiées sans perte au build
-(`src/minifier-html.js`). Le serveur tourne en utilisateur `nobody` (65534) sur le port 8080.
+Mesures du 4 décembre 2026, site bilingue (méthode dans `docs/rendus/mail-defi-drame.md`) :
+`docker history` affiche **~184 Ko** (16,4 Ko de serveur + 168 Ko de site, espace disque arrondi
+aux blocs), contre ~275 Ko avec busybox ; **35 630 octets compressés** contre 82 256 (−57 %), dont
+2 453 pour le serveur ; 12 Kio de RSS pour le serveur. Les pages HTML sont minifiées sans perte
+au build (`src/minifier-html.js`). Le serveur tourne en utilisateur `nobody` (65534) sur le port 8080.
 
 ### Le serveur `docker/busybox-httpd`
 
@@ -109,7 +113,8 @@ embarquer `wget`) : la sonde HTTP est à faire côté orchestrateur.
 
 ```
 index.html              page du musée (en-tête, navigation, visite, salles)
-en/                     version anglaise : accueil, legal-notice.html, privacy.html
+a-propos.html           le projet : chiffres, défis relevés, choix techniques
+en/                     version anglaise : accueil, legal-notice.html, privacy.html, about.html
 public/                 fichiers servis tels quels (favicon)
 src/catalogue.js        les 5 salles et leurs œuvres (une « phare » par salle)
 src/frise.js            logique pure : période, tri, filtre par domaine
@@ -199,7 +204,7 @@ ralenti (les fichiers sont servis depuis `dist/`) : le poids gzip est contrôlé
   public, ou si un cookie apparaît (`tests/navigateur/reseau.spec.js`). Registre des
   traitements : `docs/registre-traitements.md` ; dossier de 4 pages pour le jury :
   `docs/dossier-conformite.pdf` (source HTML et `generer-pdf.sh` dans `docs/dossier/`).
-- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 188 Ko selon `docker history` (66 Kio compressées) ; variante `:drame` à 98 Ko (21 Kio compressées) avec notre serveur C,
+- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 275 Ko selon `docker history` (80 Kio compressées) ; variante `:drame` à 184 Ko (35 Kio compressées) avec notre serveur C,
   construite avec `--network=none` (en local comme en CI).
 
 ## Note sur `npm audit`

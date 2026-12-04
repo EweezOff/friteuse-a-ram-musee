@@ -21,8 +21,8 @@ rien enregistrer. Un filtre trie par domaine, chaque œuvre a sa fiche, ses sour
 en ligne et son lien permanent à partager. Le musée est ouvert à toutes et tous : il existe en
 français et en anglais, ses cartels se lisent à voix haute avec une voix installée sur
 l'appareil (rien n'est envoyé), il se visite au clavier comme au lecteur d'écran, ne pose aucun
-cookie, et compte ses visiteurs sans les suivre. Il tient dans une image Docker de moins de
-200 Ko, construite sans Internet.
+cookie, et compte ses visiteurs sans les suivre. Il tient dans une image Docker d'environ
+80 Ko à télécharger (35 Ko avec notre propre serveur écrit en C), construite sans Internet.
 
 ## Captures
 
@@ -52,18 +52,19 @@ Prises dans Chromium sur le site construit (1280 × 800, mobile 390 × 844), dan
 | Catalogue anglais construit à partir du français (seuls les mots changent) | Mêmes années, mêmes sources, mêmes bonnes réponses : une traduction ne peut pas dire autre chose. |
 | Lecture audio par `speechSynthesis`, voix locales seulement | Accessible sans service tiers : les voix « en ligne » enverraient le texte, elles sont écartées. |
 | Budget de performance testé (poids gzip, LCP, CLS, temps de blocage, DOM) | Le site reste léger : un ajout trop lourd fait échouer le build. |
-| HTML, CSS et JavaScript sans framework, Vite pour le build | Un site de contenu n'a pas besoin de plus ; moins de 10 Ko de JavaScript compressé pour l'accueil. |
+| HTML, CSS et JavaScript sans framework, Vite pour le build | Un site de contenu n'a pas besoin de plus ; environ 14 Ko de JavaScript compressé pour l'accueil. |
 | Contenu dans `src/catalogue.js`, rendu par le DOM (`textContent`) | Une seule source de vérité, aucun `innerHTML` : pas d'injection possible. |
-| Vitest + jsdom, couverture LCOV à 100 % | Quality Gate SonarCloud vert à chaque push (défi Toyota). |
+| Vitest + jsdom, couverture LCOV à 100 % | Quality Gate SonarCloud vert à chaque push depuis 22 h 58 ; son seul passage au rouge, corrigé en douze minutes, est dans `docs/rendus/journal-jidoka.md` (défi Toyota). |
 | Tests Chromium (Playwright + axe-core) sur le site construit | Accessibilité WCAG 2.2 AA vérifiée, et preuve que seul Umami est contacté. |
 | Umami Cloud, sans cookie, Do Not Track respecté, bouton d'opposition | Mesure d'audience exemptée de consentement, documentée et testée (défi « Conforme by design »). |
 | Partage par liens d'intention, polices système, image de partage auto-hébergée | Aucune ressource tierce chargée par le visiteur. |
-| Image `FROM scratch` + busybox réduit au seul `httpd`, utilisateur `nobody` | Image minimale, sans shell, construite avec `--network=none` (défi « dRAMe de la pénurie »). |
+| Image `FROM scratch` + busybox réduit au seul `httpd`, utilisateur `nobody` ; variante `:drame` avec notre serveur C sans libc | Image minimale, sans shell, construite avec `--network=none` (défi « dRAMe de la pénurie »). |
 | Actions GitHub épinglées par SHA, `npm ci --ignore-scripts` | Chaîne d'approvisionnement maîtrisée. |
 
 ## Défis suivis
 
-- **Toyota (TPS)** : Quality Gate SonarCloud, couverture, commits petits et réguliers.
+- **Toyota (TPS)** : Quality Gate SonarCloud, couverture, commits petits et réguliers ; les
+  arrêts réels de la nuit et leurs corrections sont dans `docs/rendus/journal-jidoka.md`.
 - **Conforme by design** : mentions légales, politique de confidentialité, registre des
   traitements et dossier PDF (`docs/dossier-conformite.pdf`), tenus cohérents par des tests.
 - **Le dRAMe de la pénurie** : voir `docs/rendus/mail-defi-drame.md`.
