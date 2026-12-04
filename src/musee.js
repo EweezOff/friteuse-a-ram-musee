@@ -25,7 +25,12 @@ export function ouvrirMusee(doc, fenetre, { t, salles, questions }) {
 
   // Permalien #oeuvre-<id> : à l'arrivée sur la page comme lors d'un clic sur un lien interne.
   // Une œuvre masquée par le filtre est d'abord révélée (filtre remis à « Tous les domaines »).
-  const ouvrirFiche = () => ouvrirFicheDepuisHash(doc, fenetre.location.hash, filtre.afficherTout);
-  ouvrirFiche();
-  fenetre.addEventListener('hashchange', ouvrirFiche);
+  // Le lien vers l'autre langue garde l'ancre courante : on y retrouve la même salle ou œuvre.
+  const autreLangue = doc.querySelector('.langue a');
+  const suivreAncre = () => {
+    ouvrirFicheDepuisHash(doc, fenetre.location.hash, filtre.afficherTout);
+    if (autreLangue) autreLangue.hash = fenetre.location.hash;
+  };
+  suivreAncre();
+  fenetre.addEventListener('hashchange', suivreAncre);
 }

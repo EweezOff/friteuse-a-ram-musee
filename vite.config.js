@@ -23,6 +23,10 @@ export default defineConfig({
         mentions: page('mentions-legales.html'),
         confidentialite: page('confidentialite.html'),
         introuvable: page('404.html'),
+        // Version anglaise, sous /en/ : mêmes pages, mêmes ressources partagées.
+        accueilAnglais: page('en/index.html'),
+        mentionsAnglaises: page('en/legal-notice.html'),
+        confidentialiteAnglaise: page('en/privacy.html'),
       },
     },
   },

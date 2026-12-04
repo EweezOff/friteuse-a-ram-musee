@@ -109,6 +109,7 @@ embarquer `wget`) : la sonde HTTP est à faire côté orchestrateur.
 
 ```
 index.html              page du musée (en-tête, navigation, visite, salles)
+en/                     version anglaise : accueil, legal-notice.html, privacy.html
 public/                 fichiers servis tels quels (favicon)
 src/catalogue.js        les 5 salles et leurs œuvres (une « phare » par salle)
 src/frise.js            logique pure : période, tri, filtre par domaine
@@ -118,7 +119,9 @@ src/visite.js           logique pure de la visite guidée (parcours, déplacemen
 src/visite-ui.js        interface de la visite : pastilles d'étape, boutons, flèches ← →, aria-live
 src/scenographie.js     emblèmes SVG des salles et période en toutes lettres
 src/quiz.js, quiz-ui.js quiz de sortie : questions étayées par le catalogue, correction locale
-src/main.js             point d'entrée
+src/textes.js           textes de l'interface en français et en anglais (même forme, testée)
+src/catalogue-en.js     catalogue anglais : seuls les mots changent, faits et sources viennent du français
+src/musee.js            monte le musée dans une langue ; main.js et main-en.js en sont les points d'entrée
 src/*.test.js           un fichier de tests par module (jsdom pour le DOM)
 src/style.css           styles, polices système uniquement
 docker/, scripts/       serveur busybox httpd-only et son script de build
@@ -127,6 +130,16 @@ docker/, scripts/       serveur busybox httpd-only et son script de build
 Pour ajouter une œuvre, il suffit d'éditer `src/catalogue.js` : les tests vérifient qu'il y
 a exactement une œuvre phare par salle, des identifiants uniques, des années dans la période
 et que la fiction reste confinée à l'aile 2046.
+
+## Deux langues
+
+Le musée existe en français (racine du site) et en anglais (`/en/`). La langue vit dans
+l'adresse : le sélecteur est un simple lien vers la même page dans l'autre langue, étiqueté
+dans la langue de sa cible (`lang`, `hreflang`), qui garde l'ancre courante. Rien n'est
+mémorisé sur l'appareil. Chaque page déclare son `<html lang>` et annonce sa version sœur par
+`<link rel="alternate" hreflang>` (le français servant de `x-default`). Le catalogue anglais
+reprend ids, années, sources et bonnes réponses du français : une œuvre ne peut pas dire autre
+chose d'une langue à l'autre. La 404, unique sur GitHub Pages, porte un paragraphe anglais.
 
 ## Accessibilité
 
@@ -143,7 +156,7 @@ et que la fiction reste confinée à l'aile 2046.
 - Contrastes WCAG AA : le texte doré utilise `--or-texte` (5,32:1), `--or` est réservé aux
   filets et contours (3:1 suffit).
 - Vérifié automatiquement par `tests/navigateur/accessibilite.spec.js` (axe-core, WCAG 2.2 A
-  et AA + bonnes pratiques, sur les quatre pages, 404 comprise) : aucune violation, aucun contraste laissé
+  et AA + bonnes pratiques, sur les sept pages, 404 et version anglaise comprises) : aucune violation, aucun contraste laissé
   « à vérifier » par axe, focus visible à chaque tabulation, lien d'évitement fonctionnel et
   non recouvert, préférence de mouvement respectée. axe-core n'est qu'une dépendance de
   développement : rien n'est ajouté au site publié.
@@ -157,7 +170,7 @@ et que la fiction reste confinée à l'aile 2046.
 | Script de l'accueil (gzip) | 12 000 o | 9 230 o |
 | Feuille de style (gzip) | 3 500 o | 2 579 o |
 | Chaque page HTML (gzip) | 4 000 o | 1 136 à 3 561 o |
-| Tout ce que charge une page (gzip) | 18 000 o | 14 380 o (accueil) |
+| Tout ce que charge une page (gzip) | 23 000 o | ≈ 17 500 o (accueil), ≈ 21 000 o (accueil anglais, qui charge aussi le catalogue français pour ses sources) |
 | LCP / FCP, mobile, processeur ralenti ×4 | 2 500 / 1 800 ms | ≈ 80 à 110 ms |
 | Décalage de mise en page (CLS) | 0,1 | 0 |
 | Temps de blocage total | 200 ms | ≈ 40 à 70 ms (accueil), 0 ailleurs |

@@ -7,6 +7,7 @@ import { URL_SITE } from './textes.js';
 beforeAll(async () => {
   document.documentElement.lang = 'en';
   document.body.innerHTML = `
+    <nav class="langue"><a href="../" hreflang="fr" lang="fr">Français</a></nav>
     <nav id="nav-salles"></nav>
     <span id="annee-debut"></span><span id="annee-fin"></span>
     <div id="visite-contenu"></div>
@@ -19,6 +20,13 @@ beforeAll(async () => {
 });
 
 describe('main-en.js', () => {
+  it('fait suivre l’ancre courante au lien vers la version française', () => {
+    location.hash = '#oeuvre-rgpd';
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(document.querySelector('.langue a').hash).toBe('#oeuvre-rgpd');
+    expect(document.querySelector('#oeuvre-rgpd details').open).toBe(true);
+  });
+
   it('affiche les salles, la visite et le quiz en anglais', () => {
     expect(document.querySelector('#salle-1 h2').textContent).toBe('Room 1 · The world in your pocket');
     expect(document.querySelector('.visite__etape').textContent).toMatch(/^Step 1 of 5 · Room 1/);

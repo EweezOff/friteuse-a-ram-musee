@@ -22,11 +22,26 @@ export function retirerBloc(html, balise) {
   return resultat + html.slice(position);
 }
 
+// Remplace chaque balise <…> par une espace, en un seul passage. Un « < » jamais refermé reste
+// tel quel, comme du texte.
+export function retirerBalises(html) {
+  let resultat = '';
+  let position = 0;
+  let debut = html.indexOf('<');
+  while (debut !== -1) {
+    const fin = html.indexOf('>', debut);
+    if (fin === -1) break;
+    resultat += `${html.slice(position, debut)} `;
+    position = fin + 1;
+    debut = html.indexOf('<', position);
+  }
+  return resultat + html.slice(position);
+}
+
 // Texte lisible d'une page HTML : sans scripts, styles ni balises, entités décodées, espaces
 // (insécables compris) ramenés à un seul.
 export function texteDePage(html) {
-  return retirerBloc(retirerBloc(html, 'script'), 'style')
-    .replaceAll(/<[^>]*>/g, ' ')
+  return retirerBalises(retirerBloc(retirerBloc(html, 'script'), 'style'))
     .replaceAll(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(Number.parseInt(h, 16)))
     .replaceAll(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
     .replaceAll(/&([a-z]+);/gi, (entite, nom) => ENTITES[nom.toLowerCase()] ?? entite)

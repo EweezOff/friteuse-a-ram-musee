@@ -72,6 +72,23 @@ html {
   margin: 0.25rem 0;
   font-size: clamp(1.8rem, 5vw, 3rem);
 }
+/* Sélecteur de langue : un simple lien vers la même page dans l'autre langue, en haut à droite
+   du bandeau ; le texte de l'entête reste centré en dessous sur petit écran. */
+.entete {
+  position: relative;
+}
+.langue {
+  text-align: right;
+  margin: -1.5rem 0 0.5rem;
+}
+.langue a {
+  color: var(--papier);
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+}
+.entete--page .langue {
+  margin-top: -0.5rem;
+}
 .surtitre {
   margin: 0;
   letter-spacing: 0.2em;

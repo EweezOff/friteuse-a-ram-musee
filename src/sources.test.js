@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { SALLES, toutesLesOeuvres } from './catalogue.js';
-import { retirerBloc, texteDePage, verifierSource, verifierToutes } from './sources.js';
+import { retirerBalises, retirerBloc, texteDePage, verifierSource, verifierToutes } from './sources.js';
 
 const page = (corps, statut = 200) => ({ ok: statut < 400, status: statut, text: async () => corps });
 
@@ -16,6 +16,17 @@ describe('retirerBloc', () => {
   it('reste linéaire sur une page géante sans balise fermante', () => {
     const page = `${'<script>'.repeat(20_000)}fin`;
     expect(retirerBloc(page, 'script')).toBe(' ');
+  });
+});
+
+describe('retirerBalises', () => {
+  it('remplace chaque balise par une espace et garde un « < » jamais refermé', () => {
+    expect(retirerBalises('<p>a<b>b</b></p> 1 < 2')).toBe(' a b   1 < 2');
+  });
+
+  it('reste linéaire sur une page géante de « < » ouvrants', () => {
+    const page = '<'.repeat(50_000);
+    expect(retirerBalises(page)).toBe(page);
   });
 });
 

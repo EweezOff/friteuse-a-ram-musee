@@ -59,7 +59,9 @@ for (const fichier of PAGES) {
 
   test(`${nom(fichier)} : langue, landmarks et lien d'évitement`, async () => {
     const { contexte, page } = await ouvrir(fichier);
-    assert.equal(await page.getAttribute('html', 'lang'), 'fr');
+    // La version anglaise vit sous /en/ : toute autre page, la 404 comprise, est en français.
+    const langue = fichier.startsWith('en/') ? 'en' : 'fr';
+    assert.equal(await page.getAttribute('html', 'lang'), langue);
     // Les expressions anglaises sont balisées (RGAA 8.7).
     const nonBalises = await page.evaluate(() => {
       const parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -81,7 +83,8 @@ for (const fichier of PAGES) {
     await page.keyboard.press('Tab');
     const lien = page.locator('.lien-evitement');
     assert.equal(await lien.evaluate((a) => a === document.activeElement), true, 'premier arrêt');
-    assert.equal(await lien.textContent(), 'Aller au contenu');
+    const evitement = { fr: 'Aller au contenu', en: 'Skip to content' };
+    assert.equal(await lien.textContent(), evitement[langue]);
     // Visible et non recouvert (par exemple par la barre de navigation collante).
     const recouvert = await lien.evaluate((a) => {
       const { x, y, width, height } = a.getBoundingClientRect();

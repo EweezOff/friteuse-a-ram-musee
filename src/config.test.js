@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import config, { urlRessource } from '../vite.config.js';
 import { minifierHtml } from './minifier-html.js';
@@ -19,9 +20,18 @@ describe('vite.config.js', () => {
     expect(config.base).toBe('./');
   });
 
-  it('construit les quatre pages du site, dont la 404', () => {
-    const pages = Object.values(config.build.rollupOptions.input).map((f) => f.split('/').pop());
-    expect(pages).toEqual(['index.html', 'mentions-legales.html', 'confidentialite.html', '404.html']);
+  it('construit les pages du site en français, dont la 404, et leur version anglaise', () => {
+    const racine = fileURLToPath(new URL('../', import.meta.url));
+    const pages = Object.values(config.build.rollupOptions.input).map((f) => f.slice(racine.length));
+    expect(pages).toEqual([
+      'index.html',
+      'mentions-legales.html',
+      'confidentialite.html',
+      '404.html',
+      'en/index.html',
+      'en/legal-notice.html',
+      'en/privacy.html',
+    ]);
   });
 
   it('donne des chemins absolus aux ressources de la 404, relatifs ailleurs', () => {

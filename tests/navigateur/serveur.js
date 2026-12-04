@@ -14,14 +14,24 @@ const TYPES = {
 
 export const ORIGINE_SITE = new URL(URL_SITE).origin;
 // La dernière est une adresse inconnue, à deux niveaux de profondeur : la 404 du musée.
-export const PAGES = ['', 'mentions-legales.html', 'confidentialite.html', 'salle-9/oeuvre-perdue'];
+export const PAGES = [
+  '',
+  'mentions-legales.html',
+  'confidentialite.html',
+  'en/',
+  'en/legal-notice.html',
+  'en/privacy.html',
+  'salle-9/oeuvre-perdue',
+];
 
 export async function servirDist(
   contexte,
   { origine = ORIGINE_SITE, prefixe = new URL(URL_SITE).pathname } = {},
 ) {
   await contexte.route(`${origine}/**`, async (route) => {
-    const chemin = new URL(route.request().url()).pathname.slice(prefixe.length) || 'index.html';
+    // Comme GitHub Pages, une adresse de dossier (/, en/) sert son index.html.
+    const brut = new URL(route.request().url()).pathname.slice(prefixe.length);
+    const chemin = brut === '' || brut.endsWith('/') ? `${brut}index.html` : brut;
     try {
       const corps = await readFile(new URL(chemin, DIST));
       await route.fulfill({ body: corps, contentType: TYPES[extname(chemin)] });
