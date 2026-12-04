@@ -252,3 +252,22 @@ test('quiz de sortie : au clavier, corrigé sur place, sans requête ni stockage
   assert.equal((await contexte.cookies()).length, 0);
   await contexte.close();
 });
+
+test('reflow (WCAG 1.4.10) : aucune page ne défile horizontalement à 320 px de large', async () => {
+  for (const fichier of PAGES) {
+    const { contexte, page } = await ouvrir(fichier, { viewport: { width: 320, height: 640 } });
+    // Fiches ouvertes et quiz corrigé : le contenu le plus large que la page puisse montrer.
+    await page.evaluate(() => {
+      document.querySelectorAll('details').forEach((d) => (d.open = true));
+      document.querySelector('.quiz__formulaire')?.requestSubmit();
+    });
+    // La barre de navigation des salles défile seule, par conception : elle est exclue.
+    const debord = await page.evaluate(() =>
+      [...document.querySelectorAll('body *')]
+        .filter((e) => !e.closest('.nav-salles') && e.getBoundingClientRect().right > innerWidth + 1)
+        .map((e) => e.className || e.tagName),
+    );
+    assert.deepEqual(debord, [], nom(fichier));
+    await contexte.close();
+  }
+});

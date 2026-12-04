@@ -18,6 +18,8 @@
 
 body {
   margin: 0;
+  /* Une longue URL se coupe plutôt que de faire défiler la page à l'horizontale (WCAG 1.4.10). */
+  overflow-wrap: break-word;
 }
 
 /* Défilement doux vers les salles, coupé si l'utilisateur réduit les animations. */
@@ -411,12 +413,6 @@ main {
   margin: 0.4rem 0 0;
   max-width: 45rem;
 }
-@media (max-width: 30rem) {
-  .salle__embleme {
-    width: 36px;
-    height: 36px;
-  }
-}
 /* La dernière salle doit pouvoir remonter sous la barre collante. */
 .salle:last-child {
   min-height: calc(100vh - 7rem);
@@ -648,4 +644,23 @@ main {
 }
 .introuvable__salles a {
   color: var(--encre);
+}
+
+/* Petits écrans : l'emblème passe au-dessus du texte, qui garde toute la largeur. */
+@media (max-width: 30rem) {
+  .salle__entete,
+  .visite__cartel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .salle__entete,
+  .visite__scene {
+    padding: 0.75rem 0.9rem;
+  }
+  .salle__embleme,
+  .visite__cartel svg {
+    width: 36px;
+    height: 36px;
+  }
 }
