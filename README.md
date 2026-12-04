@@ -84,8 +84,8 @@ docker run --rm --read-only --cap-drop ALL -p 8080:8080 friteuse-musee
 
 Mesures du 4 décembre 2026, site bilingue (méthode dans `docs/rendus/mail-defi-drame.md`) :
 `docker history` affiche **~184 Ko** (16,4 Ko de serveur + 168 Ko de site, espace disque arrondi
-aux blocs), contre ~275 Ko avec busybox ; **35 630 octets compressés** contre 82 256 (−57 %), dont
-2 453 pour le serveur ; 12 Kio de RSS pour le serveur. Les pages HTML sont minifiées sans perte
+aux blocs), contre ~275 Ko avec busybox ; **35 862 octets compressés** contre 82 490 (−57 %), dont
+2 450 pour le serveur ; 12 Kio de RSS pour le serveur. Les pages HTML sont minifiées sans perte
 au build (`src/minifier-html.js`). Le serveur tourne en utilisateur `nobody` (65534) sur le port 8080.
 
 ### Le serveur `docker/busybox-httpd`
