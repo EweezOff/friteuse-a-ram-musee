@@ -50,6 +50,9 @@
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
     <header class="entete">
+      <!-- Sélecteur de langue : un simple lien vers la même page dans l'autre langue,
+           étiqueté dans la langue de sa cible (lang, hreflang). Le script y ajoute l'ancre
+           courante ; rien n'est mémorisé. -->
       <nav class="langue" aria-label="Langue">
         <a href="./en/" hreflang="en" lang="en">English</a>
       </nav>
@@ -58,6 +61,8 @@
       <p class="periode"><span id="annee-debut">2006</span> → <span id="annee-fin">2046</span></p>
     </header>
 
+    <!-- Navigation, visite, filtre, salles et quiz sont remplis par src/main.js à partir
+         du catalogue : le HTML ne porte que le squelette et les textes fixes. -->
     <nav id="nav-salles" class="nav-salles" aria-label="Salles du musée"></nav>
 
     <main id="contenu" tabindex="-1">
@@ -102,6 +107,8 @@
         Mesure d'audience anonyme et sans cookie (Umami) ·
         <a href="https://cloud.umami.is/share/gMPPSMbhRuIJoFBV">statistiques publiques</a>
       </p>
+      <!-- Bouton « Ne pas être compté » : écrit la clé umami.disabled, voir la
+           politique de confidentialité. -->
       <div id="opposition-audience" class="opposition"></div>
       <p class="pied__liens">
         <a href="./mentions-legales.html">Mentions légales</a> ·

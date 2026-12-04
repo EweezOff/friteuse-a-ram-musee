@@ -19,7 +19,9 @@ const DIST = new URL('../../dist/', import.meta.url).pathname;
 
 // Plafonds en octets gzip, par type de fichier. Marge d'environ 30 % sur l'existant : un
 // ajout raisonnable passe, une bibliothèque embarquée par mégarde échoue.
-const BUDGET_GZIP = { '.js': 12_000, '.css': 3_500, '.html': 4_000, '.svg': 1_000, '.png': 20_000 };
+// Le HTML le plus lourd est la politique de confidentialité, qui grossit avec chaque fonction à
+// documenter (langue, lecture audio) : son plafond suit le texte légal, pas l'inverse.
+const BUDGET_GZIP = { '.js': 12_000, '.css': 3_500, '.html': 4_500, '.svg': 1_000, '.png': 20_000 };
 // Tout ce qu'une page charge depuis le site (HTML, CSS, JS), compressé. L'accueil anglais
 // charge aussi le catalogue français, dont il reprend années et sources pour ne jamais s'en
 // écarter : environ 21 Ko, contre 17,5 Ko pour l'accueil français.

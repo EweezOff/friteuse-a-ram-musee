@@ -175,7 +175,7 @@ chose d'une langue à l'autre. La 404, unique sur GitHub Pages, porte un paragra
 | --- | --- | --- |
 | Script de l'accueil (gzip) | 12 000 o | 9 230 o |
 | Feuille de style (gzip) | 3 500 o | 2 579 o |
-| Chaque page HTML (gzip) | 4 000 o | 1 136 à 3 561 o |
+| Chaque page HTML (gzip) | 4 500 o | 1 136 à ≈ 4 010 o (politique de confidentialité) |
 | Tout ce que charge une page (gzip) | 23 000 o | ≈ 17 500 o (accueil), ≈ 21 000 o (accueil anglais, qui charge aussi le catalogue français pour ses sources) |
 | LCP / FCP, mobile, processeur ralenti ×4 | 2 500 / 1 800 ms | ≈ 80 à 110 ms |
 | Décalage de mise en page (CLS) | 0,1 | 0 |

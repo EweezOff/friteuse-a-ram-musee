@@ -453,6 +453,9 @@ main {
   padding: 0 0 0 1.5rem;
   border-left: 3px solid var(--accent);
   display: grid;
+  /* Colonne bornée à la largeur disponible : sans cela, la piste implicite grandit jusqu'au mot
+     le plus long d'une carte et la page déborde sur petit écran (WCAG 1.4.10). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 .salle--fiction .frise {
@@ -515,7 +518,8 @@ main {
 }
 .fiche__infos {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  /* minmax(0, 1fr) et non 1fr : la colonne des valeurs peut rétrécir sous son mot le plus long. */
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.15rem 1rem;
   margin: 0.75rem 0;
 }
