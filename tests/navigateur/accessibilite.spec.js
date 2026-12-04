@@ -324,3 +324,24 @@ test('lecture audio des cartels : bouton bascule nommé, voix locale seulement, 
     await contexte.close();
   }
 });
+
+// Le sélecteur de langue est un lien : au clavier, il mène à la même œuvre dans l'autre langue,
+// fiche ouverte et focalisée, dans une page qui déclare sa langue.
+test('sélecteur de langue : même œuvre dans l’autre langue, au clavier, sans rien mémoriser', async () => {
+  const { contexte, page } = await ouvrir('#oeuvre-passkeys');
+  const lien = page.getByRole('link', { name: 'English' });
+  assert.equal(await lien.getAttribute('hreflang'), 'en');
+  await lien.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(`${URL_SITE}en/#oeuvre-passkeys`);
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  assert.equal(await page.locator('#oeuvre-passkeys details').getAttribute('open'), '');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'oeuvre-passkeys');
+  assert.match(await page.locator('#oeuvre-passkeys h3').textContent(), /^Passkeys, towards the end/);
+  // Retour en français par le lien symétrique, toujours sur la même œuvre.
+  await page.getByRole('link', { name: 'Français' }).click();
+  await page.waitForURL(`${URL_SITE}#oeuvre-passkeys`);
+  assert.equal(await page.getAttribute('html', 'lang'), 'fr');
+  assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']);
+  await contexte.close();
+});
