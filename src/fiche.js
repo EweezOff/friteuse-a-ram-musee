@@ -43,6 +43,8 @@ export function creerFiche(doc, oeuvre, salle) {
     ...ligne(doc, 'Domaine', oeuvre.domaine),
     ...ligne(doc, 'Nature', oeuvre.fiction ? 'projection fictive' : 'fait vérifié'),
   );
+  // Pour une fiction, la source étaye la « tendance réelle » qui l'ancre dans le présent.
+  if (oeuvre.source) infos.append(...ligne(doc, 'Source', oeuvre.source));
 
   const url = urlOeuvre(oeuvre.id);
   const permalien = el(doc, 'p', 'fiche__permalien', 'Lien permanent : ');

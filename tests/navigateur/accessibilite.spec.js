@@ -151,7 +151,7 @@ test('filtre par domaine : au clavier seul, résultat annoncé, rendu conforme',
     await page.keyboard.press('Tab');
   }
   await page.keyboard.press('ArrowDown');
-  const statut = page.getByRole('status');
+  const statut = page.locator('#filtre').getByRole('status');
   assert.equal(await statut.textContent(), '1 œuvre du domaine Cloud affichée.');
   assert.equal(await page.locator('.carte:visible').count(), 1);
   const { violations } = await new AxeBuilder({ page }).withTags(NORMES).analyze();
@@ -193,4 +193,81 @@ test('prefers-reduced-motion : défilement doux et transitions coupés', async (
   assert.notEqual(normal.transition, '0s');
   assert.equal(reduit.defilement, 'auto');
   assert.ok(Number.parseFloat(reduit.transition) < 0.001, `transition : ${reduit.transition}`);
+});
+
+test('visite guidée : pastilles d’étape, ambiance de salle, transition seulement sans réduction', async () => {
+  const parcourir = async (reducedMotion) => {
+    const { contexte, page } = await ouvrir('', { reducedMotion });
+    await page.getByRole('button', { name: 'Étape 4 : salle 4, La forteresse numérique' }).click();
+    // Seule compte l'animation de script (Web Animations) : sous « reduce », la règle globale
+    // réduit déjà toute transition CSS à 0,01 ms.
+    const animations = await page
+      .locator('.visite__scene')
+      .evaluate((s) => s.getAnimations().filter((a) => a.constructor === Animation).length);
+    // Mesures une fois la scène arrivée : en plein fondu, l'opacité baisse le contraste et la
+    // couleur d'accent n'a pas encore sa valeur finale (même une transition de 0,01 ms).
+    await page.locator('.visite__scene').evaluate((s) => Promise.all(s.getAnimations().map((a) => a.finished)));
+    const etat = {
+      animations,
+      courante: await page.locator('[aria-current="step"]').getAttribute('aria-label'),
+      titre: await page.locator('.visite__titre').textContent(),
+      accent: await page.locator('.visite__scene').evaluate((s) => getComputedStyle(s).borderLeftColor),
+    };
+    const { violations } = await new AxeBuilder({ page }).include('#visite').withTags(NORMES).analyze();
+    etat.violations = violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target).join(', ')}`);
+    await contexte.close();
+    return etat;
+  };
+  const normal = await parcourir('no-preference');
+  const reduit = await parcourir('reduce');
+  assert.equal(normal.animations, 1);
+  assert.equal(reduit.animations, 0);
+  for (const etat of [normal, reduit]) {
+    assert.equal(etat.courante, 'Étape 4 : salle 4, La forteresse numérique');
+    assert.match(etat.titre, /WhatsApp/);
+    assert.equal(etat.accent, 'rgb(166, 27, 27)', 'couleur de la salle 4');
+    assert.deepEqual(etat.violations, []);
+  }
+});
+
+test('quiz de sortie : au clavier, corrigé sur place, sans requête ni stockage, rendu conforme', async () => {
+  const { contexte, page } = await ouvrir('', { reducedMotion: 'reduce' });
+  const requetes = [];
+  page.on('request', (r) => requetes.push(r.url()));
+  // Première question au clavier : focus sur le premier choix, flèche bas = deuxième choix.
+  await page.locator('input[name="quiz-0"]').first().focus();
+  await page.keyboard.press('ArrowDown');
+  await page.getByRole('button', { name: 'Voir mon score' }).press('Enter');
+  const statut = page.locator('.quiz__score');
+  assert.match(await statut.textContent(), /^Score : 1 sur 7\./);
+  assert.equal(await statut.getAttribute('role'), 'status');
+  assert.equal(await page.locator('.quiz__correction:visible').count(), 7);
+  const { violations } = await new AxeBuilder({ page }).include('#quiz').withTags(NORMES).analyze();
+  assert.deepEqual(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target).join(', ')}`), []);
+  // Une correction mène à son œuvre, fiche ouverte.
+  await page.getByRole('link', { name: 'Revoir l’œuvre : AlphaGo bat Lee Sedol' }).click();
+  await page.waitForFunction(() => document.querySelector('#oeuvre-alphago details').open);
+  assert.deepEqual(requetes, [], 'aucune requête déclenchée par le quiz');
+  assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
+  assert.equal((await contexte.cookies()).length, 0);
+  await contexte.close();
+});
+
+test('reflow (WCAG 1.4.10) : aucune page ne défile horizontalement à 320 px de large', async () => {
+  for (const fichier of PAGES) {
+    const { contexte, page } = await ouvrir(fichier, { viewport: { width: 320, height: 640 } });
+    // Fiches ouvertes et quiz corrigé : le contenu le plus large que la page puisse montrer.
+    await page.evaluate(() => {
+      document.querySelectorAll('details').forEach((d) => (d.open = true));
+      document.querySelector('.quiz__formulaire')?.requestSubmit();
+    });
+    // La barre de navigation des salles défile seule, par conception : elle est exclue.
+    const debord = await page.evaluate(() =>
+      [...document.querySelectorAll('body *')]
+        .filter((e) => !e.closest('.nav-salles') && e.getBoundingClientRect().right > innerWidth + 1)
+        .map((e) => e.className || e.tagName),
+    );
+    assert.deepEqual(debord, [], nom(fichier));
+    await contexte.close();
+  }
 });

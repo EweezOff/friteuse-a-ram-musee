@@ -1,6 +1,7 @@
 import { ANNEE_DEBUT, ANNEE_FIN, construireFrise } from './frise.js';
 import { el } from './dom.js';
 import { ancreOeuvre, creerFiche } from './fiche.js';
+import { creerEmbleme, periodeSalle } from './scenographie.js';
 
 export function creerCarte(doc, oeuvre, salle) {
   const li = el(doc, 'li', oeuvre.fiction ? 'carte carte--fiction' : 'carte');
@@ -28,7 +29,8 @@ export function creerCarte(doc, oeuvre, salle) {
 }
 
 export function creerSalle(doc, salle) {
-  const section = el(doc, 'section', salle.fiction ? 'salle salle--fiction' : 'salle');
+  const classes = `salle salle--theme-${salle.numero}${salle.fiction ? ' salle--fiction' : ''}`;
+  const section = el(doc, 'section', classes);
   section.id = `salle-${salle.numero}`;
   section.setAttribute('aria-labelledby', `titre-salle-${salle.numero}`);
   // Cible des liens #salle-n : focalisable pour que le navigateur y place le focus
@@ -38,10 +40,21 @@ export function creerSalle(doc, salle) {
   const titre = el(doc, 'h2', 'salle__titre', `Salle ${salle.numero} · ${salle.titre}`);
   titre.id = `titre-salle-${salle.numero}`;
 
+  // Cartel d'entrée de salle, comme au musée : emblème, titre, période et texte d'introduction.
+  const textes = el(doc, 'div', 'salle__textes');
+  textes.append(titre);
+  const periode = periodeSalle(salle);
+  if (periode) textes.append(el(doc, 'p', 'salle__periode', periode));
+  if (salle.cartel) textes.append(el(doc, 'p', 'salle__cartel', salle.cartel));
+  const entete = el(doc, 'header', 'salle__entete');
+  const embleme = creerEmbleme(doc, salle.numero);
+  if (embleme) entete.append(embleme);
+  entete.append(textes);
+
   const liste = el(doc, 'ol', 'frise');
   liste.append(...construireFrise(salle.oeuvres).map((o) => creerCarte(doc, o, salle)));
 
-  section.append(titre, liste);
+  section.append(entete, liste);
   return section;
 }
 

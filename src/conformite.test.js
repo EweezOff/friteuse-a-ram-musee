@@ -223,6 +223,20 @@ describe('dossier PDF (source docs/dossier/dossier-conformite.html)', () => {
   });
 });
 
+describe('quiz de sortie : rien de collecté, et les documents le disent', () => {
+  const quiz = lire('src/quiz-ui.js') + lire('src/quiz.js');
+  it('n’écrit ni cookie ni stockage, et n’envoie rien', () => {
+    expect(quiz).not.toMatch(/localStorage|sessionStorage|document\.cookie|fetch\(|sendBeacon|XMLHttpRequest|indexedDB/);
+  });
+
+  it('est décrit dans la politique, le registre et le dossier PDF', () => {
+    expect(politique).toContain('Le <strong>quiz de sortie</strong> est corrigé dans votre navigateur');
+    expect(lire('docs/registre-traitements.md')).toContain('**Quiz de sortie**');
+    expect(lire('docs/dossier/dossier-conformite.html')).toContain('quiz de sortie est corrigé dans le navigateur');
+    expect(politique).not.toContain('aucun formulaire.');
+  });
+});
+
 describe('contact RGPD de l’éditeur', () => {
   const CONTACT = 'ewenn.besnier@viacesi.fr';
   const LIEN = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;

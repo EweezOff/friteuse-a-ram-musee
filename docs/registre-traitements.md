@@ -55,8 +55,10 @@ GitHub Pages, section *Data collection*). GitHub le fait pour son propre compte 
 l'équipe n'a pas accès à ces journaux. Le visiteur en est informé dans la politique de
 confidentialité (section 3).
 
-## Fiche 4 (pour mémoire) — Mémorisation de l'opposition, partage
+## Fiche 4 (pour mémoire) — Quiz, mémorisation de l'opposition, partage
 
+- **Quiz de sortie** : corrigé dans le navigateur ; aucune réponse n'est transmise ni conservée
+  (ni cookie, ni stockage local). Ce n'est pas un traitement de données personnelles.
 - **Clé `umami.disabled`** : écrite dans le `localStorage` du navigateur uniquement quand le
   visiteur clique sur « Ne pas être compté », supprimée par « Être de nouveau compté ». Elle ne
   quitte jamais le navigateur ; traceur exempté de consentement (conservation du choix du visiteur).

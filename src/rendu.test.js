@@ -56,6 +56,27 @@ describe('creerSalle', () => {
       'oeuvre-b',
     ]);
     expect(section.classList.contains('salle--fiction')).toBe(false);
+    expect(section.classList.contains('salle--theme-2')).toBe(true);
+  });
+
+  it('ouvre la salle sur un cartel : emblème décoratif, titre, période et introduction', () => {
+    const section = creerSalle(document, {
+      numero: 2,
+      titre: 'Éveil',
+      cartel: 'Les machines apprennent.',
+      oeuvres: [{ ...oeuvre, annee: 2012 }],
+    });
+    const entete = section.firstElementChild;
+    expect(entete.tagName).toBe('HEADER');
+    expect(entete.querySelector('svg').getAttribute('aria-hidden')).toBe('true');
+    expect(entete.querySelector('.salle__periode').textContent).toBe('En 2012');
+    expect(entete.querySelector('.salle__cartel').textContent).toBe('Les machines apprennent.');
+  });
+
+  it('se passe d’emblème, de période et de cartel quand ils manquent', () => {
+    const section = creerSalle(document, { numero: 9, titre: 'Réserve', oeuvres: [] });
+    expect(section.querySelector('svg, .salle__periode, .salle__cartel')).toBeNull();
+    expect(section.querySelector('h2').textContent).toBe('Salle 9 · Réserve');
   });
 
   it('marque la salle de fiction', () => {

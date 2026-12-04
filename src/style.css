@@ -18,6 +18,8 @@
 
 body {
   margin: 0;
+  /* Une longue URL se coupe plutôt que de faire défiler la page à l'horizontale (WCAG 1.4.10). */
+  overflow-wrap: break-word;
 }
 
 /* Défilement doux vers les salles, coupé si l'utilisateur réduit les animations. */
@@ -145,15 +147,85 @@ main {
   font-size: 0.9rem;
 }
 .visite__etape {
-  margin-top: 1rem;
   font-weight: 700;
+}
+/* Progression : pastilles reliées par un fil ; faites = pleines, courante = cerclée d'or. */
+.visite__etapes {
+  list-style: none;
+  display: flex;
+  gap: 0;
+  margin: 1rem 0;
+  padding: 0;
+}
+.visite__etapes li {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+.visite__etapes li:last-child {
+  flex: none;
+}
+.visite__etapes li:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 3px;
+  background: #c8ccd4;
+}
+.visite__pastille {
+  font: inherit;
+  font-weight: 700;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid var(--encre);
+  background: #fff;
+  color: var(--encre);
+  cursor: pointer;
+}
+.visite__pastille--faite {
+  background: var(--encre);
+  color: #fff;
+}
+/* Blanc sur or foncé : 5,3:1 ; l'anneau d'or distingue l'étape courante des étapes faites. */
+.visite__pastille[aria-current='step'] {
+  background: var(--or-texte);
+  border-color: var(--or-texte);
+  color: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--or);
+}
+/* Scène : prend la couleur de la salle de l'étape (variables de .salle--theme-n). */
+.visite__scene {
+  border-left: 6px solid var(--accent);
+  background: var(--teinte);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+}
+.visite__cartel {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+}
+.visite__cartel svg {
+  flex: none;
+}
+.visite__cartel p {
+  margin: 0;
+  color: var(--encre);
+  font-style: italic;
 }
 .visite__titre {
   margin: 0.25rem 0 0.5rem;
   font-size: 1.3rem;
 }
-.visite__lien {
+.visite__lien,
+.visite__fin a {
   color: var(--encre);
+}
+.visite__fin {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
 }
 .visite__commandes {
   display: flex;
@@ -175,6 +247,81 @@ main {
   color: var(--gris);
   border-color: #c8ccd4;
   cursor: not-allowed;
+}
+
+/* Quiz de sortie : boutons radio natifs, correction en texte (jamais par la couleur seule). */
+.quiz {
+  margin-top: 3rem;
+  background: #fff;
+  border: 2px solid var(--or);
+  border-radius: 0.75rem;
+  padding: 1rem 1.5rem 1.5rem;
+  scroll-margin-top: 7rem;
+}
+.quiz > h2 {
+  margin-top: 0;
+}
+.quiz__aide {
+  color: var(--gris);
+}
+.quiz__question {
+  border: 1px solid #d9dce3;
+  border-radius: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+}
+.quiz__enonce {
+  font-weight: 700;
+  padding: 0 0.25rem;
+}
+.quiz__choix {
+  display: block;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+.quiz__choix input {
+  accent-color: var(--encre);
+  margin-right: 0.4rem;
+}
+.quiz__correction {
+  margin: 0.5rem 0 0;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.4rem;
+}
+.quiz__correction--juste {
+  background: #e6f4ea;
+}
+.quiz__correction--fausse {
+  background: #fbeaea;
+}
+.quiz__correction a {
+  color: var(--encre);
+}
+.quiz__symbole {
+  font-weight: 700;
+}
+.quiz__commandes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.quiz__bouton {
+  font: inherit;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 2px solid var(--encre);
+  background: var(--encre);
+  color: var(--papier);
+  cursor: pointer;
+}
+.quiz__bouton--secondaire {
+  background: #fff;
+  color: var(--encre);
+}
+.quiz__score {
+  margin: 1rem 0 0;
+  min-height: 1.5em;
+  font-weight: 700;
 }
 
 /* Le filtre masque cartes, salles et liens par l'attribut hidden, quel que soit leur display. */
@@ -213,12 +360,58 @@ main {
 }
 
 .salle {
+  /* Identité de salle : accent (texte ≥ 4,5:1 sur blanc, papier et teinte) et teinte de fond. */
+  --accent: var(--or-texte);
+  --teinte: #f6efdd;
   margin-top: 2.5rem;
   scroll-margin-top: 7rem;
 }
+.salle--theme-1 {
+  --accent: #0e6a85;
+  --teinte: #e4f3f6;
+}
+.salle--theme-2 {
+  --accent: #4338ca;
+  --teinte: #ecedfd;
+}
+.salle--theme-3 {
+  --accent: #17703a;
+  --teinte: #e6f4ea;
+}
+.salle--theme-4 {
+  --accent: #a61b1b;
+  --teinte: #fbeaea;
+}
+.salle--theme-5 {
+  --accent: var(--fiction);
+  --teinte: #f2ecf9;
+}
+/* Cartel d'entrée de salle : bandeau teinté, emblème à gauche, filet d'accent. */
+.salle__entete {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--teinte);
+  border-left: 6px solid var(--accent);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.salle__embleme {
+  flex: none;
+  color: var(--accent);
+}
 .salle__titre {
-  border-bottom: 2px solid var(--or);
-  padding-bottom: 0.25rem;
+  margin: 0;
+}
+.salle__periode {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+.salle__cartel {
+  margin: 0.4rem 0 0;
+  max-width: 45rem;
 }
 /* La dernière salle doit pouvoir remonter sous la barre collante. */
 .salle:last-child {
@@ -227,24 +420,20 @@ main {
 .salle:focus {
   outline: none;
 }
-.salle:focus > .salle__titre {
+.salle:focus > .salle__entete {
   outline: 3px solid var(--or);
   outline-offset: 4px;
-}
-.salle--fiction .salle__titre {
-  border-color: var(--fiction);
 }
 
 .frise {
   list-style: none;
   padding: 0 0 0 1.5rem;
-  border-left: 3px solid var(--or);
+  border-left: 3px solid var(--accent);
   display: grid;
   gap: 1rem;
 }
 .salle--fiction .frise {
   border-left-style: dashed;
-  border-left-color: var(--fiction);
 }
 
 .carte {
@@ -263,13 +452,10 @@ main {
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: var(--or);
+  background: var(--accent, var(--or));
 }
 .carte--fiction {
   border: 1px dashed var(--fiction);
-}
-.carte--fiction .carte__point {
-  background: var(--fiction);
 }
 .carte__entete {
   margin: 0;
@@ -278,10 +464,7 @@ main {
 }
 .carte__annee {
   font-weight: 700;
-  color: var(--or-texte);
-}
-.carte--fiction .carte__annee {
-  color: var(--fiction);
+  color: var(--accent, var(--or-texte));
 }
 .carte__titre {
   margin: 0.25rem 0;
@@ -461,4 +644,23 @@ main {
 }
 .introuvable__salles a {
   color: var(--encre);
+}
+
+/* Petits écrans : l'emblème passe au-dessus du texte, qui garde toute la largeur. */
+@media (max-width: 30rem) {
+  .salle__entete,
+  .visite__cartel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .salle__entete,
+  .visite__scene {
+    padding: 0.75rem 0.9rem;
+  }
+  .salle__embleme,
+  .visite__cartel svg {
+    width: 36px;
+    height: 36px;
+  }
 }
