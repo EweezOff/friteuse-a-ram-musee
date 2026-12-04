@@ -11,12 +11,14 @@ import { liensDePartage, afficherPartage } from './partage.js';
 import { ouvrirFicheDepuisHash } from './fiche.js';
 import { monterFiltre } from './filtre.js';
 import { monterQuiz } from './quiz-ui.js';
+import { monterLecture } from './lecture.js';
 
 export function ouvrirMusee(doc, fenetre, { t, salles, questions }) {
   const zone = (id) => doc.getElementById(id);
   afficherNavigation(doc, salles);
   afficherMusee(doc, salles, t);
   suivreSalleCourante(doc);
+  monterLecture(doc, fenetre, t);
   const filtre = monterFiltre(doc, zone('filtre'), salles, t);
   monterVisite(doc, zone('visite-contenu'), construireParcours(salles), t);
   monterQuiz(doc, zone('quiz-contenu'), questions, toutesLesOeuvres(salles), t);

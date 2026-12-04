@@ -63,6 +63,12 @@ export const TEXTES = {
       ],
       echec: 'Votre choix n’a pas pu être enregistré (stockage local refusé).',
     },
+    // Langue de la voix de synthèse ; sans voix installée, rien n'est lu ni envoyé.
+    lecture: {
+      langue: 'fr-FR',
+      ecouter: 'Écouter le cartel',
+      sansVoix: 'Aucune voix française n’est installée sur cet appareil : lecture impossible sans envoyer le texte en ligne.',
+    },
     // Le score suit trois paliers : tout juste, au moins la moitié, moins de la moitié.
     quiz: {
       corriger: 'Voir mon score',
@@ -130,6 +136,11 @@ export const TEXTES = {
         '” or use a blocker to stay uncounted.',
       ],
       echec: 'Your choice could not be saved (local storage refused).',
+    },
+    lecture: {
+      langue: 'en-GB',
+      ecouter: 'Listen to the room text',
+      sansVoix: 'No English voice is installed on this device: it cannot read aloud without sending the text online.',
     },
     quiz: {
       corriger: 'Show my score',

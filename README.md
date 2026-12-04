@@ -121,6 +121,7 @@ src/scenographie.js     emblèmes SVG des salles et période en toutes lettres
 src/quiz.js, quiz-ui.js quiz de sortie : questions étayées par le catalogue, correction locale
 src/textes.js           textes de l'interface en français et en anglais (même forme, testée)
 src/catalogue-en.js     catalogue anglais : seuls les mots changent, faits et sources viennent du français
+src/lecture.js          lecture à voix haute des cartels, voix locales seulement
 src/musee.js            monte le musée dans une langue ; main.js et main-en.js en sont les points d'entrée
 src/*.test.js           un fichier de tests par module (jsdom pour le DOM)
 src/style.css           styles, polices système uniquement
@@ -153,6 +154,11 @@ chose d'une langue à l'autre. La 404, unique sur GitHub Pages, porte un paragra
 - Focus visible partout (une seule règle `:focus-visible`, contour doré contrasté sur le
   papier comme sur l'en-tête) ; défilement doux et transitions coupés sous
   `prefers-reduced-motion: reduce`.
+- Lecture à voix haute des cartels de salle (`src/lecture.js`) : bouton bascule
+  (`aria-pressed`) par salle, arrêt par un second clic ou Échap, un seul cartel à la fois.
+  Seules les voix installées sur l'appareil sont utilisées (`localService`) : sans elles, le
+  bouton le dit au lieu d'envoyer le texte à une voix « en ligne ». Sans `speechSynthesis`,
+  aucun bouton n'apparaît.
 - Contrastes WCAG AA : le texte doré utilise `--or-texte` (5,32:1), `--or` est réservé aux
   filets et contours (3:1 suffit).
 - Vérifié automatiquement par `tests/navigateur/accessibilite.spec.js` (axe-core, WCAG 2.2 A

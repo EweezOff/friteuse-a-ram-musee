@@ -687,3 +687,32 @@ main {
     height: 36px;
   }
 }
+
+/* Lecture à voix haute du cartel : bouton bascule ; l'icône (lecture ▶, arrêt ■) suit
+   aria-pressed, le libellé ne change pas. */
+.lecture__bouton {
+  margin-top: 0.5rem;
+  font: inherit;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.lecture__icone::before {
+  content: '▶ ';
+}
+.lecture__bouton[aria-pressed='true'] .lecture__icone::before {
+  content: '■ ';
+}
+.lecture__bouton[aria-pressed='true'] {
+  background: var(--encre);
+  border-color: var(--encre);
+  color: #fff;
+}
+.lecture__etat:not(:empty) {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}

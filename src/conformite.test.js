@@ -246,6 +246,14 @@ describe('registre docs/registre-traitements.md', () => {
     expect(mentions).toContain('88 Colin P. Kelly Jr. Street');
   });
 
+  it('décrit la lecture audio comme le fait le code : voix installées seulement, rien envoyé', () => {
+    const code = lire('src/lecture.js');
+    expect(code).toContain('v.localService');
+    expect(registre).toContain('`localService`');
+    expect(politique).toContain('une voix installée sur votre appareil');
+    expect(lire('en/privacy.html')).toContain('a voice installed on your device');
+  });
+
   it('déclare le traitement des issues, que la politique annonce aussi', () => {
     expect(registre).toContain('Réponse aux demandes');
     expect(politique).toContain('pseudonyme GitHub');

@@ -286,3 +286,41 @@ test('navigation « vous êtes ici » : la salle lue est marquée aria-current, 
   assert.deepEqual(violations.map((v) => v.id), []);
   await contexte.close();
 });
+
+// Chromium sans voix installée (CI) : la lecture doit prévenir sans rien lire. Avec une voix
+// locale simulée, elle lit et bascule. Dans les deux cas, aucune requête ne quitte la page.
+test('lecture audio des cartels : bouton bascule nommé, voix locale seulement, rien envoyé', async () => {
+  for (const voixInstallees of [[], [{ lang: 'fr-FR', localService: true, name: 'locale' }]]) {
+    const { contexte, page } = await ouvrir('');
+    await page.evaluate((voix) => {
+      globalThis.__dits = [];
+      speechSynthesis.getVoices = () => voix;
+      speechSynthesis.speak = (enonce) => globalThis.__dits.push(enonce.text);
+      // Un vrai énoncé n'accepte qu'une vraie SpeechSynthesisVoice : on simule les deux.
+      globalThis.SpeechSynthesisUtterance = class {
+        constructor(texte) {
+          this.text = texte;
+        }
+      };
+    }, voixInstallees);
+    const requetes = [];
+    page.on('request', (r) => requetes.push(r.url()));
+    const bouton = page.getByRole('button', { name: /^Écouter le cartel : Salle 2/ });
+    assert.equal(await bouton.getAttribute('aria-pressed'), 'false');
+    await bouton.click();
+    const dits = await page.evaluate(() => globalThis.__dits);
+    if (voixInstallees.length) {
+      assert.match(dits[0], /^Salle 2 · L’éveil des machines\./);
+      assert.equal(await bouton.getAttribute('aria-pressed'), 'true');
+      await page.keyboard.press('Escape');
+      assert.equal(await bouton.getAttribute('aria-pressed'), 'false');
+    } else {
+      assert.deepEqual(dits, []);
+      assert.match(await page.locator('#salle-2 .lecture__etat').textContent(), /Aucune voix française/);
+    }
+    assert.deepEqual(requetes, []);
+    const { violations } = await new AxeBuilder({ page }).include('#salle-2').withTags(NORMES).analyze();
+    assert.deepEqual(violations.map((v) => v.id), []);
+    await contexte.close();
+  }
+});
