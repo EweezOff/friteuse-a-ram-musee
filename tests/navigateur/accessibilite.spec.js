@@ -271,3 +271,15 @@ test('reflow (WCAG 1.4.10) : aucune page ne défile horizontalement à 320 px de
     await contexte.close();
   }
 });
+
+test('navigation « vous êtes ici » : la salle lue est marquée aria-current, rendu conforme', async () => {
+  const { contexte, page } = await ouvrir('', { reducedMotion: 'reduce' });
+  await page.locator('#salle-3 .salle__entete').evaluate((e) => e.scrollIntoView({ block: 'start' }));
+  const courant = page.locator('#nav-salles a[aria-current="location"]');
+  await courant.waitFor();
+  assert.equal(await courant.count(), 1);
+  assert.equal(await courant.getAttribute('href'), '#salle-3');
+  const { violations } = await new AxeBuilder({ page }).include('#nav-salles').withTags(NORMES).analyze();
+  assert.deepEqual(violations.map((v) => v.id), []);
+  await contexte.close();
+});

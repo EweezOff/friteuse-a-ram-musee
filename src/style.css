@@ -125,6 +125,12 @@ main {
   border: 1px solid rgb(255 255 255 / 0.3);
   transition: background-color 0.15s, color 0.15s;
 }
+/* Salle en cours de lecture : pastille claire, encre sur papier (13:1). */
+.nav-salles a[aria-current='location'] {
+  background: var(--papier);
+  color: var(--encre);
+  font-weight: 700;
+}
 .nav-salles a:hover,
 .nav-salles a:focus-visible {
   background: #f2c14e;

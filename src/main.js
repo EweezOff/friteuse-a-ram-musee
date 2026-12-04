@@ -1,7 +1,7 @@
 import './style.css';
 import { SALLES, toutesLesOeuvres } from './catalogue.js';
 import { afficherMusee } from './rendu.js';
-import { afficherNavigation } from './navigation.js';
+import { afficherNavigation, suivreSalleCourante } from './navigation.js';
 import { construireParcours } from './visite.js';
 import { monterVisite } from './visite-ui.js';
 import { monterOpposition, stockageLocal } from './audience.js';
@@ -13,6 +13,7 @@ import { monterQuiz } from './quiz-ui.js';
 
 afficherNavigation(document, SALLES);
 afficherMusee(document, SALLES);
+suivreSalleCourante(document);
 const filtre = monterFiltre(document, document.getElementById('filtre'), SALLES);
 monterVisite(document, document.getElementById('visite-contenu'), construireParcours(SALLES));
 monterQuiz(document, document.getElementById('quiz-contenu'), QUESTIONS, toutesLesOeuvres(SALLES));
