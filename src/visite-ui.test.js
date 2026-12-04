@@ -98,6 +98,14 @@ describe('progression et ambiance de salle', () => {
     expect(pastilles()[2].classList.contains('visite__pastille--faite')).toBe(false);
   });
 
+  it('propose le quiz de sortie à la dernière étape seulement', () => {
+    expect($('.visite__fin').hidden).toBe(true);
+    pastilles()[2].click();
+    expect($('.visite__fin').hidden).toBe(false);
+    expect($('.visite__fin a').getAttribute('href')).toBe('#quiz');
+    expect($('.visite__fin').textContent).toBe('Fin de la visite. Testez vos souvenirs avec le quiz de sortie');
+  });
+
   it('saute directement à une étape par sa pastille', () => {
     pastilles()[2].click();
     expect(visite.index()).toBe(2);

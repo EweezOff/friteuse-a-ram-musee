@@ -10,6 +10,7 @@ beforeAll(async () => {
     <div id="visite-contenu"></div>
     <div id="filtre"></div>
     <div id="salles"></div>
+    <div id="quiz-contenu"></div>
     <div id="partage"></div>
     <div id="opposition-audience"></div>`;
   // Arrivée par un permalien d'œuvre.
@@ -29,6 +30,14 @@ describe('main.js', () => {
     const cibles = [...document.querySelectorAll('#nav-salles a')].map((a) => a.hash.slice(1));
     expect(cibles).toHaveLength(SALLES.length);
     for (const id of cibles) expect(document.getElementById(id)).not.toBeNull();
+  });
+
+  it('monte le quiz de sortie, dont chaque correction mène à une œuvre affichée', () => {
+    expect(document.querySelectorAll('#quiz-contenu fieldset')).toHaveLength(7);
+    document.querySelector('#quiz-contenu form').requestSubmit();
+    for (const lien of document.querySelectorAll('.quiz__correction a')) {
+      expect(document.getElementById(lien.hash.slice(1))).not.toBeNull();
+    }
   });
 
   it('démarre la visite guidée sur l’œuvre phare de la salle 1', () => {

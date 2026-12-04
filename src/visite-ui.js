@@ -70,6 +70,11 @@ export function monterVisite(doc, conteneur, parcours) {
 
   const texte = el(doc, 'p', 'visite__texte');
   const lien = el(doc, 'a', 'visite__lien', 'Voir l’œuvre dans sa salle');
+  // Dernière étape : la sortie du musée passe par le quiz.
+  const fin = el(doc, 'p', 'visite__fin', 'Fin de la visite. ');
+  const versQuiz = el(doc, 'a', '', 'Testez vos souvenirs avec le quiz de sortie');
+  versQuiz.href = '#quiz';
+  fin.append(versQuiz);
 
   const precedent = creerBouton(doc, 'Précédent', '←', 'precedent');
   const suivant = creerBouton(doc, 'Suivant', '→', 'suivant');
@@ -96,6 +101,7 @@ export function monterVisite(doc, conteneur, parcours) {
     // aria-disabled plutôt que disabled : le bouton garde le focus en bout de parcours.
     precedent.setAttribute('aria-disabled', String(index === 0));
     suivant.setAttribute('aria-disabled', String(index === parcours.length - 1));
+    fin.hidden = index !== parcours.length - 1;
   }
 
   function aller(delta) {
@@ -114,7 +120,7 @@ export function monterVisite(doc, conteneur, parcours) {
     else if (evenement.key === 'ArrowRight') aller(1);
   });
 
-  scene.append(cartel, annonce, texte, lien);
+  scene.append(cartel, annonce, texte, lien, fin);
   conteneur.replaceChildren(pastilles.liste, scene, commandes);
   afficher();
   return { index: () => index };
