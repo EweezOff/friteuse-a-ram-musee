@@ -193,9 +193,13 @@ ralenti (les fichiers sont servis depuis `dist/`) : le poids gzip est contrôlé
 
 ## Défis suivis
 
+Toutes les pièces remises, défi par défi : `docs/rendus/LISEZMOI.md`.
+
 - **Toyota TPS** : tests Vitest avec couverture LCOV (`coverage/lcov.info`, le format lu par
   SonarCloud), 100 % du code couvert sans aucune exclusion, commits petits et fréquents.
   Workflow `appeler-tps-challenge.yml` fourni par les organisateurs (ne jamais le modifier).
+  Les arrêts réels de la nuit (dont un passage du gate au rouge, 12 minutes) et leurs
+  corrections : `docs/rendus/journal-jidoka.md`.
 - **Conforme by design** : aucun cookie, polices système, pas d'embed tiers. Seule ressource
   externe : la mesure d'audience Umami Cloud (sans cookie, exemptée de consentement, avec
   opposition en un clic) ; analyse détaillée dans `docs/mesure-audience.md`. Le workflow
@@ -213,3 +217,17 @@ ralenti (les fichiers sont servis depuis `dist/`) : le poids gzip est contrôlé
 le serveur de développement et l'outillage de test, pas les fichiers de `dist/` qui seront
 servis en production. Les versions sont imposées par le défi (Vitest `^2.1.0`) ; ne lancez
 pas le serveur de dev sur un réseau non fiable.
+
+## Dépendance de production : `clsx`
+
+Le site n'avait que des dépendances de développement. Le job « Supply chain » des
+organisateurs attend au moins une dépendance de production, et l'organisateur l'a demandé
+par écrit dans [Haingue/nuitdelinfo2026#108](https://github.com/Haingue/nuitdelinfo2026/issues/108).
+Nous avons donc ajouté **une** dépendance réelle, et elle sert vraiment :
+[`clsx`](https://github.com/lukeed/clsx) 2.1.1, version épinglée, licence MIT, sans aucune
+dépendance transitive, `npm audit --omit=dev` : 0 vulnérabilité. Elle compose les classes
+conditionnelles des cartes et des salles de fiction (`src/rendu.js`) et de la correction du
+quiz (`src/quiz-ui.js`), qui étaient jusque-là des chaînes construites à la main.
+
+Vite l'intègre au bundle : elle ne fait aucun appel réseau, ne charge rien et ne traite aucune donnée.
+Coût mesuré : +385 octets sur le JavaScript du musée (environ 170 octets compressés).
