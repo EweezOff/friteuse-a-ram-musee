@@ -59,7 +59,9 @@ for (const fichier of PAGES) {
 
   test(`${nom(fichier)} : langue, landmarks et lien d'évitement`, async () => {
     const { contexte, page } = await ouvrir(fichier);
-    assert.equal(await page.getAttribute('html', 'lang'), 'fr');
+    // La version anglaise vit sous /en/ : toute autre page, la 404 comprise, est en français.
+    const langue = fichier.startsWith('en/') ? 'en' : 'fr';
+    assert.equal(await page.getAttribute('html', 'lang'), langue);
     // Les expressions anglaises sont balisées (RGAA 8.7).
     const nonBalises = await page.evaluate(() => {
       const parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -81,7 +83,8 @@ for (const fichier of PAGES) {
     await page.keyboard.press('Tab');
     const lien = page.locator('.lien-evitement');
     assert.equal(await lien.evaluate((a) => a === document.activeElement), true, 'premier arrêt');
-    assert.equal(await lien.textContent(), 'Aller au contenu');
+    const evitement = { fr: 'Aller au contenu', en: 'Skip to content' };
+    assert.equal(await lien.textContent(), evitement[langue]);
     // Visible et non recouvert (par exemple par la barre de navigation collante).
     const recouvert = await lien.evaluate((a) => {
       const { x, y, width, height } = a.getBoundingClientRect();
@@ -268,6 +271,56 @@ test('reflow (WCAG 1.4.10) : aucune page ne défile horizontalement à 320 px de
         .map((e) => e.className || e.tagName),
     );
     assert.deepEqual(debord, [], nom(fichier));
+    await contexte.close();
+  }
+});
+
+test('navigation « vous êtes ici » : la salle lue est marquée aria-current, rendu conforme', async () => {
+  const { contexte, page } = await ouvrir('', { reducedMotion: 'reduce' });
+  await page.locator('#salle-3 .salle__entete').evaluate((e) => e.scrollIntoView({ block: 'start' }));
+  const courant = page.locator('#nav-salles a[aria-current="location"]');
+  await courant.waitFor();
+  assert.equal(await courant.count(), 1);
+  assert.equal(await courant.getAttribute('href'), '#salle-3');
+  const { violations } = await new AxeBuilder({ page }).include('#nav-salles').withTags(NORMES).analyze();
+  assert.deepEqual(violations.map((v) => v.id), []);
+  await contexte.close();
+});
+
+// Chromium sans voix installée (CI) : la lecture doit prévenir sans rien lire. Avec une voix
+// locale simulée, elle lit et bascule. Dans les deux cas, aucune requête ne quitte la page.
+test('lecture audio des cartels : bouton bascule nommé, voix locale seulement, rien envoyé', async () => {
+  for (const voixInstallees of [[], [{ lang: 'fr-FR', localService: true, name: 'locale' }]]) {
+    const { contexte, page } = await ouvrir('');
+    await page.evaluate((voix) => {
+      globalThis.__dits = [];
+      speechSynthesis.getVoices = () => voix;
+      speechSynthesis.speak = (enonce) => globalThis.__dits.push(enonce.text);
+      // Un vrai énoncé n'accepte qu'une vraie SpeechSynthesisVoice : on simule les deux.
+      globalThis.SpeechSynthesisUtterance = class {
+        constructor(texte) {
+          this.text = texte;
+        }
+      };
+    }, voixInstallees);
+    const requetes = [];
+    page.on('request', (r) => requetes.push(r.url()));
+    const bouton = page.getByRole('button', { name: /^Écouter le cartel : Salle 2/ });
+    assert.equal(await bouton.getAttribute('aria-pressed'), 'false');
+    await bouton.click();
+    const dits = await page.evaluate(() => globalThis.__dits);
+    if (voixInstallees.length) {
+      assert.match(dits[0], /^Salle 2 · L’éveil des machines\./);
+      assert.equal(await bouton.getAttribute('aria-pressed'), 'true');
+      await page.keyboard.press('Escape');
+      assert.equal(await bouton.getAttribute('aria-pressed'), 'false');
+    } else {
+      assert.deepEqual(dits, []);
+      assert.match(await page.locator('#salle-2 .lecture__etat').textContent(), /Aucune voix française/);
+    }
+    assert.deepEqual(requetes, []);
+    const { violations } = await new AxeBuilder({ page }).include('#salle-2').withTags(NORMES).analyze();
+    assert.deepEqual(violations.map((v) => v.id), []);
     await contexte.close();
   }
 });

@@ -1,6 +1,6 @@
 # Registre des activités de traitement (RGPD, article 30)
 
-Site : https://eweezoff.github.io/friteuse-a-ram-musee/ — tenu le 3 décembre 2026 — à mettre
+Site : https://eweezoff.github.io/friteuse-a-ram-musee/ — tenu le 4 décembre 2026 — à mettre
 à jour à chaque changement du site (le test `src/conformite.test.js` vérifie que les pages
 publiques restent alignées sur la configuration réelle).
 
@@ -55,10 +55,15 @@ GitHub Pages, section *Data collection*). GitHub le fait pour son propre compte 
 l'équipe n'a pas accès à ces journaux. Le visiteur en est informé dans la politique de
 confidentialité (section 3).
 
-## Fiche 4 (pour mémoire) — Quiz, mémorisation de l'opposition, partage
+## Fiche 4 (pour mémoire) — Quiz, lecture audio, langue, mémorisation de l'opposition, partage
 
 - **Quiz de sortie** : corrigé dans le navigateur ; aucune réponse n'est transmise ni conservée
   (ni cookie, ni stockage local). Ce n'est pas un traitement de données personnelles.
+- **Lecture audio des cartels** : synthèse vocale du navigateur (`speechSynthesis`), limitée aux
+  voix installées sur l'appareil (`localService`) ; les voix « en ligne », qui transmettraient
+  le texte à l'éditeur du navigateur, sont écartées (testé). Le texte lu est public, rien n'est
+  envoyé ni conservé. Pas de traitement de données personnelles.
+- **Langue** : portée par l'adresse (`/en/` pour l'anglais) ; rien n'est mémorisé sur l'appareil.
 - **Clé `umami.disabled`** : écrite dans le `localStorage` du navigateur uniquement quand le
   visiteur clique sur « Ne pas être compté », supprimée par « Être de nouveau compté ». Elle ne
   quitte jamais le navigateur ; traceur exempté de consentement (conservation du choix du visiteur).

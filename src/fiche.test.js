@@ -58,9 +58,16 @@ describe('creerFiche', () => {
     const valeurs = [...fiche.querySelectorAll('dd')].map((d) => d.textContent);
     expect(termes).toEqual(['Salle', 'Année', 'Domaine', 'Nature']);
     expect(valeurs).toEqual(['3 · Confiance', '2016', 'Sécurité', 'fait vérifié']);
-    const sourcee = creerFiche(document, { ...oeuvre, source: 'Règlement (UE) 2016/679' }, salle);
+    const une = [{ titre: 'Règlement (UE) 2016/679', url: 'https://eur-lex.europa.eu/x', preuve: 'p' }];
+    const sourcee = creerFiche(document, { ...oeuvre, sources: une }, salle);
     expect(sourcee.querySelector('dt:last-of-type').textContent).toBe('Source');
-    expect(sourcee.querySelector('dd:last-of-type').textContent).toBe('Règlement (UE) 2016/679');
+    const lien = sourcee.querySelector('dd:last-of-type li a');
+    expect(lien.textContent).toBe('Règlement (UE) 2016/679');
+    expect(lien.getAttribute('href')).toBe('https://eur-lex.europa.eu/x');
+    const deux = creerFiche(document, { ...oeuvre, sources: [...une, { ...une[0], titre: 'Autre' }] }, salle);
+    expect(deux.querySelector('dt:last-of-type').textContent).toBe('Sources');
+    expect(deux.querySelectorAll('.fiche__sources li')).toHaveLength(2);
+    expect(creerFiche(document, { ...oeuvre, sources: [] }, salle).querySelector('.fiche__sources')).toBeNull();
     const fiction = creerFiche(document, { ...oeuvre, fiction: true }, salle);
     expect(fiction.querySelectorAll('dd')[3].textContent).toBe('projection fictive');
   });

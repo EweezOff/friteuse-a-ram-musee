@@ -5,12 +5,27 @@ import { readFileSync } from 'node:fs';
 import { CLE_OPPOSITION } from './audience.js';
 import { URL_SITE } from './partage.js';
 import { ID_SITE_UMAMI } from './reseau.js';
-import { SALLES } from './catalogue.js';
+import { SALLES, toutesLesOeuvres } from './catalogue.js';
 
 const lire = (fichier) => readFileSync(new URL(`../${fichier}`, import.meta.url), 'utf8');
-const PAGES = ['index.html', 'mentions-legales.html', 'confidentialite.html', '404.html'];
-// La 404 peut être servie à n'importe quelle profondeur : ses liens internes sont absolus.
-const racine = (fichier) => (fichier === '404.html' ? new URL(URL_SITE).pathname : './');
+const PAGES = [
+  'index.html',
+  'mentions-legales.html',
+  'confidentialite.html',
+  '404.html',
+  'a-propos.html',
+  'en/index.html',
+  'en/legal-notice.html',
+  'en/privacy.html',
+  'en/about.html',
+];
+// Liens du pied de page vers les pages légales de la même langue. La 404 peut être servie à
+// n'importe quelle profondeur : ses liens internes sont absolus.
+const liensLegaux = (fichier) => {
+  if (fichier.startsWith('en/')) return ['./about.html', './legal-notice.html', './privacy.html'];
+  const racine = fichier === '404.html' ? new URL(URL_SITE).pathname : './';
+  return [`${racine}a-propos.html`, `${racine}mentions-legales.html`, `${racine}confidentialite.html`];
+};
 const ID_SITE = ID_SITE_UMAMI;
 const STATS = 'https://cloud.umami.is/share/gMPPSMbhRuIJoFBV';
 const politique = lire('confidentialite.html');
@@ -33,18 +48,60 @@ describe.each(PAGES)('%s', (fichier) => {
     const sources = [...html.matchAll(/<(?:script|img|iframe)[^>]*\ssrc="([^"]+)"/g)].map(
       (m) => m[1],
     );
-    const feuilles = [...html.matchAll(/<link[^>]*\shref="([^"]+)"/g)].map((m) => m[1]);
+    // <link rel="alternate"> ne fait que désigner l'autre langue : le navigateur ne le charge pas.
+    const feuilles = [...html.matchAll(/<link[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((balise) => !balise.includes('rel="alternate"'))
+      .map((balise) => /\shref="([^"]+)"/.exec(balise)[1]);
     const externes = [...sources, ...feuilles].filter((u) => /^(https?:)?\/\//.test(u));
     expect(externes).toEqual(['https://cloud.umami.is/script.js']);
     expect(html).not.toMatch(/<iframe/);
   });
 
-  it('donne accès aux statistiques, à l’opposition et aux pages légales', () => {
+  it('donne accès aux statistiques, à l’opposition, à la page « à propos » et aux pages légales', () => {
     expect(html).toContain(STATS);
     expect(html).toContain('id="opposition-audience"');
-    expect(html).toContain(`href="${racine(fichier)}mentions-legales.html"`);
-    expect(html).toContain(`href="${racine(fichier)}confidentialite.html"`);
+    for (const lien of liensLegaux(fichier)) expect(html).toContain(`href="${lien}"`);
     expect(html).toContain('<meta name="referrer" content="no-referrer" />');
+  });
+});
+
+// Chaque page existe dans les deux langues : [français, anglais], chemins depuis la racine du site.
+const PAIRES = [
+  ['', 'en/'],
+  ['mentions-legales.html', 'en/legal-notice.html'],
+  ['confidentialite.html', 'en/privacy.html'],
+  ['a-propos.html', 'en/about.html'],
+];
+const fichierDe = (chemin) => (chemin === '' || chemin.endsWith('/') ? `${chemin}index.html` : chemin);
+
+describe.each(PAIRES)('versions française et anglaise de « %s »', (francais, anglais) => {
+  const fr = lire(fichierDe(francais));
+  const en = lire(fichierDe(anglais));
+  const alternatives = (html) =>
+    [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)].map((m) => [m[1], m[2]]);
+
+  it('déclarent leur langue sur <html>', () => {
+    expect(fr).toMatch(/^<!doctype html>\s*<html lang="fr">/);
+    expect(en).toMatch(/^<!doctype html>\s*<html lang="en">/);
+  });
+
+  it('s’annoncent l’une l’autre par hreflang, le français servant par défaut', () => {
+    const attendu = [
+      ['fr', `${URL_SITE}${francais}`],
+      ['en', `${URL_SITE}${anglais}`],
+      ['x-default', `${URL_SITE}${francais}`],
+    ];
+    expect(alternatives(fr)).toEqual(attendu);
+    expect(alternatives(en)).toEqual(attendu);
+  });
+
+  it('proposent un sélecteur de langue : un lien étiqueté dans la langue de sa cible', () => {
+    const versAnglais = new URL(anglais, URL_SITE).pathname.slice(new URL(URL_SITE).pathname.length);
+    expect(fr).toContain('<nav class="langue" aria-label="Langue">');
+    expect(fr).toContain(`<a href="./${versAnglais}" hreflang="en" lang="en">English</a>`);
+    expect(en).toContain('<nav class="langue" aria-label="Language">');
+    expect(en).toContain(`<a href="../${francais}" hreflang="fr" lang="fr">Français</a>`);
   });
 });
 
@@ -192,6 +249,14 @@ describe('registre docs/registre-traitements.md', () => {
     expect(mentions).toContain('88 Colin P. Kelly Jr. Street');
   });
 
+  it('décrit la lecture audio comme le fait le code : voix installées seulement, rien envoyé', () => {
+    const code = lire('src/lecture.js');
+    expect(code).toContain('v.localService');
+    expect(registre).toContain('`localService`');
+    expect(politique).toContain('une voix installée sur votre appareil');
+    expect(lire('en/privacy.html')).toContain('a voice installed on your device');
+  });
+
   it('déclare le traitement des issues, que la politique annonce aussi', () => {
     expect(registre).toContain('Réponse aux demandes');
     expect(politique).toContain('pseudonyme GitHub');
@@ -278,5 +343,22 @@ describe('anonymat LCEN (art. 1-1, II) : énoncé sans être revendiqué', () =>
     expect(dossier).toContain('nous ne pouvons pas affirmer que GitHub détient');
     expect(dossier).toContain('choix assumé');
     expect(dossier).toContain('projet étudiant');
+  });
+});
+
+describe('pages « à propos »', () => {
+  const oeuvres = toutesLesOeuvres(SALLES);
+  const sources = oeuvres.flatMap((o) => o.sources).length;
+  const fictions = oeuvres.filter((o) => o.fiction).length;
+
+  it('donnent les chiffres du catalogue, en français comme en anglais', () => {
+    const fr = lire('a-propos.html');
+    const en = lire('en/about.html');
+    expect(fr).toContain(`${SALLES.length} salles et ${oeuvres.length} œuvres`);
+    expect(fr).toContain(`dont ${fictions} fictions`);
+    expect(fr).toContain(`${sources} sources primaires`);
+    expect(en).toContain(`${SALLES.length} rooms and ${oeuvres.length} exhibits`);
+    expect(en).toContain(`including ${fictions} labelled fictions`);
+    expect(en).toContain(`${sources} primary sources`);
   });
 });

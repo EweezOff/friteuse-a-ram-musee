@@ -72,6 +72,23 @@ html {
   margin: 0.25rem 0;
   font-size: clamp(1.8rem, 5vw, 3rem);
 }
+/* Sélecteur de langue : un simple lien vers la même page dans l'autre langue, en haut à droite
+   du bandeau ; le texte de l'entête reste centré en dessous sur petit écran. */
+.entete {
+  position: relative;
+}
+.langue {
+  text-align: right;
+  margin: -1.5rem 0 0.5rem;
+}
+.langue a {
+  color: var(--papier);
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+}
+.entete--page .langue {
+  margin-top: -0.5rem;
+}
 .surtitre {
   margin: 0;
   letter-spacing: 0.2em;
@@ -124,6 +141,12 @@ main {
   text-decoration: none;
   border: 1px solid rgb(255 255 255 / 0.3);
   transition: background-color 0.15s, color 0.15s;
+}
+/* Salle en cours de lecture : pastille claire, encre sur papier (13:1). */
+.nav-salles a[aria-current='location'] {
+  background: var(--papier);
+  color: var(--encre);
+  font-weight: 700;
 }
 .nav-salles a:hover,
 .nav-salles a:focus-visible {
@@ -430,6 +453,9 @@ main {
   padding: 0 0 0 1.5rem;
   border-left: 3px solid var(--accent);
   display: grid;
+  /* Colonne bornée à la largeur disponible : sans cela, la piste implicite grandit jusqu'au mot
+     le plus long d'une carte et la page déborde sur petit écran (WCAG 1.4.10). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 .salle--fiction .frise {
@@ -492,7 +518,8 @@ main {
 }
 .fiche__infos {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  /* minmax(0, 1fr) et non 1fr : la colonne des valeurs peut rétrécir sous son mot le plus long. */
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.15rem 1rem;
   margin: 0.75rem 0;
 }
@@ -501,6 +528,15 @@ main {
 }
 .fiche__infos dd {
   margin: 0;
+}
+/* Sources alignées sur la colonne des valeurs, une par ligne. Les puces restent : sans elles,
+   Safari et VoiceOver n'annoncent plus la liste comme une liste. */
+.fiche__sources {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.fiche__sources li + li {
+  margin-top: 0.25rem;
 }
 .fiche__permalien {
   margin: 0 0 0.5rem;
@@ -663,4 +699,33 @@ main {
     width: 36px;
     height: 36px;
   }
+}
+
+/* Lecture à voix haute du cartel : bouton bascule ; l'icône (lecture ▶, arrêt ■) suit
+   aria-pressed, le libellé ne change pas. */
+.lecture__bouton {
+  margin-top: 0.5rem;
+  font: inherit;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.lecture__icone::before {
+  content: '▶ ';
+}
+.lecture__bouton[aria-pressed='true'] .lecture__icone::before {
+  content: '■ ';
+}
+.lecture__bouton[aria-pressed='true'] {
+  background: var(--encre);
+  border-color: var(--encre);
+  color: #fff;
+}
+.lecture__etat:not(:empty) {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
 }

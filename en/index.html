@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The museum of digital and AI achievements, from 2006 to 2046." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Même page en français : la langue est dans l'adresse, rien n'est mémorisé. -->
+    <link rel="alternate" hreflang="fr" href="https://eweezoff.github.io/friteuse-a-ram-musee/" />
+    <link rel="alternate" hreflang="en" href="https://eweezoff.github.io/friteuse-a-ram-musee/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://eweezoff.github.io/friteuse-a-ram-musee/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:site_name" content="Museum of digital and AI achievements" />
+    <meta property="og:title" content="Museum of digital and AI achievements (2006-2046)" />
+    <meta
+      property="og:description"
+      content="Five rooms, sixteen exhibits: forty years of digital and AI, from the cloud to Wing 2046 of openly declared fictions."
+    />
+    <meta property="og:url" content="https://eweezoff.github.io/friteuse-a-ram-musee/en/" />
+    <meta property="og:image" content="https://eweezoff.github.io/friteuse-a-ram-musee/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Museum of digital and AI achievements, 2006 → 2046: a timeline of five rooms (picture in French)."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1d2a44" />
+    <!-- Mesure d'audience Umami Cloud, sans cookie, réglée comme la version française :
+         voir en/privacy.html. -->
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="4fb233ce-367c-4636-938e-11e178a64a77"
+      data-do-not-track="true"
+      data-domains="eweezoff.github.io"
+      data-exclude-search="true"
+      data-exclude-hash="true"
+    ></script>
+    <title>Museum of digital and AI achievements (2006-2046)</title>
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Skip to content</a>
+
+    <header class="entete">
+      <!-- Sélecteur de langue : un simple lien vers la même page dans l'autre langue,
+           étiqueté dans la langue de sa cible (lang, hreflang). Le script y ajoute l'ancre
+           courante ; rien n'est mémorisé. -->
+      <nav class="langue" aria-label="Language">
+        <a href="../" hreflang="fr" lang="fr">Français</a>
+      </nav>
+      <p class="surtitre">Nuit de l'Info 2026</p>
+      <h1>Museum of digital and AI achievements</h1>
+      <p class="periode"><span id="annee-debut">2006</span> → <span id="annee-fin">2046</span></p>
+    </header>
+
+    <!-- Navigation, visite, filtre, salles et quiz sont remplis par src/main-en.js à partir
+         du catalogue : le HTML ne porte que le squelette et les textes fixes. -->
+    <nav id="nav-salles" class="nav-salles" aria-label="Museum rooms"></nav>
+
+    <main id="contenu" tabindex="-1">
+      <section aria-labelledby="titre-intro" class="intro">
+        <h2 id="titre-intro">Welcome</h2>
+        <p>
+          From the cloud to generative AI, from HTTPS for everyone to the end of the password: five
+          rooms for forty years of digital technology. The last one, <strong>Wing 2046</strong>,
+          shows <strong>fictions</strong>: a possible future, not yet written.
+        </p>
+      </section>
+
+      <section id="visite" class="visite" aria-labelledby="titre-visite">
+        <h2 id="titre-visite">Guided tour</h2>
+        <p class="visite__aide">One flagship exhibit per room: step dots, buttons or the ← → keys.</p>
+        <div id="visite-contenu"></div>
+      </section>
+
+      <section class="filtre" aria-labelledby="titre-filtre">
+        <h2 id="titre-filtre">Filter by field</h2>
+        <div id="filtre"></div>
+      </section>
+
+      <div id="salles"></div>
+
+      <section id="quiz" class="quiz" aria-labelledby="titre-quiz">
+        <h2 id="titre-quiz">Exit quiz</h2>
+        <p class="quiz__aide">
+          Seven questions to check what you remember from the tour. Everything happens in your
+          browser: your answers are neither saved nor sent.
+        </p>
+        <div id="quiz-contenu"></div>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <section class="partage" aria-labelledby="titre-partage">
+        <h2 id="titre-partage" class="partage__titre">Share the museum</h2>
+        <div id="partage"></div>
+      </section>
+      <p>
+        Anonymous, cookie-free audience measurement (Umami) ·
+        <a href="https://cloud.umami.is/share/gMPPSMbhRuIJoFBV">public statistics</a>
+      </p>
+      <!-- Bouton « Don’t count me » : écrit la clé umami.disabled, voir la
+           politique de confidentialité. -->
+      <div id="opposition-audience" class="opposition"></div>
+      <p class="pied__liens">
+        <a href="./about.html">About</a> ·
+        <a href="./legal-notice.html">Legal notice</a> ·
+        <a href="./privacy.html">Privacy policy</a>
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main-en.js"></script>
+  </body>
+</html>

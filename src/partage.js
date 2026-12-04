@@ -2,24 +2,25 @@
 // un réseau social tant que l'internaute ne clique pas, et la page n'envoie pas de référent
 // (meta referrer « no-referrer »).
 import { texteCache } from './dom.js';
+import { TEXTES, URL_SITE } from './textes.js';
 
-export const URL_SITE = 'https://eweezoff.github.io/friteuse-a-ram-musee/';
-export const TEXTE_PARTAGE = 'Musée des réussites du numérique et de l’IA (2006-2046)';
+export { URL_SITE };
+export const TEXTE_PARTAGE = TEXTES.fr.textePartage;
 
 // URL canonique (et non location.href) : on ne partage jamais une adresse locale ou Docker.
-export function liensDePartage(url, texte) {
+export function liensDePartage(url, texte, t = TEXTES.fr) {
   const enc = encodeURIComponent;
   return [
     {
-      libelle: 'Partager sur Bluesky',
+      libelle: t.partage.bluesky,
       href: `https://bsky.app/intent/compose?text=${enc(`${texte} ${url}`)}`,
     },
     {
-      libelle: 'Partager sur LinkedIn',
+      libelle: t.partage.linkedin,
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`,
     },
     {
-      libelle: 'Envoyer par courriel',
+      libelle: t.partage.courriel,
       href: `mailto:?subject=${enc(texte)}&body=${enc(url)}`,
     },
   ];

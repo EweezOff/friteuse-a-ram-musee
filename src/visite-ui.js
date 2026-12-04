@@ -1,6 +1,7 @@
 import { deplacer, libelleEtape } from './visite.js';
 import { el } from './dom.js';
 import { creerEmbleme } from './scenographie.js';
+import { TEXTES } from './textes.js';
 
 // La flèche est décorative : masquée aux lecteurs d'écran, qui ne lisent que le libellé.
 function creerBouton(doc, libelle, fleche, direction) {
@@ -15,13 +16,13 @@ function creerBouton(doc, libelle, fleche, direction) {
 
 // Progression visible : une pastille par étape, cliquable. L'étape courante porte
 // aria-current="step" ; les étapes déjà vues sont marquées « faites » (visuel seulement).
-function creerPastilles(doc, parcours, allerA) {
+function creerPastilles(doc, parcours, allerA, t) {
   const liste = el(doc, 'ol', 'visite__etapes');
-  liste.setAttribute('aria-label', 'Étapes de la visite');
+  liste.setAttribute('aria-label', t.visite.etapes);
   const boutons = parcours.map(({ salle }, i) => {
     const bouton = el(doc, 'button', 'visite__pastille', String(salle.numero));
     bouton.type = 'button';
-    bouton.setAttribute('aria-label', `Étape ${i + 1} : salle ${salle.numero}, ${salle.titre}`);
+    bouton.setAttribute('aria-label', t.visite.pastille(i, salle));
     bouton.addEventListener('click', () => allerA(i));
     const li = el(doc, 'li', '');
     li.append(bouton);
@@ -49,7 +50,7 @@ export function animerEntree(doc, scene, sens) {
 // flèches ← → quand le focus est dans la visite. Chaque étape entre dans l'ambiance de sa
 // salle (couleur, emblème, cartel) avec une transition coupée si l'on réduit les animations.
 // Renvoie l'index courant (lecture).
-export function monterVisite(doc, conteneur, parcours) {
+export function monterVisite(doc, conteneur, parcours, t = TEXTES.fr) {
   if (parcours.length === 0) {
     conteneur.hidden = true;
     return { index: () => 0 };
@@ -69,20 +70,20 @@ export function monterVisite(doc, conteneur, parcours) {
   const scene = el(doc, 'div', 'visite__scene');
 
   const texte = el(doc, 'p', 'visite__texte');
-  const lien = el(doc, 'a', 'visite__lien', 'Voir l’œuvre dans sa salle');
+  const lien = el(doc, 'a', 'visite__lien', t.visite.lien);
   // Dernière étape : la sortie du musée passe par le quiz.
-  const fin = el(doc, 'p', 'visite__fin', 'Fin de la visite. ');
-  const versQuiz = el(doc, 'a', '', 'Testez vos souvenirs avec le quiz de sortie');
+  const fin = el(doc, 'p', 'visite__fin', t.visite.fin);
+  const versQuiz = el(doc, 'a', '', t.visite.versQuiz);
   versQuiz.href = '#quiz';
   fin.append(versQuiz);
 
-  const precedent = creerBouton(doc, 'Précédent', '←', 'precedent');
-  const suivant = creerBouton(doc, 'Suivant', '→', 'suivant');
+  const precedent = creerBouton(doc, t.visite.precedent, '←', 'precedent');
+  const suivant = creerBouton(doc, t.visite.suivant, '→', 'suivant');
   const commandes = el(doc, 'div', 'visite__commandes');
   commandes.append(precedent, suivant);
 
   let index = 0;
-  const pastilles = creerPastilles(doc, parcours, (i) => aller(i - index));
+  const pastilles = creerPastilles(doc, parcours, (i) => aller(i - index), t);
 
   function afficher() {
     const { salle, oeuvre } = parcours[index];
@@ -94,7 +95,7 @@ export function monterVisite(doc, conteneur, parcours) {
       else bouton.removeAttribute('aria-current');
       bouton.classList.toggle('visite__pastille--faite', i < index);
     });
-    etape.textContent = `${libelleEtape(index, parcours.length)} · Salle ${salle.numero} · ${salle.titre}`;
+    etape.textContent = `${libelleEtape(index, parcours.length, t)} · ${t.salle(salle.numero, salle.titre)}`;
     titre.textContent = oeuvre.titre;
     texte.textContent = oeuvre.texte;
     lien.href = `#oeuvre-${oeuvre.id}`;

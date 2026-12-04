@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The project, the team, the challenges taken up and the technical choices behind the Museum of digital and AI achievements." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang="fr" href="https://eweezoff.github.io/friteuse-a-ram-musee/a-propos.html" />
+    <link rel="alternate" hreflang="en" href="https://eweezoff.github.io/friteuse-a-ram-musee/en/about.html" />
+    <link rel="alternate" hreflang="x-default" href="https://eweezoff.github.io/friteuse-a-ram-musee/a-propos.html" />
+    <!-- Mesure d'audience Umami Cloud, sans cookie : voir privacy.html. -->
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="4fb233ce-367c-4636-938e-11e178a64a77"
+      data-do-not-track="true"
+      data-domains="eweezoff.github.io"
+      data-exclude-search="true"
+      data-exclude-hash="true"
+    ></script>
+    <title>About · Museum of digital and AI achievements</title>
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Skip to content</a>
+
+    <header class="entete entete--page">
+      <nav class="langue" aria-label="Language">
+        <a href="../a-propos.html" hreflang="fr" lang="fr">Français</a>
+      </nav>
+      <p class="surtitre">Museum of digital and AI achievements</p>
+      <h1>About the museum</h1>
+      <p><a class="retour" href="./">← Back to the museum</a></p>
+    </header>
+
+    <main id="contenu" tabindex="-1" class="texte-legal">
+      <p class="resume">
+        An online museum built in one night by the student team <strong>“Friteuse à RAM”</strong>
+        for the Nuit de l'Info 2026, on the theme “the museum of humanity’s achievements,
+        2006-2046”.
+      </p>
+
+      <h2>The museum in numbers</h2>
+      <ul>
+        <li>5 rooms and 16 exhibits, from 2006 to 2046, including 4 labelled fictions in Wing 2046.</li>
+        <li>27 primary sources cited, each checked online: the address answers and contains the excerpt backing the label.</li>
+        <li>2 languages, French and English, with the same facts and the same sources.</li>
+        <li>A guided tour, a field filter, an exit quiz and reading aloud of the room texts.</li>
+      </ul>
+
+      <h2>The challenges taken up</h2>
+      <dl>
+        <dt>Toyota: built-in quality</dt>
+        <dd>
+          Every push passes the SonarCloud Quality Gate: 100% of the code covered by tests,
+          without any exclusion, no bug, no vulnerability, no duplication. Small, regular
+          commits throughout the night.
+        </dd>
+        <dt>Compliant by design</dt>
+        <dd>
+          No cookie, no account, no third-party content. Audience measurement is anonymous and
+          can be refused in one click. A Chromium test fails if the site contacts any domain
+          other than the audience measurement one, and a consistency test fails if the
+          <a href="./privacy.html">privacy policy</a> no longer describes the code.
+        </dd>
+        <dt>The RAM shortage drama</dt>
+        <dd>
+          A Docker image built without Internet access, from nothing (<code>FROM scratch</code>):
+          a web server cut down to the essentials plus the site, about 188 KB in all.
+        </dd>
+        <dt>Accessibility</dt>
+        <dd>
+          WCAG 2.2 level AA checked on every push by axe-core in Chromium on every page; usable
+          with a keyboard or a screen reader, readable at 320 px wide, animations off for
+          those who reduce motion.
+        </dd>
+      </dl>
+
+      <h2>The technical choices</h2>
+      <ul>
+        <li>HTML, CSS and JavaScript without a framework, built by Vite: the French home page weighs under 18 KB compressed.</li>
+        <li>All content comes from a single catalogue, rendered without <code>innerHTML</code>: no injection possible.</li>
+        <li>The English version only translates the words: years, sources and right answers come from the French catalogue.</li>
+        <li>Reading aloud only uses voices installed on the device: nothing is sent.</li>
+        <li>Over 250 tests: unit (Vitest), browser (Playwright and axe-core), Docker container.</li>
+      </ul>
+
+      <h2>The source code</h2>
+      <p>
+        It is public, with its full history:
+        <a href="https://github.com/EweezOff/friteuse-a-ram-musee">https://github.com/EweezOff/friteuse-a-ram-musee</a>.
+      </p>
+    </main>
+
+    <footer class="pied">
+      <p>
+        Anonymous, cookie-free audience measurement (Umami) ·
+        <a href="https://cloud.umami.is/share/gMPPSMbhRuIJoFBV">public statistics</a>
+      </p>
+      <div id="opposition-audience" class="opposition"></div>
+      <p class="pied__liens">
+        <a href="./about.html">About</a> ·
+        <a href="./legal-notice.html">Legal notice</a> ·
+        <a href="./privacy.html">Privacy policy</a>
+      </p>
+    </footer>
+
+    <script type="module" src="/src/pages.js"></script>
+  </body>
+</html>

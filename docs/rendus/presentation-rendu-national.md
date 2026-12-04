@@ -17,10 +17,29 @@ cinquième salle, l'aile 2046, expose quatre projections plausibles, ancrées da
 tendances réelles et signalées comme fictions par un badge : on ne confond jamais le vrai et
 l'imaginé. Une visite guidée mène d'une œuvre phare à l'autre, salle par salle, avec sa
 progression visible, et se termine par un quiz de sortie corrigé dans le navigateur, sans
-rien enregistrer. Un filtre trie par domaine, chaque œuvre a sa fiche, sa source et son lien
-permanent à partager. Le musée se visite au clavier comme au lecteur d'écran, ne pose aucun
+rien enregistrer. Un filtre trie par domaine, chaque œuvre a sa fiche, ses sources vérifiées
+en ligne et son lien permanent à partager. Le musée est ouvert à toutes et tous : il existe en
+français et en anglais, ses cartels se lisent à voix haute avec une voix installée sur
+l'appareil (rien n'est envoyé), il se visite au clavier comme au lecteur d'écran, ne pose aucun
 cookie, et compte ses visiteurs sans les suivre. Il tient dans une image Docker de moins de
 200 Ko, construite sans Internet.
+
+## Captures
+
+Prises dans Chromium sur le site construit (1280 × 800, mobile 390 × 844), dans
+`docs/rendus/captures/` :
+
+| Capture | Ce qu'elle montre |
+| --- | --- |
+| `01-accueil.png` | L'entrée du musée, le sélecteur de langue et la visite guidée. |
+| `02-visite-guidee.png` | Une étape de la visite : pastilles de progression, cartel et emblème de la salle. |
+| `03-salle-et-fiche.png` | Une fiche ouverte par permalien : sources, lien permanent, partage. |
+| `04-aile-2046-fiction.png` | L'aile 2046, ses fictions signalées et la lecture audio du cartel. |
+| `05-quiz-corrige.png` | Le quiz de sortie corrigé, chaque correction menant à son œuvre. |
+| `06-version-anglaise.png` | La version anglaise, sous `/en/`. |
+| `07-mobile.png` | L'accueil sur téléphone. |
+| `08-confidentialite.png` | La politique de confidentialité. |
+| `09-a-propos.png` | La page « à propos » : équipe, défis relevés, choix techniques. |
 
 ## Choix techniques
 
@@ -29,6 +48,9 @@ cookie, et compte ses visiteurs sans les suivre. Il tient dans une image Docker 
 | Emblèmes SVG dessinés à la main, construits par le script en `currentColor` | Une identité par salle pour quelques centaines d'octets, sans image ni ressource externe. |
 | Transitions par l'API Web Animations, coupées sous `prefers-reduced-motion` | Une visite vivante, sans gêner les personnes sensibles au mouvement. |
 | Quiz en boutons radio natifs, chaque bonne réponse étayée par le catalogue (test) | Accessible sans effort, et incapable de contredire le musée. |
+| Version anglaise sous `/en/`, `hreflang`, sélecteur de langue en simple lien | La langue est dans l'adresse : rien à mémoriser, chaque page est partageable dans sa langue. |
+| Catalogue anglais construit à partir du français (seuls les mots changent) | Mêmes années, mêmes sources, mêmes bonnes réponses : une traduction ne peut pas dire autre chose. |
+| Lecture audio par `speechSynthesis`, voix locales seulement | Accessible sans service tiers : les voix « en ligne » enverraient le texte, elles sont écartées. |
 | Budget de performance testé (poids gzip, LCP, CLS, temps de blocage, DOM) | Le site reste léger : un ajout trop lourd fait échouer le build. |
 | HTML, CSS et JavaScript sans framework, Vite pour le build | Un site de contenu n'a pas besoin de plus ; moins de 10 Ko de JavaScript compressé pour l'accueil. |
 | Contenu dans `src/catalogue.js`, rendu par le DOM (`textContent`) | Une seule source de vérité, aucun `innerHTML` : pas d'injection possible. |

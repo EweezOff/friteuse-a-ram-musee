@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Le projet, l'équipe, les défis relevés et les choix techniques du Musée des réussites du numérique et de l'IA." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang="fr" href="https://eweezoff.github.io/friteuse-a-ram-musee/a-propos.html" />
+    <link rel="alternate" hreflang="en" href="https://eweezoff.github.io/friteuse-a-ram-musee/en/about.html" />
+    <link rel="alternate" hreflang="x-default" href="https://eweezoff.github.io/friteuse-a-ram-musee/a-propos.html" />
+    <!-- Mesure d'audience Umami Cloud, sans cookie : voir confidentialite.html.
+         data-do-not-track : respecte le réglage « Do Not Track » du navigateur.
+         data-domains : ne compte que le site public (ni local, ni conteneur Docker).
+         data-exclude-search / data-exclude-hash : ni paramètres ni ancres dans l'URL envoyée. -->
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="4fb233ce-367c-4636-938e-11e178a64a77"
+      data-do-not-track="true"
+      data-domains="eweezoff.github.io"
+      data-exclude-search="true"
+      data-exclude-hash="true"
+    ></script>
+    <title>À propos · Musée des réussites du numérique et de l'IA</title>
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="entete entete--page">
+      <nav class="langue" aria-label="Langue">
+        <a href="./en/about.html" hreflang="en" lang="en">English</a>
+      </nav>
+      <p class="surtitre">Musée des réussites du numérique et de l'IA</p>
+      <h1>À propos du musée</h1>
+      <p><a class="retour" href="./index.html">← Retour au musée</a></p>
+    </header>
+
+    <main id="contenu" tabindex="-1" class="texte-legal">
+      <p class="resume">
+        Un musée en ligne conçu en une nuit par l'équipe étudiante <strong>« Friteuse à RAM »</strong>
+        pour la Nuit de l'Info 2026, sur le sujet « le musée des réussites de l'Humanité,
+        2006-2046 ».
+      </p>
+
+      <h2>Le musée en chiffres</h2>
+      <ul>
+        <li>5 salles et 16 œuvres, de 2006 à 2046, dont 4 fictions signalées dans l'aile 2046.</li>
+        <li>27 sources primaires citées, chacune vérifiée en ligne : l'adresse répond et contient l'extrait qui étaye le cartel.</li>
+        <li>2 langues, français et anglais, avec les mêmes faits et les mêmes sources.</li>
+        <li>Une visite guidée, un filtre par domaine, un quiz de sortie et la lecture à voix haute des cartels.</li>
+      </ul>
+
+      <h2>Les défis relevés</h2>
+      <dl>
+        <dt>Toyota : la qualité intégrée</dt>
+        <dd>
+          Chaque push passe le Quality Gate de SonarCloud : 100 % du code couvert par les tests,
+          sans aucune exclusion, aucun bug, aucune vulnérabilité, aucune duplication. Des commits
+          petits et réguliers, tout au long de la nuit.
+        </dd>
+        <dt>Conforme by design</dt>
+        <dd>
+          Aucun cookie, aucun compte, aucun contenu tiers. La mesure d'audience est anonyme et
+          se refuse en un clic. Un test Chromium échoue si le site contacte un autre domaine que
+          celui de la mesure d'audience, et un test de cohérence échoue si la
+          <a href="./confidentialite.html">politique de confidentialité</a> ne décrit plus le code.
+        </dd>
+        <dt>Le dRAMe de la pénurie</dt>
+        <dd>
+          Une image Docker construite sans accès à Internet, à partir de rien
+          (<code>FROM scratch</code>) : un serveur web réduit à l'essentiel et le site, environ
+          188 Ko au total.
+        </dd>
+        <dt>Accessibilité</dt>
+        <dd>
+          WCAG 2.2 niveau AA vérifié à chaque push par axe-core dans Chromium sur toutes les
+          pages ; visite au clavier comme au lecteur d'écran, contenu lisible à 320 px de large,
+          animations coupées pour qui les réduit.
+        </dd>
+      </dl>
+
+      <h2>Les choix techniques</h2>
+      <ul>
+        <li>HTML, CSS et JavaScript sans framework, construits par Vite : l'accueil pèse moins de 18 Ko compressés.</li>
+        <li>Tout le contenu vient d'un seul catalogue, rendu sans <code>innerHTML</code> : aucune injection possible.</li>
+        <li>La version anglaise ne traduit que les mots : années, sources et bonnes réponses viennent du catalogue français.</li>
+        <li>La lecture à voix haute n'utilise que les voix installées sur l'appareil : rien n'est envoyé.</li>
+        <li>Plus de 250 tests : unitaires (Vitest), navigateur (Playwright et axe-core), conteneur Docker.</li>
+      </ul>
+
+      <h2>Le code source</h2>
+      <p>
+        Il est public, avec son historique complet :
+        <a href="https://github.com/EweezOff/friteuse-a-ram-musee">https://github.com/EweezOff/friteuse-a-ram-musee</a>.
+      </p>
+    </main>
+
+    <footer class="pied">
+      <p>
+        Mesure d'audience anonyme et sans cookie (Umami) ·
+        <a href="https://cloud.umami.is/share/gMPPSMbhRuIJoFBV">statistiques publiques</a>
+      </p>
+      <div id="opposition-audience" class="opposition"></div>
+      <p class="pied__liens">
+        <a href="./a-propos.html">À propos</a> ·
+        <a href="./mentions-legales.html">Mentions légales</a> ·
+        <a href="./confidentialite.html">Politique de confidentialité</a>
+      </p>
+    </footer>
+
+    <script type="module" src="/src/pages.js"></script>
+  </body>
+</html>

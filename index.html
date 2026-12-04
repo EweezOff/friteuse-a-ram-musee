@@ -6,10 +6,15 @@
     <meta name="description" content="Le musée des réussites du numérique et de l'IA, de 2006 à 2046." />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Même page en anglais : la langue est dans l'adresse, rien n'est mémorisé. -->
+    <link rel="alternate" hreflang="fr" href="https://eweezoff.github.io/friteuse-a-ram-musee/" />
+    <link rel="alternate" hreflang="en" href="https://eweezoff.github.io/friteuse-a-ram-musee/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://eweezoff.github.io/friteuse-a-ram-musee/" />
     <!-- Aperçu de partage (Open Graph) : simples métadonnées lues par les réseaux quand on y
          colle le lien. L'image est hébergée par le site, le visiteur ne charge rien de plus. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_GB" />
     <meta property="og:site_name" content="Musée des réussites du numérique et de l'IA" />
     <meta property="og:title" content="Musée des réussites du numérique et de l'IA (2006-2046)" />
     <meta
@@ -45,11 +50,19 @@
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
     <header class="entete">
+      <!-- Sélecteur de langue : un simple lien vers la même page dans l'autre langue,
+           étiqueté dans la langue de sa cible (lang, hreflang). Le script y ajoute l'ancre
+           courante ; rien n'est mémorisé. -->
+      <nav class="langue" aria-label="Langue">
+        <a href="./en/" hreflang="en" lang="en">English</a>
+      </nav>
       <p class="surtitre">Nuit de l'Info 2026</p>
       <h1>Musée des réussites du numérique et de l'IA</h1>
       <p class="periode"><span id="annee-debut">2006</span> → <span id="annee-fin">2046</span></p>
     </header>
 
+    <!-- Navigation, visite, filtre, salles et quiz sont remplis par src/main.js à partir
+         du catalogue : le HTML ne porte que le squelette et les textes fixes. -->
     <nav id="nav-salles" class="nav-salles" aria-label="Salles du musée"></nav>
 
     <main id="contenu" tabindex="-1">
@@ -94,8 +107,11 @@
         Mesure d'audience anonyme et sans cookie (Umami) ·
         <a href="https://cloud.umami.is/share/gMPPSMbhRuIJoFBV">statistiques publiques</a>
       </p>
+      <!-- Bouton « Ne pas être compté » : écrit la clé umami.disabled, voir la
+           politique de confidentialité. -->
       <div id="opposition-audience" class="opposition"></div>
       <p class="pied__liens">
+        <a href="./a-propos.html">À propos</a> ·
         <a href="./mentions-legales.html">Mentions légales</a> ·
         <a href="./confidentialite.html">Politique de confidentialité</a>
       </p>

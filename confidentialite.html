@@ -6,6 +6,9 @@
     <meta name="description" content="Ce que fait exactement le Musée des réussites du numérique et de l'IA de vos données." />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang="fr" href="https://eweezoff.github.io/friteuse-a-ram-musee/confidentialite.html" />
+    <link rel="alternate" hreflang="en" href="https://eweezoff.github.io/friteuse-a-ram-musee/en/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://eweezoff.github.io/friteuse-a-ram-musee/confidentialite.html" />
     <!-- Mesure d'audience Umami Cloud, sans cookie : voir confidentialite.html.
          data-do-not-track : respecte le réglage « Do Not Track » du navigateur.
          data-domains : ne compte que le site public (ni local, ni conteneur Docker).
@@ -25,13 +28,17 @@
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
     <header class="entete entete--page">
+      <!-- Même page dans l'autre langue ; la version française fait foi. -->
+      <nav class="langue" aria-label="Langue">
+        <a href="./en/privacy.html" hreflang="en" lang="en">English</a>
+      </nav>
       <p class="surtitre">Musée des réussites du numérique et de l'IA</p>
       <h1>Politique de confidentialité</h1>
       <p><a class="retour" href="./index.html">← Retour au musée</a></p>
     </header>
 
     <main id="contenu" tabindex="-1" class="texte-legal">
-      <p class="maj">Dernière mise à jour : 3 décembre 2026.</p>
+      <p class="maj">Dernière mise à jour : 4 décembre 2026.</p>
 
       <p class="resume">
         <strong>En bref</strong> : aucun cookie, aucun compte, aucun formulaire envoyé. Le site compte
@@ -129,6 +136,19 @@
         données du site dans votre navigateur.
       </p>
       <p>
+        La <strong>langue</strong> dans laquelle vous lisez le musée fait simplement partie de
+        l'adresse (<code>/en/</code> pour l'anglais) : changer de langue suit un lien et
+        n'enregistre rien.
+      </p>
+      <p>
+        La <strong>lecture à voix haute</strong> des cartels utilise la synthèse vocale de votre
+        navigateur, avec une voix installée sur votre appareil : le texte, déjà affiché, n'est
+        envoyé nulle part, et rien n'est enregistré. Les voix « en ligne » que proposent certains
+        navigateurs transmettraient le texte à leur éditeur : le site ne les utilise jamais et,
+        faute de voix installée, l'indique au lieu de lire. Rien ne démarre sans un clic, et un
+        second clic ou la touche Échap arrête la lecture.
+      </p>
+      <p>
         Le <strong>quiz de sortie</strong> est corrigé dans votre navigateur : vos réponses ne
         sont ni envoyées, ni enregistrées (ni cookie, ni stockage local) et disparaissent quand
         vous quittez ou rechargez la page.
@@ -140,6 +160,11 @@
         chargé et rien n'est transmis à Bluesky ou LinkedIn tant que vous ne cliquez pas.
         Après le clic, vous êtes sur leur site, sous leur propre politique de confidentialité.
         Le site n'envoie pas l'adresse de la page d'origine (« référent »).
+      </p>
+      <p>
+        Les <strong>sources</strong> citées dans les fiches des œuvres sont, elles aussi, de
+        simples liens vers les sites d'origine (communiqués, articles, textes officiels) : rien
+        n'est chargé avant le clic, et aucun référent n'est envoyé.
       </p>
 
       <h2>6. Vos droits</h2>
@@ -168,6 +193,7 @@
       </p>
       <div id="opposition-audience" class="opposition"></div>
       <p class="pied__liens">
+        <a href="./a-propos.html">À propos</a> ·
         <a href="./mentions-legales.html">Mentions légales</a> ·
         <a href="./confidentialite.html">Politique de confidentialité</a>
       </p>
