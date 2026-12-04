@@ -69,9 +69,9 @@ docker build --network=none -t friteuse-musee .
 docker run --rm --read-only --cap-drop ALL -p 8080:8080 friteuse-musee
 ```
 
-Mesures du 3 décembre 2026 (détail et méthode dans `docs/rendus/mail-defi-drame.md`) :
-`docker history` affiche **~176 Ko** (94,2 Ko de serveur + 69,6 Ko de site + 12,3 Ko pour
-la 404, espace disque arrondi aux blocs) ; **62 Kio compressées** ; moins de 1 Mio de RAM
+Mesures du 4 décembre 2026 (détail et méthode dans `docs/rendus/mail-defi-drame.md`) :
+`docker history` affiche **~188 Ko** (94,2 Ko de serveur + 81,9 Ko de site + 12,3 Ko pour
+la 404, espace disque arrondi aux blocs) ; **66 Kio compressées** ; moins de 1 Mio de RAM
 au repos. Les pages HTML sont minifiées sans perte au build (`src/minifier-html.js` :
 indentation et commentaires retirés, valeurs d'attributs intactes), soit −12 % sur le HTML.
 Variante plus légère avec notre propre serveur : tag `:drame`, voir `docs/rendus/mail-defi-drame.md`. Toute adresse inconnue reçoit la page 404 du musée (`docker/racine/httpd.conf`),
@@ -177,7 +177,7 @@ ralenti (les fichiers sont servis depuis `dist/`) : le poids gzip est contrôlé
   public, ou si un cookie apparaît (`tests/navigateur/reseau.spec.js`). Registre des
   traitements : `docs/registre-traitements.md` ; dossier de 4 pages pour le jury :
   `docs/dossier-conformite.pdf` (source HTML et `generer-pdf.sh` dans `docs/dossier/`).
-- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 176 Ko selon `docker history` (62 Kio compressées) ; variante `:drame` à 86 Ko avec notre serveur C,
+- **Le dRAMe de la pénurie** : image `scratch` + busybox httpd-only d'environ 188 Ko selon `docker history` (66 Kio compressées) ; variante `:drame` à 98 Ko (21 Kio compressées) avec notre serveur C,
   construite avec `--network=none` (en local comme en CI).
 
 ## Note sur `npm audit`
