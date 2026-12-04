@@ -60,6 +60,7 @@ Prises dans Chromium sur le site construit (1280 × 800, mobile 390 × 844), dan
 | Partage par liens d'intention, polices système, image de partage auto-hébergée | Aucune ressource tierce chargée par le visiteur. |
 | Image `FROM scratch` + busybox réduit au seul `httpd`, utilisateur `nobody` ; variante `:drame` avec notre serveur C sans libc | Image minimale, sans shell, construite avec `--network=none` (défi « dRAMe de la pénurie »). |
 | Actions GitHub épinglées par SHA, `npm ci --ignore-scripts` | Chaîne d'approvisionnement maîtrisée. |
+| Une seule dépendance de production, `clsx` (épinglée, sans dépendance, 0 vulnérabilité), ajoutée à la demande des organisateurs ([#108](https://github.com/Haingue/nuitdelinfo2026/issues/108)) | Elle sert vraiment (classes conditionnelles), coûte 385 octets et ne fait aucun appel réseau. |
 
 ## Défis suivis
 

@@ -21,7 +21,7 @@ Tout ce que l'équipe remet, au même endroit.
 
 | Défi | Pièces |
 | --- | --- |
-| Toyota (TPS) | Quality Gate SonarCloud du dépôt ; [`journal-jidoka.md`](journal-jidoka.md), les arrêts réels de la nuit et leurs corrections |
+| Toyota (TPS) | Quality Gate SonarCloud du dépôt ; [`journal-jidoka.md`](journal-jidoka.md), les arrêts réels de la nuit et leurs corrections ; premier run TPS entièrement vert : [run 47277141975](https://github.com/EweezOff/friteuse-a-ram-musee/actions/runs/47277141975) |
 | Conforme by design | [`../dossier-conformite.pdf`](../dossier-conformite.pdf) (4 pages), [`../registre-traitements.md`](../registre-traitements.md), mentions légales et politique de confidentialité du site |
 | Le dRAMe de la pénurie | [`mail-defi-drame.md`](mail-defi-drame.md) (brouillon, non envoyé) ; image `ghcr.io/eweezoff/friteuse-a-ram-musee:drame`, construite depuis la branche `claude/dreamy-thompson-g06ov7` |
 
