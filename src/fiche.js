@@ -43,8 +43,21 @@ export function creerFiche(doc, oeuvre, salle) {
     ...ligne(doc, 'Domaine', oeuvre.domaine),
     ...ligne(doc, 'Nature', oeuvre.fiction ? 'projection fictive' : 'fait vérifié'),
   );
-  // Pour une fiction, la source étaye la « tendance réelle » qui l'ancre dans le présent.
-  if (oeuvre.source) infos.append(...ligne(doc, 'Source', oeuvre.source));
+  // Sources primaires, vérifiées en ligne (src/sources.js) ; pour une fiction, elles étayent la
+  // « tendance réelle » qui l'ancre dans le présent. Simples liens : rien n'est chargé avant le clic.
+  if (oeuvre.sources?.length) {
+    const liste = el(doc, 'ul', 'fiche__sources');
+    for (const source of oeuvre.sources) {
+      const lien = el(doc, 'a', '', source.titre);
+      lien.href = source.url;
+      const item = el(doc, 'li', '');
+      item.append(lien);
+      liste.append(item);
+    }
+    const definition = el(doc, 'dd', '');
+    definition.append(liste);
+    infos.append(el(doc, 'dt', '', oeuvre.sources.length > 1 ? 'Sources' : 'Source'), definition);
+  }
 
   const url = urlOeuvre(oeuvre.id);
   const permalien = el(doc, 'p', 'fiche__permalien', 'Lien permanent : ');

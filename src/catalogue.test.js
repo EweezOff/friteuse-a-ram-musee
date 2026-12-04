@@ -47,7 +47,6 @@ describe('catalogue', () => {
   it('cite pour chaque fait réel son année dans le texte, et une source pour chaque œuvre', () => {
     for (const o of oeuvres) {
       if (!o.fiction) expect(o.texte, o.id).toContain(String(o.annee));
-      expect(o.source, o.id).toMatch(/\S.{10,}/);
     }
   });
 

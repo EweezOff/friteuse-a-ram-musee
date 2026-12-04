@@ -15,8 +15,10 @@ Chaque salle a son identité visuelle (couleur, emblème SVG dessiné à la main
 d'entrée), la visite guidée montre sa progression et la visite se termine par un quiz de
 sortie corrigé dans le navigateur, sans rien enregistrer.
 
-Les textes des salles 1 à 4 décrivent des faits vérifiés, chacun avec sa source primaire
-affichée dans la fiche de l'œuvre. L'aile 2046 expose quatre
+Les textes des salles 1 à 4 décrivent des faits vérifiés, chacun avec ses sources primaires
+en lien dans la fiche de l'œuvre. `npm run verifier:sources` (hors CI, il dépend du réseau)
+contrôle que chaque URL répond et contient l'extrait qui étaye le cartel ; un PDF ou une page
+mise en file d'attente (EUR-Lex répond parfois 202) est signalé « à relire à la main ». L'aile 2046 expose quatre
 projections 2030-2046 (sécurité, IA, science, sobriété) : chaque texte se termine par la
 « tendance réelle », vérifiée, dont il prolonge la courbe.
 
@@ -42,6 +44,7 @@ npm run dev
 | `npm test`         | lance les tests une fois (`vitest run`)                |
 | `npm run coverage` | tests + couverture (texte et `coverage/lcov.info`)     |
 | `npm run test:navigateur` | après `npm run build` : tests Chromium (réseau, accessibilité, performance) |
+| `npm run verifier:sources` | en ligne : chaque source citée répond et dit ce qu'affirme le cartel |
 
 ## En ligne
 

@@ -11,7 +11,8 @@
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "test:navigateur": "node --test tests/navigateur/*.spec.js",
-    "test:docker": "node --test --test-timeout=60000 tests/docker/*.spec.js"
+    "test:docker": "node --test --test-timeout=60000 tests/docker/*.spec.js",
+    "verifier:sources": "node --test --test-timeout=900000 tests/sources/*.spec.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
